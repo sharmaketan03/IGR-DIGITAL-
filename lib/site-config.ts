@@ -4,6 +4,8 @@
  * All unconfirmed or external items are marked with TODO comments.
  */
 
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-5MW217YYEX";
+
 export const siteConfig = {
   name: "IGR Digital",
   legalName: "IGR Digital Marketing Agency",

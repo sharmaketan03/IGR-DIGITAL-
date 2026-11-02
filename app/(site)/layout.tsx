@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header/page";
 import GlobalFooter from "@/components/Footer/page";
 import { Poppins } from "next/font/google";
+import { GA_ID } from "@/lib/site-config";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -51,6 +53,24 @@ export default function RootLayout({
         </main>
 
         <GlobalFooter />
+
+        {/* TODO: consent banner may be required for EU/UK visitors (GDPR/PECR) */}
+        {process.env.NODE_ENV === "production" && GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${GA_ID}');
+              `}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
