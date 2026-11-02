@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function ContactSupportCardSection() {
   const [formData, setFormData] = useState({
     name: "",
@@ -15,14 +17,38 @@ export default function ContactSupportCardSection() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || loading) return;
+
     setLoading(true);
-    setTimeout(() => {
+    setErrorMessage("");
+
+    try {
+      const res = await submitToFormSubmit({
+        subject: "Quote Request — Support Card (Contact Section)",
+        data: {
+          Name: formData.name.trim(),
+          Email: formData.email.trim(),
+          Phone: formData.phone.trim() || "Not provided",
+          "Website URL": formData.websiteUrl.trim() || "Not provided",
+          Service: formData.service || "Not specified",
+          Message: formData.message.trim() || "N/A",
+        },
+      });
+
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage(res.message);
+      }
+    } catch {
+      setErrorMessage("Failed to send message. Please try again later.");
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   return (
@@ -47,6 +73,11 @@ export default function ContactSupportCardSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
+                  {errorMessage && (
+                    <div className="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-700">
+                      {errorMessage}
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">

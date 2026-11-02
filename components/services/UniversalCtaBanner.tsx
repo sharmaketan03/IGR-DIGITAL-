@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { slugifyHeading as slugify } from "@/lib/slugify";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -41,9 +42,9 @@ export default function UniversalCtaBanner({
   title,
   description,
   primaryCtaText = "Get a Free Consultation",
-  primaryCtaHref = "https://wa.me/919876543210",
+  primaryCtaHref = "https://wa.me/919772925270",
   secondaryCtaText = "Chat on WhatsApp",
-  secondaryCtaHref = "https://wa.me/919876543210",
+  secondaryCtaHref = "https://wa.me/919772925270",
   highlightText,
 }: UniversalCtaBannerProps) {
   // Shared uniform brand colors: Deep Navy Background (#033B6C) + Golden CTA button (#FFAE00)
@@ -65,7 +66,7 @@ export default function UniversalCtaBanner({
             </span>
           )}
 
-          <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[42px]">
+          <h2 id="universal-cta" className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[42px]">
             {title} {highlightText && <span className="text-sky-200">{highlightText}</span>}
           </h2>
 
@@ -122,7 +123,7 @@ export default function UniversalCtaBanner({
                 </div>
               )}
 
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[40px] leading-tight">
+              <h2 id={slugify(title)} className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[40px] leading-tight">
                 {title} {highlightText && <span className="text-[#FFAE00]">{highlightText}</span>}
               </h2>
 
@@ -214,7 +215,7 @@ export default function UniversalCtaBanner({
             <span>{eyebrow || "ENTERPRISE GUARANTEE & SLA"}</span>
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[42px] leading-tight">
+          <h2 id={slugify(title)} className="text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[42px] leading-tight">
             {title}
           </h2>
 
@@ -283,7 +284,7 @@ export default function UniversalCtaBanner({
                 </span>
               )}
 
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl leading-tight">
+              <h2 id={slugify(title)} className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl leading-tight">
                 {title}
               </h2>
 
@@ -337,7 +338,7 @@ export default function UniversalCtaBanner({
                 {eyebrow}
               </span>
             )}
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl text-white">
+            <h2 id={slugify(title)} className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl text-white">
               {title}
             </h2>
             {description && (

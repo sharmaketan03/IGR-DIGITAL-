@@ -1,5 +1,7 @@
 "use client";
 
+import { slugifyHeading } from '@/lib/slugify';
+
 import React from "react";
 import {
   Search,
@@ -74,7 +76,7 @@ export default function GrowthProcess({
   const currentCards = cards && cards.length > 0 ? cards : DEFAULT_CARDS;
 
   return (
-    <section id="framework" className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-y border-slate-200/80">
+    <section id="framework" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* =====================================================
@@ -87,7 +89,7 @@ export default function GrowthProcess({
             </span>
           )}
 
-          <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-[#161c2d] leading-snug">
+          <h2 id="growth-process" className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-[#161c2d] leading-snug">
             {title} {highlightText && <span className="text-[#161c2d]">{highlightText}</span>}
           </h2>
 
@@ -113,7 +115,7 @@ export default function GrowthProcess({
                 </div>
 
                 {/* Card Title */}
-                <h3 className="text-base sm:text-[17px] font-bold text-[#161c2d] leading-snug">
+                <h3 id={`step-${slugifyHeading(card.title)}`} className="text-base sm:text-[17px] font-bold text-[#161c2d] leading-snug">
                   {card.title}
                 </h3>
 

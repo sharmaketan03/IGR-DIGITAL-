@@ -71,7 +71,7 @@ export default function ExpertInsightChecklistSection({
                 <Image
                   src={
                     expertInsight.expertAvatar ||
-                    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80"
+                    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80&fm=webp"
                   }
                   alt={expertInsight.expertName || "Expert Analyst"}
                   fill

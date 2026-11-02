@@ -1,57 +1,59 @@
 import { MetadataRoute } from "next";
 import { getAllLocationRoutes } from "@/components/Data/locations";
 import { getServiceUrl } from "@/components/Data/serviceRoutes";
+import { buildUrl } from "@/lib/site-config";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://igrdigital.com";
   const now = new Date();
 
   // 1. Static Core Pages
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: buildUrl("/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/about`,
+      url: buildUrl("/about/"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/services`,
+      url: buildUrl("/services/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/digital-marketing`,
+      url: buildUrl("/digital-marketing/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     // {
-    //   url: `${baseUrl}/locations`,
+    //   url: buildUrl("/locations/"),
     //   lastModified: now,
     //   changeFrequency: "weekly",
     //   priority: 0.9,
     // },
     {
-      url: `${baseUrl}/case-studies`,
+      url: buildUrl("/case-studies/"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/resources`,
+      url: buildUrl("/resources/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.75,
     },
     {
-      url: `${baseUrl}/contact`,
+      url: buildUrl("/contact/"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -88,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const servicePages: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
-    url: `${baseUrl}${getServiceUrl(slug)}`,
+    url: buildUrl(getServiceUrl(slug)),
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.9,

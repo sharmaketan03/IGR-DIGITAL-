@@ -10,11 +10,12 @@ export default function Logo({ className = "", variant = "dark" }: LogoProps) {
   return (
     <Link
       href="/"
+      aria-label="IGR Digital Homepage"
       className={`inline-flex items-center gap-2 group shrink-0 transition-transform duration-200 hover:scale-[1.02] ${className}`}
     >
       <div className="relative flex items-center justify-center">
         <Image
-          src="/Brand-clean.png"
+          src="/Brand-clean.webp"
           alt="IGR Digital Logo"
           width={160}
           height={48}
@@ -25,4 +26,3 @@ export default function Logo({ className = "", variant = "dark" }: LogoProps) {
     </Link>
   );
 }
-

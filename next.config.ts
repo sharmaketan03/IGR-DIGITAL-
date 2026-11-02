@@ -1,21 +1,17 @@
 import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
+  ...(isProd ? { output: "export" } : {}),
   trailingSlash: true,
-  compress: true,
-  poweredByHeader: false,
-  experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion", "recharts"],
-  },
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.unsplash.com",
-        pathname: "/**",
       },
     ],
   },
@@ -74,50 +70,68 @@ const nextConfig: NextConfig = {
       // 9. Local SEO
       { source: "/local-seo-services", destination: "/services/local-seo" },
       { source: "/local-seo-services/", destination: "/services/local-seo" },
+      { source: "/services/seo/local-seo", destination: "/services/local-seo" },
+      { source: "/services/seo/local-seo/", destination: "/services/local-seo" },
 
       // 10. Enterprise SEO
       { source: "/enterprise-seo-services", destination: "/services/enterprise-seo" },
       { source: "/enterprise-seo-services/", destination: "/services/enterprise-seo" },
+      { source: "/services/seo/enterprise-seo", destination: "/services/enterprise-seo" },
+      { source: "/services/seo/enterprise-seo/", destination: "/services/enterprise-seo" },
 
       // 11. On-Page SEO
       { source: "/on-page-seo-services", destination: "/services/on-page-seo" },
       { source: "/on-page-seo-services/", destination: "/services/on-page-seo" },
+      { source: "/services/seo/on-page-seo", destination: "/services/on-page-seo" },
+      { source: "/services/seo/on-page-seo/", destination: "/services/on-page-seo" },
 
       // 12. Technical Audit
       { source: "/technical-audit-services", destination: "/services/technical-audit" },
       { source: "/technical-audit-services/", destination: "/services/technical-audit" },
+      { source: "/services/seo/technical-seo", destination: "/services/technical-audit" },
+      { source: "/services/seo/technical-seo/", destination: "/services/technical-audit" },
 
       // 13. SEO Consultancy
-      { source: "/seo-consultancy-services", destination: "/services/consultancy" },
-      { source: "/seo-consultancy-services/", destination: "/services/consultancy" },
+      { source: "/seo-consultancy-services", destination: "/services/seo-consulting" },
+      { source: "/seo-consultancy-services/", destination: "/services/seo-consulting" },
 
       // 14. Free Website Audit
       { source: "/free-website-audit-services", destination: "/services/free-audit" },
       { source: "/free-website-audit-services/", destination: "/services/free-audit" },
+      { source: "/free-seo-audit", destination: "/services/free-audit" },
+      { source: "/free-website-audit-services/", destination: "/services/free-audit" },
 
-      // 15. AI SEO Optimization
-      { source: "/ai-seo-services", destination: "/services/ai-seo" },
-      { source: "/ai-seo-services/", destination: "/services/ai-seo" },
+      // 15. AI SEO Optimization (Canonical: /services/ai-search/)
+      { source: "/services/ai-search", destination: "/services/ai-search" },
+      { source: "/services/ai-search/", destination: "/services/ai-search" },
+      { source: "/ai-seo-services", destination: "/services/ai-search" },
+      { source: "/ai-seo-services/", destination: "/services/ai-search" },
+      { source: "/services/ai-seo", destination: "/services/ai-search" },
+      { source: "/services/ai-seo/", destination: "/services/ai-search" },
 
       // 16. Answer Engine (AEO)
       { source: "/aeo-services", destination: "/services/aeo" },
       { source: "/aeo-services/", destination: "/services/aeo" },
 
       // 17. PPC Advertising
-      { source: "/ppc-advertising-services", destination: "/services/ppc" },
-      { source: "/ppc-advertising-services/", destination: "/services/ppc" },
+      { source: "/services/ppc", destination: "/services/ppc-advertising" },
+      { source: "/services/ppc/", destination: "/services/ppc-advertising" },
+      { source: "/ppc-advertising-services", destination: "/services/ppc-advertising" },
+      { source: "/ppc-advertising-services/", destination: "/services/ppc-advertising" },
 
       // 18. Google Ads
-      { source: "/google-ads-services", destination: "/services/google-ads" },
-      { source: "/google-ads-services/", destination: "/services/google-ads" },
+      { source: "/google-ads-services", destination: "/services/ppc/google-ads" },
+      { source: "/google-ads-services/", destination: "/services/ppc/google-ads" },
 
       // 19. Meta Ads
-      { source: "/meta-ads-services", destination: "/services/meta-ads" },
-      { source: "/meta-ads-services/", destination: "/services/meta-ads" },
+      { source: "/meta-ads-services", destination: "/services/ppc/meta-ads" },
+      { source: "/meta-ads-services/", destination: "/services/ppc/meta-ads" },
 
       // 20. LinkedIn Ads
-      { source: "/linkedin-ads-services", destination: "/services/linkedin-ads" },
-      { source: "/linkedin-ads-services/", destination: "/services/linkedin-ads" },
+      { source: "/linkedin-ads-services", destination: "/services/ppc/linkedin-ads" },
+      { source: "/linkedin-ads-services/", destination: "/services/ppc/linkedin-ads" },
+      { source: "/services/linkedin-ads", destination: "/services/ppc/linkedin-ads" },
+      { source: "/services/linkedin-ads/", destination: "/services/ppc/linkedin-ads" },
 
       // 21. Content Marketing
       { source: "/content-marketing-services", destination: "/services/content-marketing" },
@@ -142,4 +156,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+export default nextConfig;

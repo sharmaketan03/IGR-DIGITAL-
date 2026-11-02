@@ -115,7 +115,7 @@ export default function StruggleVsSolutionSection({
             </span>
           )}
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl lg:text-[44px] lg:leading-[1.2]">
+          <h2 id="ecommerce-seo-tuned-for-checkout-conversion" className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl lg:text-[44px] lg:leading-[1.2]">
             {title}
           </h2>
 
@@ -130,7 +130,7 @@ export default function StruggleVsSolutionSection({
         <div className="mt-14 lg:mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10 max-w-6xl mx-auto">
           {/* Column 1: Daily Struggles (Dark Navy/Slate Cards with Deep Blue/Navy Icons) */}
           <div className="space-y-4">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#111827] mb-6">
+            <h3 id="your-daily-struggles" className="text-xl sm:text-2xl font-extrabold text-[#111827] mb-6">
               {struggleHeaderTitle}
             </h3>
 
@@ -148,9 +148,9 @@ export default function StruggleVsSolutionSection({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-base sm:text-[17px] font-bold text-[#111827] leading-snug">
+                      <p className="text-base sm:text-[17px] font-bold text-[#111827] leading-snug">
                         {item.struggleTitle}
-                      </h4>
+                      </p>
                       <p className="mt-1.5 text-sm sm:text-[14.5px] leading-relaxed text-slate-600">
                         {item.struggleDesc}
                       </p>
@@ -163,7 +163,7 @@ export default function StruggleVsSolutionSection({
 
           {/* Column 2: Proven Solution (Vibrant Blue Square Icons) */}
           <div className="space-y-4">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#111827] mb-6">
+            <h3 id="our-proven-solution" className="text-xl sm:text-2xl font-extrabold text-[#111827] mb-6">
               {solutionHeaderTitle}
             </h3>
 
@@ -181,9 +181,9 @@ export default function StruggleVsSolutionSection({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-base sm:text-[17px] font-bold text-[#111827] leading-snug">
+                      <p className="text-base sm:text-[17px] font-bold text-[#111827] leading-snug">
                         {item.solutionTitle}
-                      </h4>
+                      </p>
                       <p className="mt-1.5 text-sm sm:text-[14.5px] leading-relaxed text-slate-600">
                         {item.solutionDesc}
                       </p>

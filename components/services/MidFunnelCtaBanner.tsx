@@ -23,7 +23,7 @@ export default function MidFunnelCtaBanner({
   headingHighlight = "Predictable Sales Revenue?",
   subheading = "Stop losing top-of-funnel search visibility to aggressive competitors. Our search strategists build custom revenue roadmaps with zero wasted budget.",
   primaryCtaText = "Claim Free Growth Proposal",
-  primaryCtaHref = "https://wa.me/919876543210",
+  primaryCtaHref = "https://wa.me/919772925270",
   secondaryCtaText = "Explore Client Case Studies",
   secondaryCtaHref = "/services/case-studies",
   metrics = [

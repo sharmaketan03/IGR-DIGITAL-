@@ -9,16 +9,23 @@
   --foreground: #171717;
 
   /* Brand Logo Palette (IGR Digital) */
-  --brand-blue: #0041CD;       /* Primary Logo Royal Blue */
-  --brand-green: #02926E;      /* Growth Arrow Emerald / Teal-Green */
-  --brand-amber: #DEA029;      /* Growth Dot Amber Gold */
-  --brand-blue-dark: #002FA0;  /* Deep Navy-Blue */
+  --brand-blue: #0041CD;
+  /* Primary Logo Royal Blue */
+  --brand-green: #02926E;
+  /* Growth Arrow Emerald / Teal-Green */
+  --brand-amber: #DEA029;
+  /* Growth Dot Amber Gold */
+  --brand-blue-dark: #002FA0;
+  /* Deep Navy-Blue */
 
   /* Legacy tokens mapped to brand identity */
   --google-blue: var(--brand-blue);
-  --google-red: var(--brand-blue);       /* Replaced arbitrary red with brand royal blue */
-  --google-green: var(--brand-green);    /* Replaced with brand arrow emerald */
-  --google-yellow: var(--brand-amber);   /* Replaced with brand amber */
+  --google-red: var(--brand-blue);
+  /* Replaced arbitrary red with brand royal blue */
+  --google-green: var(--brand-green);
+  /* Replaced with brand arrow emerald */
+  --google-yellow: var(--brand-amber);
+  /* Replaced with brand amber */
 
   /* Project Colors */
   --button-green: #f7f5ef;
@@ -233,7 +240,8 @@ h2 {
 ============================================================ */
 @media (min-width: 1280px) {
   .max-w-7xl {
-    max-width: 84rem !important; /* ~1344px - provides clean side margin */
+    max-width: 84rem !important;
+    /* ~1344px - provides clean side margin */
     padding-left: 2rem !important;
     padding-right: 2rem !important;
   }
@@ -241,7 +249,8 @@ h2 {
 
 @media (min-width: 1536px) {
   .max-w-7xl {
-    max-width: 88rem !important; /* ~1408px on widescreen monitors */
+    max-width: 88rem !important;
+    /* ~1408px on widescreen monitors */
     padding-left: 2.5rem !important;
     padding-right: 2.5rem !important;
   }

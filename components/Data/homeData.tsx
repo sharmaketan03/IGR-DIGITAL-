@@ -235,9 +235,9 @@ export const siteContent = {
 
     topBar: {
       badgeText: "Integrated Growth Results",
-      email: "hello@igrdigital.com",
-      phone: "+91 98765 43210",
-      whatsappHref: "https://wa.me/919876543210",
+      email: "igrdigital15@gmail.com",
+      phone: "+91 97729 25270",
+      whatsappHref: "https://wa.me/919772925270",
     },
 
     ctas: {
@@ -260,15 +260,33 @@ export const siteContent = {
 
   heroContent: {
     eyebrow: "Integrated Growth Results: SEO, AI Search, Paid Media and Content",
-    headlineLine1: "SEO and Digital Marketing Agency That",
-    headlineLine2: "Turns Search Into Qualified Leads",
+    headlineLine1: "SEO and Digital Marketing Agency",
+    headlineLine2: "That Turns Search Into Qualified Leads",
     subheadline: "",
     description:
       "IGR Digital combines SEO, AI search optimization, Google Ads and conversion-focused content so your marketing produces enquiries you can act on. You get a clear plan, honest reporting and one team accountable for the numbers that matter to your business.",
-    ctaPrimary: { label: "Get a Free SEO Audit", href: "/free-seo-audit/" },
+    ctaPrimary: { label: "Get a Free Website Audit For SEO", href: "/free-website-audit-services/" },
     ctaSecondary: { label: "Book a Discovery Call", href: "/book-a-meeting" },
     clientCount: "6K+",
     clientAvatarInitials: ["A", "R", "S", "M"],
+    clientAvatars: [
+      {
+        src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80&fm=webp",
+        alt: "Client review 1",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80&fm=webp",
+        alt: "Client review 2",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80&fm=webp",
+        alt: "Client review 3",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80&fm=webp",
+        alt: "Client review 4",
+      },
+    ],
     stats: [
       {
         title: "1. Organic Growth Focus",
@@ -311,8 +329,8 @@ export const siteContent = {
           "Landing page optimization, audience targeting and campaign improvements designed to turn website visitors into potential customers.",
       },
     ],
-    videoSrc: "/public/Hero.mp4",
-    posterSrc: "/public/Hero/hero-poster.jpg",
+    videoSrc: "/Hero.mp4",
+    posterSrc: "/hero/leadBanner.webp",
   },
 
 
@@ -422,7 +440,7 @@ export const siteContent = {
               links: [
                 {
                   label: "SEO Consultancy",
-                  href: "/services/consultancy",
+                  href: "/services/seo-consulting/",
                 },
 
                 {
@@ -688,7 +706,7 @@ export const siteContent = {
       links: [
         {
           title: "SEO Consultancy",
-          href: "/services/consultancy",
+          href: "/services/seo-consulting/",
         },
 
         {
@@ -990,7 +1008,7 @@ export const siteContent = {
     awards: [
       {
         title: "Semrush Certified Agency Partner",
-        image: "/awards/footer-enquiry-form.jpeg",
+        image: "/awards/footer-enquiry-form.webp",
         alt: "Semrush Certified Agency Partner badge",
       },
       {
@@ -1255,7 +1273,7 @@ export const siteContent = {
         text:
           "Google Ads, paid search, remarketing, social ads, ecommerce campaigns and landing page optimization focused on lead quality and cost per acquisition.",
         icon: "mouse-pointer",
-        href: "/services/ppc/",
+        href: "/services/ppc-advertising/",
       },
       {
         title: "Analytics and Growth",
@@ -1331,8 +1349,8 @@ export const siteContent = {
         description:
           "A focused digital growth strategy helped Dream House Group strengthen real estate search visibility, attract high-intent property buyers and generate more qualified enquiries.",
         image:
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/dream-house-group",
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "3.6×",
@@ -1355,8 +1373,8 @@ export const siteContent = {
         description:
           "An education-focused SEO and digital marketing strategy improved search visibility, strengthened local presence and helped connect prospective students and parents with the right programs.",
         image:
-          "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/education-system",
+          "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "2.9×",
@@ -1379,8 +1397,8 @@ export const siteContent = {
         description:
           "Strategic SEO, stronger content visibility and focused search execution helped Chatto turn organic search into a measurable growth channel.",
         image:
-          "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/chatto",
+          "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "4×",
@@ -1403,8 +1421,8 @@ export const siteContent = {
         description:
           "A focused search strategy improved local visibility, captured high-intent searches and created a stronger flow of qualified enquiries.",
         image:
-          "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/rajasthan-car-world",
+          "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "3.2×",
@@ -1427,8 +1445,8 @@ export const siteContent = {
         description:
           "A search-first growth strategy combining technical SEO, content authority and relevant healthcare queries increased qualified organic visibility.",
         image:
-          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/regain-roots",
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "2.8×",
@@ -1451,8 +1469,8 @@ export const siteContent = {
         description:
           "Local SEO, content strategy and technical improvements helped the brand strengthen its digital presence and reach customers actively searching for jewellery.",
         image:
-          "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=85",
-        href: "/case-studies/jawaharat",
+          "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=85&fm=webp",
+        href: "/case-studies/",
         results: [
           {
             value: "210%",
@@ -1504,7 +1522,7 @@ export const siteContent = {
         description:
           "A performance-driven digital marketing strategy that increased revenue, improved ROAS and created a consistent flow of high-intent customers.",
 
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80&fm=webp",
 
         imageAlt:
           "E-commerce digital marketing case study",
@@ -1577,7 +1595,7 @@ export const siteContent = {
         description:
           "A local SEO and Google Ads strategy designed to improve online visibility, build trust and drive qualified healthcare appointments.",
 
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80&fm=webp",
 
         imageAlt:
           "Healthcare digital marketing case study",
@@ -1650,7 +1668,7 @@ export const siteContent = {
         description:
           "A full-funnel digital marketing strategy that helped an education brand generate more qualified leads and convert them into admissions.",
 
-        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80&fm=webp",
 
         imageAlt:
           "Education digital marketing case study",
@@ -1723,7 +1741,7 @@ export const siteContent = {
         description:
           "A local SEO and social media strategy that improved restaurant visibility, increased customer engagement and generated more reservations.",
 
-        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80&fm=webp",
 
         imageAlt:
           "Hospitality digital marketing case study",

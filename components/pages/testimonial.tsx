@@ -1,14 +1,14 @@
 "use client";
- 
+
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, User, Star, Quote } from "lucide-react";
 import { testimonialsContent } from "@/components/Data/testimonials";
 import InfiniteScroller, { type InfiniteScrollerHandle } from "@/components/ui/infiniteScroller";
 import Reveal from "@/components/ui/reveal";
- 
+
 function TestimonialCard({ testimonial }: { testimonial: (typeof testimonialsContent.testimonials)[number] }) {
   const [playing, setPlaying] = useState(false);
- 
+
   return (
     <div className="group relative aspect-[9/5] w-full overflow-hidden bg-ink sm:aspect-[8/4]">
       {playing ? (
@@ -25,9 +25,9 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof testimonialsCon
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-700 to-ink">
             <User className="h-16 w-16 text-white/20" strokeWidth={1} aria-hidden="true" />
           </div>
- 
+
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
- 
+
           <button
             onClick={() => setPlaying(true)}
             aria-label={`Play testimonial from ${testimonial.name}`}
@@ -35,7 +35,7 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof testimonialsCon
           >
             <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
           </button>
- 
+
           <div className="absolute bottom-5 left-5 right-20">
             <p className="text-base font-bold text-white sm:text-lg">{testimonial.name}</p>
             <p className="text-sm text-white/75">{testimonial.role}</p>
@@ -45,20 +45,20 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof testimonialsCon
     </div>
   );
 }
- 
+
 export default function Testimonials() {
   const { headline, description, testimonials } = testimonialsContent;
   const scrollerRef = useRef<InfiniteScrollerHandle>(null);
- 
+
   return (
     <section className="bg-white py-10 sm:py-10">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
-          <h2 className="text-3xl font-extrabold text-ink sm:text-4xl md:text-5xl">{headline}</h2>
+          <h2 id="client-testimonials" className="text-3xl font-extrabold text-ink sm:text-4xl md:text-5xl">{headline}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg">{description}</p>
         </Reveal>
       </div>
- 
+
       <Reveal delayMs={150}>
         <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
           <InfiniteScroller
@@ -70,7 +70,7 @@ export default function Testimonials() {
             gapClassName="gap-4 sm:gap-5"
             autoPlay={false}
           />
- 
+
           <button
             aria-label="Previous testimonial"
             onClick={() => scrollerRef.current?.scrollPrev()}
@@ -87,7 +87,7 @@ export default function Testimonials() {
           </button>
         </div>
       </Reveal>
- 
+
       {/* =========================================================
           VERIFIED CLIENT REVIEWS (Exact 1:1 match of screenshot 2)
           ========================================================= */}
@@ -100,7 +100,7 @@ export default function Testimonials() {
               name: "D. Patel",
               location: "Austin, US",
               avatar:
-                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80&fm=webp",
             },
             {
               quote:
@@ -108,7 +108,7 @@ export default function Testimonials() {
               name: "S. Khan",
               location: "Dubai, UAE",
               avatar:
-                "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80&fm=webp",
             },
             {
               quote:
@@ -116,7 +116,7 @@ export default function Testimonials() {
               name: "L. Meyer",
               location: "Berlin, DE",
               avatar:
-                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80&fm=webp",
             },
             {
               quote:
@@ -124,7 +124,7 @@ export default function Testimonials() {
               name: "M. Chen",
               location: "Toronto, CA",
               avatar:
-                "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80&fm=webp",
             },
           ].map((item, idx) => (
             <div
@@ -160,12 +160,15 @@ export default function Testimonials() {
                 <img
                   src={item.avatar}
                   alt={item.name}
+                  width={40}
+                  height={40}
+                  loading="lazy"
                   className="h-10 w-10 rounded-full object-cover shrink-0 shadow-xs"
                 />
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 leading-tight">
+                  <h3 className="text-sm font-bold text-slate-900 leading-tight">
                     {item.name}
-                  </h4>
+                  </h3>
                   <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
                     <span className="text-slate-400">📍</span>
                     <span>{item.location}</span>
@@ -179,4 +182,3 @@ export default function Testimonials() {
     </section>
   );
 }
- 

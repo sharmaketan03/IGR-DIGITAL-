@@ -390,7 +390,7 @@ export const webflowSeoData: ServicePageData = {
         title: "Results Driven by Real Sites",
         description: "Proof from live Webflow projects, not theory.",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
         ctaText: "See Results",
         ctaHref: "/case-studies",
@@ -401,7 +401,7 @@ export const webflowSeoData: ServicePageData = {
         description:
           "On-page and technical improvements applied safely, tested on staging.",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
         ctaText: "See Our Work",
         ctaHref: "/case-studies",
@@ -411,7 +411,7 @@ export const webflowSeoData: ServicePageData = {
         title: "Strategy That Starts From Day One",
         description: "A clear roadmap in the first month.",
         image:
-          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
         ctaText: "Book a Call",
         ctaHref: "/contact",
@@ -484,7 +484,7 @@ export const webflowSeoData: ServicePageData = {
           "How to structure collections and templates for search.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "Webflow Redirects and Sitemaps Explained",
@@ -494,7 +494,7 @@ export const webflowSeoData: ServicePageData = {
           "Keep your rankings safe when URLs change.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "Webflow Migration SEO Checklist",
@@ -504,7 +504,7 @@ export const webflowSeoData: ServicePageData = {
           "Protect your rankings when you move or redesign.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
     ],
   },

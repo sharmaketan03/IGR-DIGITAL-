@@ -39,6 +39,8 @@ const BUDGET_OPTIONS = [
   "$5,000+ / month (Enterprise)",
 ];
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function ContactHero() {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -73,19 +75,26 @@ export default function ContactHero() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, formSource: "contact-hero-banner" }),
+      const res = await submitToFormSubmit({
+        subject: "Contact Form — New Inquiry (Contact Page)",
+        data: {
+          "First Name": formData.firstName.trim(),
+          "Last Name": formData.lastName.trim() || "N/A",
+          Email: formData.email.trim(),
+          Phone: `${formData.dialCode} ${formData.phone.trim()}`,
+          "Service Interested": formData.service || "General Inquiry",
+          "Monthly Budget": formData.monthlyBudget || "Not specified",
+          Message: formData.message.trim() || "N/A",
+        },
       });
 
-      if (res.ok) {
+      if (res.success) {
         setSubmitted(true);
       } else {
-        setErrorMessage("Something went wrong. Please try again or chat via WhatsApp.");
+        setErrorMessage(res.message);
       }
     } catch {
-      setErrorMessage("Network error. Please try again later or reach out on WhatsApp.");
+      setErrorMessage("Failed to send message. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -167,7 +176,7 @@ export default function ContactHero() {
               </div>
               <div className="bg-white/95 rounded-lg px-2.5 py-1 shadow-xs">
                 <Image
-                  src="/awards/googlepartner.png"
+                  src="/awards/googlepartner.webp"
                   alt="Google Partner"
                   width={60}
                   height={18}
@@ -419,7 +428,7 @@ export default function ContactHero() {
         className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center"
       >
         <a
-          href="https://wa.me/919876543210"
+          href="https://wa.me/919772925270"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 rounded-l-xl border-y border-l border-slate-200 bg-white py-3.5 px-2.5 shadow-xl transition hover:bg-slate-50"

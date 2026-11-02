@@ -65,9 +65,9 @@ export default function QuickMetricsBar({
               </div>
 
               {/* Title / Label */}
-              <h3 className="mt-4 text-base sm:text-lg font-bold text-[#161c2d] leading-snug">
+              <p className="mt-4 text-base sm:text-lg font-bold text-[#161c2d] leading-snug">
                 {item.title || item.label}
-              </h3>
+              </p>
 
               {/* Multi-line explanation copy */}
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-600 font-normal">

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { submitToFormSubmit } from "@/lib/formSubmission";
 
 /* ---------------------------------------------------------------------- */
 /* TYPES */
@@ -249,6 +250,45 @@ export default function IGRResultsHero({
   const [website, setWebsite] =
     useState("");
 
+  const [loading, setLoading] =
+    useState(false);
+
+  const [submitted, setSubmitted] =
+    useState(false);
+
+  const [message, setMessage] =
+    useState("");
+
+  const handleAuditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!website.trim() || loading) return;
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const res = await submitToFormSubmit({
+        subject: `Service Banner Website Audit Request — ${website.trim()}`,
+        data: {
+          "Website URL": website.trim(),
+          Source: "Services Dynamic Results Banner",
+          Headline: c.headline,
+        },
+      });
+
+      if (res.success) {
+        setSubmitted(true);
+        setWebsite("");
+      } else {
+        setMessage(res.message);
+      }
+    } catch {
+      setMessage("Failed to submit request. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     setMounted(true);
 
@@ -313,46 +353,66 @@ export default function IGRResultsHero({
           </p>
 
           {/* FORM */}
-          <form
-            className={`form-row reveal ${
-              mounted ? "in" : ""
-            }`}
-            style={{
-              transitionDelay: "240ms",
-            }}
-            onSubmit={(e) =>
-              e.preventDefault()
-            }
-          >
-
-            <input
-              type="text"
-              value={website}
-              onChange={(e) =>
-                setWebsite(e.target.value)
-              }
-              placeholder={
-                c.inputPlaceholder
-              }
-              aria-label={
-                c.inputPlaceholder
-              }
-            />
-
-            <button type="submit">
-              {c.ctaLabel}
-
-              <span
-                className="shine"
-                aria-hidden="true"
+          {submitted ? (
+            <div
+              className={`form-row reveal in`}
+              style={{
+                padding: "16px 20px",
+                background: "rgba(16, 185, 129, 0.15)",
+                border: "1px solid rgba(16, 185, 129, 0.4)",
+                borderRadius: "12px",
+                color: "#10b981",
+                fontSize: "14px",
+                fontWeight: 600,
+              }}
+            >
+              ✓ Thank you! Your free audit request has been sent to our growth team.
+            </div>
+          ) : (
+            <form
+              className={`form-row reveal ${
+                mounted ? "in" : ""
+              }`}
+              style={{
+                transitionDelay: "240ms",
+              }}
+              onSubmit={handleAuditSubmit}
+            >
+              <input
+                type="text"
+                required
+                name="websiteUrl"
+                value={website}
+                onChange={(e) =>
+                  setWebsite(e.target.value)
+                }
+                placeholder={
+                  c.inputPlaceholder
+                }
+                aria-label={
+                  c.inputPlaceholder
+                }
               />
 
-              <span className="arrow">
-                →
-              </span>
-            </button>
+              <button type="submit" disabled={loading} style={{ opacity: loading ? 0.7 : 1 }}>
+                {loading ? "Sending..." : c.ctaLabel}
 
-          </form>
+                <span
+                  className="shine"
+                  aria-hidden="true"
+                />
+
+                <span className="arrow">
+                  →
+                </span>
+              </button>
+            </form>
+          )}
+          {message && (
+            <p style={{ color: "#f87171", fontSize: "12px", marginTop: "8px" }}>
+              {message}
+            </p>
+          )}
         </div>
 
         {/* RIGHT CONTENT */}

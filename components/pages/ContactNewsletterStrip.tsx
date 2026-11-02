@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function ContactNewsletterStrip() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -10,25 +12,28 @@ export default function ContactNewsletterStrip() {
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || loading) return;
+    if (!email.trim() || loading) return;
 
     setLoading(true);
+    setMsg("");
     try {
-      const res = await fetch("/api/newsletter/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source: "footer-newsletter-strip" }),
+      const res = await submitToFormSubmit({
+        subject: "Newsletter Subscription — Weekly Growth Dispatch",
+        data: {
+          Email: email.trim(),
+          Source: "Contact Page Newsletter Strip",
+        },
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
+
+      if (res.success) {
         setSubscribed(true);
-        setMsg(data.alreadySubscribed ? "Already Subscribed!" : "Subscribed!");
+        setMsg("Thank you for subscribing!");
         setEmail("");
       } else {
-        alert(data.message || "Failed to subscribe. Please try again.");
+        setMsg(res.message);
       }
-    } catch (err) {
-      alert("Network error. Please try again.");
+    } catch {
+      setMsg("Failed to subscribe. Please try again later.");
     } finally {
       setLoading(false);
     }

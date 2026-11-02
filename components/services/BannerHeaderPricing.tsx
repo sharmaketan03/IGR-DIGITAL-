@@ -10,6 +10,7 @@ export type BannerPricingPlan = {
   period?: string;
   description?: string;
   features: string[];
+  popular?: boolean;
   ctaText?: string;
   ctaHref?: string;
 };
@@ -21,6 +22,8 @@ export type BannerHeaderPricingProps = {
   plans: BannerPricingPlan[];
   footerActionText?: string;
   footerActionHref?: string;
+  bottomNote?: string;
+  hideBottomHelper?: boolean;
 };
 
 export default function BannerHeaderPricing({
@@ -30,6 +33,8 @@ export default function BannerHeaderPricing({
   plans,
   footerActionText = "How Our Strategy Works",
   footerActionHref = "#process",
+  bottomNote,
+  hideBottomHelper = false,
 }: BannerHeaderPricingProps) {
   if (!plans || plans.length === 0) return null;
 
@@ -57,7 +62,7 @@ export default function BannerHeaderPricing({
               {eyebrow}
             </span>
           )}
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0B1120]">
+          <h2 id="ecommerce-pricing-packages" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0B1120]">
             {title}
           </h2>
           {description && (
@@ -82,19 +87,28 @@ export default function BannerHeaderPricing({
               >
                 <div>
                   {/* Tier Title */}
-                  <h3 className="text-base sm:text-[17px] font-bold text-white tracking-wide">
-                    {plan.name}
-                  </h3>
+                  <div className="flex items-center gap-2">
+                    <h3 id={`pricing-plan-${plan.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`} className="text-base sm:text-[17px] font-bold text-white tracking-wide">
+                      {plan.name}
+                    </h3>
+                    {plan.popular && (
+                      <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                        Most Popular
+                      </span>
+                    )}
+                  </div>
 
                   {/* Price */}
                   <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-[34px] font-black text-white tracking-tight">
+                    <span className="text-2xl sm:text-[28px] font-black text-white tracking-tight">
                       {plan.price || "Custom"}
                     </span>
                   </div>
-                  <span className="text-xs text-blue-200/80 font-medium">
-                    {plan.period ? `per ${plan.period.replace(/^\//, "")}` : "per month"}
-                  </span>
+                  {plan.period && (
+                    <span className="text-xs text-blue-200/80 font-medium">
+                      {plan.period.replace(/^\//, "")}
+                    </span>
+                  )}
                 </div>
 
                 {/* Light Blue Circular Badge Icon at Top-Right */}
@@ -158,16 +172,25 @@ export default function BannerHeaderPricing({
 
         </div>
 
+        {/* Bottom Note */}
+        {bottomNote && (
+          <p className="mt-6 text-center text-xs text-slate-500 max-w-3xl mx-auto leading-relaxed">
+            {bottomNote}
+          </p>
+        )}
+
         {/* Bottom Custom Quote Helper */}
-        <p className="mt-8 text-center text-xs text-slate-500">
-          Need a tailored multi-channel scope?{" "}
-          <Link
-            href="/contact"
-            className="font-bold text-[#0066CC] hover:underline"
-          >
-            Talk to our senior strategists for a custom proposal.
-          </Link>
-        </p>
+        {!hideBottomHelper && (
+          <p className="mt-4 text-center text-xs text-slate-500">
+            Need a tailored multi-channel scope?{" "}
+            <Link
+              href="/contact"
+              className="font-bold text-[#0066CC] hover:underline"
+            >
+              Talk to our senior strategists for a custom proposal.
+            </Link>
+          </p>
+        )}
 
       </div>
     </section>

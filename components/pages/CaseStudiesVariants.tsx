@@ -12,7 +12,7 @@ import {
   ChevronRight,
   Quote,
 } from "lucide-react";
-import { DIVERSE_CASE_STUDIES } from "@/components/Data/diverseCaseStudies";
+import { DIVERSE_CASE_STUDIES, type IndustryCaseStudy } from "@/components/Data/diverseCaseStudies";
 
 export type HeroColorTheme =
   | "blue" // Standard / Ecommerce / Platform (Clean Light Sky/Blue)
@@ -159,13 +159,20 @@ export function CaseStudiesBentoVariant({
   theme = "blue",
   customTitle,
   customEyebrow,
+  customStudy,
+  ctaText,
+  ctaHref,
 }: {
   studyKey?: string;
   theme?: HeroColorTheme;
   customTitle?: string;
   customEyebrow?: string;
+  customStudy?: Partial<IndustryCaseStudy>;
+  ctaText?: string;
+  ctaHref?: string;
 }) {
-  const study = DIVERSE_CASE_STUDIES[studyKey] || DIVERSE_CASE_STUDIES.saas;
+  const baseStudy = DIVERSE_CASE_STUDIES[studyKey] || DIVERSE_CASE_STUDIES.saas;
+  const study = customStudy ? { ...baseStudy, ...customStudy } : baseStudy;
   const t = THEME_STYLES[theme] || THEME_STYLES.blue;
 
   return (
@@ -277,10 +284,10 @@ export function CaseStudiesBentoVariant({
 
             {/* CTA action */}
             <Link
-              href="/contact"
+              href={ctaHref || "/contact"}
               className={`group flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r ${t.btnGrad} py-3 text-xs font-bold shadow-md ${t.btnShadow} transition hover:brightness-105`}
             >
-              <span>Engineer Similar Growth For Your Brand</span>
+              <span>{ctaText || "Engineer Similar Growth For Your Brand"}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

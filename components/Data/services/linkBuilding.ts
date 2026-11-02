@@ -456,7 +456,7 @@ export const linkBuildingData: ServicePageData = {
         title: "Compounding Rank Increases",
         description:
           "Each quality link adds to the last. As your authority grows, new pages rank faster and older pages hold their positions.",
-        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-5 lg:row-span-2 min-h-[560px]",
       },
       {
@@ -464,7 +464,7 @@ export const linkBuildingData: ServicePageData = {
         title: "Backlink Gap Analysis",
         description:
           "We study your competitors' links to find the best opportunities for you.",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-3 min-h-[270px]",
       },
       {
@@ -472,7 +472,7 @@ export const linkBuildingData: ServicePageData = {
         title: "Target Prospecting",
         description:
           "We build a list of relevant sites, blogs and journalists in your niche.",
-        image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
@@ -480,7 +480,7 @@ export const linkBuildingData: ServicePageData = {
         title: "Custom Content Pitching",
         description:
           "Every pitch is personal, useful and written for the editor's audience.",
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
@@ -488,7 +488,7 @@ export const linkBuildingData: ServicePageData = {
         title: "Link Quality Review",
         description:
           "Every link is checked for relevance, traffic and safety before we report it.",
-        image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-3 min-h-[270px]",
       },
     ],
@@ -557,7 +557,7 @@ export const linkBuildingData: ServicePageData = {
         readTime: "7 min read",
         excerpt: "How to earn links safely and steadily through manual outreach and editorial relationships.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "SaaS Link Building Strategies That Work",
@@ -565,7 +565,7 @@ export const linkBuildingData: ServicePageData = {
         readTime: "6 min read",
         excerpt: "Where to find links that matter for software brands and how to win tool roundups and comparison placements.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "How to Audit Your Backlink Profile",
@@ -573,7 +573,7 @@ export const linkBuildingData: ServicePageData = {
         readTime: "8 min read",
         excerpt: "Spot weak links and find new opportunities to accelerate your domain authority growth safely.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
     ],
   },

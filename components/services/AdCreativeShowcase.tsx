@@ -16,14 +16,29 @@ import {
   Share2,
 } from "lucide-react";
 
+export interface AdCreativeItem {
+  id: string;
+  channel: string;
+  format: string;
+  headline: string;
+  hook: string;
+  metrics: string;
+  image: string;
+  badge: string;
+  tagColor: string;
+}
+
 export interface AdCreativeShowcaseProps {
   eyebrow?: string;
   title?: string;
   highlightText?: string;
   description?: string;
+  cards?: AdCreativeItem[];
+  buttonText?: string;
+  buttonHref?: string;
 }
 
-const CREATIVE_SHOWCASE_ITEMS = [
+const CREATIVE_SHOWCASE_ITEMS: AdCreativeItem[] = [
   {
     id: "ugc-1",
     channel: "Meta Reels & TikTok",
@@ -31,7 +46,7 @@ const CREATIVE_SHOWCASE_ITEMS = [
     headline: "Stop Scrolling — The Cleanest Ergonomic Desk Setup",
     hook: "Hook Rate: 48.2% · Hold Rate: 34%",
     metrics: "4.9x ROAS · $14.20 CPA",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80&fm=webp",
     badge: "Top Winner",
     tagColor: "bg-pink-500/10 text-pink-600 border-pink-200",
   },
@@ -42,7 +57,7 @@ const CREATIVE_SHOWCASE_ITEMS = [
     headline: "Commercial Intent Buyer Search Match",
     hook: "CTR: 5.8% · High Intent Intent Score",
     metrics: "5.8x ROAS · $28.40 CAC",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80&fm=webp",
     badge: "Scale Asset",
     tagColor: "bg-blue-500/10 text-blue-600 border-blue-200",
   },
@@ -53,7 +68,7 @@ const CREATIVE_SHOWCASE_ITEMS = [
     headline: "How We Automated 60% of Pipeline For Series A SaaS",
     hook: "Form Fill Rate: 14.2% · Enterprise VP",
     metrics: "62% Qualified Leads · $85 MQL",
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80",
+    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80&fm=webp",
     badge: "B2B Benchmark",
     tagColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
   },
@@ -64,8 +79,12 @@ export default function AdCreativeShowcase({
   title = "Ad Creatives & UGC Engineered for",
   highlightText = "High-Converting Scale",
   description = "Creative fatigue kills paid ad campaigns. We test 40+ dynamic UGC reels, founder hooks, and static assets every month to identify proven winners.",
+  cards = CREATIVE_SHOWCASE_ITEMS,
+  buttonText = "Request Creative Sample Pack",
+  buttonHref = "/contact",
 }: AdCreativeShowcaseProps) {
-  const [selectedId, setSelectedId] = useState<string>(CREATIVE_SHOWCASE_ITEMS[0].id);
+  const displayItems = cards && cards.length > 0 ? cards : CREATIVE_SHOWCASE_ITEMS;
+  const [selectedId, setSelectedId] = useState<string>(displayItems[0]?.id || "ugc-1");
 
   return (
     <section className="relative overflow-hidden bg-white py-16 sm:py-20 border-b border-slate-200">
@@ -90,7 +109,7 @@ export default function AdCreativeShowcase({
 
         {/* 3 Creative Cards Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CREATIVE_SHOWCASE_ITEMS.map((item) => {
+          {displayItems.map((item) => {
             const isSelected = selectedId === item.id;
 
             return (
@@ -103,7 +122,7 @@ export default function AdCreativeShowcase({
                     : "border-slate-200 bg-[#FAFCFF] hover:border-slate-400 hover:shadow-md"
                 }`}
               >
-                {/* Image Media Thumbnail with Overlay Badges (Sharp edges, no video play icon) */}
+                {/* Image Media Thumbnail with Overlay Badges */}
                 <div className="relative h-52 w-full overflow-hidden bg-slate-900 border-b border-slate-200">
                   <Image
                     src={item.image}
@@ -174,14 +193,14 @@ export default function AdCreativeShowcase({
           <div className="flex items-center justify-center sm:justify-start gap-2.5">
             <Sparkles className="h-4 w-4 text-blue-600 shrink-0" />
             <p className="text-xs text-slate-700">
-              Want our media buying squad to script, edit, and launch 20+ viral creatives for your brand?
+              Want our media buying squad to script, edit, and launch high-converting creatives for your brand?
             </p>
           </div>
           <Link
-            href="/contact"
+            href={buttonHref}
             className="mt-3 sm:mt-0 inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
           >
-            <span>Request Creative Sample Pack</span>
+            <span>{buttonText}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

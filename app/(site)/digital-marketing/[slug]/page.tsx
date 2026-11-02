@@ -1,3 +1,4 @@
-import ServiceDynamicPage from "@/app/services/[slug]/page";
+import ServiceDynamicPage, { generateStaticParams, generateMetadata } from "@/app/services/[slug]/page";
 
+export { generateStaticParams, generateMetadata };
 export default ServiceDynamicPage;

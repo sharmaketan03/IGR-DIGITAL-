@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { slugifyHeading as slugify } from "@/lib/slugify";
 import { Cpu, Database, Flame, Layers, Search, Sparkles, Wrench } from "lucide-react";
 
 export interface ToolItem {
@@ -68,8 +69,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Ahrefs"
           >
             <img
-              src="/toolLogos/ahrefs.png"
+              src="/toolLogos/ahrefs.webp"
               alt="Ahrefs Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -82,6 +85,8 @@ function ToolLogo({ id }: { id: string }) {
             <img
               src="/toolLogos/semrush.svg"
               alt="Semrush Logo"
+              width={20}
+              height={20}
               className="h-5 w-5 brightness-0 invert object-contain"
               loading="lazy"
             />
@@ -96,8 +101,10 @@ function ToolLogo({ id }: { id: string }) {
           title="Screaming Frog SEO Spider"
         >
           <img
-            src="/toolLogos/screamingfrog.png"
+            src="/toolLogos/screamingfrog.webp"
             alt="Screaming Frog Logo"
+            width={28}
+            height={28}
             className="h-7 w-7 object-contain"
             loading="lazy"
           />
@@ -113,8 +120,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Google Search Console"
           >
             <img
-              src="/toolLogos/gsc.png"
+              src="/toolLogos/gsc.webp"
               alt="Google Search Console Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -125,8 +134,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Google Analytics 4"
           >
             <img
-              src="/toolLogos/googleanalytics.png"
+              src="/toolLogos/googleanalytics.webp"
               alt="Google Analytics Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -145,6 +156,8 @@ function ToolLogo({ id }: { id: string }) {
             <img
               src="/toolLogos/looker.svg"
               alt="Looker Studio Logo"
+              width={20}
+              height={20}
               className="h-5 w-5 object-contain"
               loading="lazy"
             />
@@ -155,8 +168,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Google BigQuery"
           >
             <img
-              src="/toolLogos/bigquery.png"
+              src="/toolLogos/bigquery.webp"
               alt="Google BigQuery Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -173,8 +188,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Surfer SEO"
           >
             <img
-              src="/toolLogos/surferseo.png"
+              src="/toolLogos/surferseo.webp"
               alt="Surfer SEO Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -185,8 +202,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Clearscope"
           >
             <img
-              src="/toolLogos/clearscope.png"
+              src="/toolLogos/clearscope.webp"
               alt="Clearscope Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -203,8 +222,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Hotjar"
           >
             <img
-              src="/toolLogos/hotjar.png"
+              src="/toolLogos/hotjar.webp"
               alt="Hotjar Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -215,8 +236,10 @@ function ToolLogo({ id }: { id: string }) {
             title="Microsoft Clarity"
           >
             <img
-              src="/toolLogos/clarity.png"
+              src="/toolLogos/clarity.webp"
               alt="Microsoft Clarity Logo"
+              width={24}
+              height={24}
               className="h-6 w-6 object-contain"
               loading="lazy"
             />
@@ -254,7 +277,7 @@ export default function TechStackGrid({
             <Cpu className="h-3.5 w-3.5 text-[#EA4335]" />
             {eyebrow}
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl lg:text-5xl">
+          <h2 id="tech-stack-grid" className="mt-4 text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl lg:text-5xl">
             {title} {highlightText && <span>{highlightText}</span>}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -281,7 +304,7 @@ export default function TechStackGrid({
                   )}
                 </div>
 
-                <h3 className="mt-4 text-lg font-bold text-[#16213a] group-hover:text-[#4285F4] transition-colors">
+                <h3 id={`tool-${tool.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="mt-4 text-lg font-bold text-[#16213a] group-hover:text-[#4285F4] transition-colors">
                   {tool.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">

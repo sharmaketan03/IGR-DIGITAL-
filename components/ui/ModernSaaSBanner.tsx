@@ -47,7 +47,7 @@ export default function ModernSaaSBanner({
   titleLine2,
   description,
   ctaText,
-  ctaHref = "https://wa.me/919876543210",
+  ctaHref = "https://wa.me/919772925270",
   className = "",
 }: ModernSaaSBannerProps) {
   switch (type) {
@@ -319,7 +319,7 @@ export default function ModernSaaSBanner({
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold text-blue-700">
                   <Sparkles className="h-3 w-3 text-blue-600" />
-                  <span>{badge || "AI & Search Innovation"}</span>
+                  <span>{badge || "AI & Search Innovation"} </span>
                 </div>
 
                 <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#0F172A] leading-[1.15]">

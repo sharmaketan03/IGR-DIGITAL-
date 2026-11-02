@@ -12,8 +12,14 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Digital Marketing",
-  description: "Digital Marketing Agency",
+  metadataBase: new URL("https://igrdigital.com"),
+  title: {
+    default: "SEO & Digital Marketing Agency | AI Search | IGR Digital",
+    template: "%s",
+  },
+  description:
+    "IGR Digital is an SEO and digital marketing agency offering SEO, AI search, PPC and content. Get a free SEO audit and a clear growth plan.",
+  archives: ["/sitemap.xml"],
 };
 
 export default function RootLayout({
@@ -26,10 +32,21 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} font-sans h-full antialiased`}
     >
+      <head>
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+      </head>
       <body className="font-sans min-h-full flex flex-col">
+        {/* Skip to Content for Keyboard Accessibility */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-white focus:text-[#0041CD] focus:font-bold focus:shadow-xl focus:rounded-md focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
         <Header />
 
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           {children}
         </main>
 

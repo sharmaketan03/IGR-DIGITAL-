@@ -130,16 +130,16 @@ export default function DeliverablesMatrix({
           centerPerson: {
             name: "Retail Lead",
             role: "Dedicated E-Com Strategist",
-            avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=240&auto=format&fit=crop&q=80",
+            avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=240&auto=format&fit=crop&q=80&fm=webp",
           },
           teamMembers: [
-            { role: "Conversion Rate Specialist", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-            { role: "Catalog Architect", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
-            { role: "Product Copywriter", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80" },
-            { role: "Technical Shopify Lead", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80" },
-            { role: "Feed & Schema SME", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80" },
-            { role: "Digital PR Lead", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-            { role: "Commercial Data Analyst", avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&auto=format&fit=crop&q=80" },
+            { role: "Conversion Rate Specialist", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Catalog Architect", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Product Copywriter", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Technical Shopify Lead", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Feed & Schema SME", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Digital PR Lead", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Commercial Data Analyst", avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&auto=format&fit=crop&q=80&fm=webp" },
           ],
         },
         {
@@ -160,14 +160,14 @@ export default function DeliverablesMatrix({
           centerPerson: {
             name: "Analytics Lead",
             role: "Head of Retail Data",
-            avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
+            avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80&fm=webp",
           },
           teamMembers: [
-            { role: "API Integration Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-            { role: "Data Pipeline Engineer", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-            { role: "Stock Forecast Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-            { role: "Algorithm Monitor", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&auto=format&fit=crop&q=80" },
-            { role: "Attribution Specialist", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" },
+            { role: "API Integration Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Data Pipeline Engineer", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Stock Forecast Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Algorithm Monitor", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Attribution Specialist", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80&fm=webp" },
           ],
         },
         {
@@ -187,12 +187,12 @@ export default function DeliverablesMatrix({
           centerPerson: {
             name: "Sprint Lead",
             role: "Retail Growth Director",
-            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
+            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80&fm=webp",
           },
           teamMembers: [
-            { role: "Campaign Director", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-            { role: "Creative Strategist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-            { role: "Rapid Deployment Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
+            { role: "Campaign Director", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Creative Strategist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+            { role: "Rapid Deployment Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
           ],
         },
       ]
@@ -216,14 +216,14 @@ export default function DeliverablesMatrix({
             centerPerson: {
               name: "PR Director",
               role: "Head of Media Outreach",
-              avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80",
+              avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80&fm=webp",
             },
             teamMembers: [
-              { role: "Journalist Relations", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-              { role: "Data Survey Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-              { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80" },
-              { role: "Digital PR Strategist", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
-              { role: "Newsroom Pitch Lead", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80" },
+              { role: "Journalist Relations", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Data Survey Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Digital PR Strategist", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Newsroom Pitch Lead", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80&fm=webp" },
             ],
           },
           {
@@ -243,12 +243,12 @@ export default function DeliverablesMatrix({
             centerPerson: {
               name: "Outreach Lead",
               role: "Senior PR Strategist",
-              avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
+              avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80&fm=webp",
             },
             teamMembers: [
-              { role: "Link Radar Engineer", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-              { role: "Toxic Link Auditor", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-              { role: "HARO Fast-Response", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
+              { role: "Link Radar Engineer", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Toxic Link Auditor", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "HARO Fast-Response", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
             ],
           },
           {
@@ -267,11 +267,11 @@ export default function DeliverablesMatrix({
             centerPerson: {
               name: "Media Lead",
               role: "VP of Digital PR",
-              avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80",
+              avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80&fm=webp",
             },
             teamMembers: [
-              { role: "Newsjack Strategist", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-              { role: "Editorial Writer", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
+              { role: "Newsjack Strategist", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+              { role: "Editorial Writer", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
             ],
           },
         ]
@@ -295,14 +295,14 @@ export default function DeliverablesMatrix({
               centerPerson: {
                 name: "AI Lead",
                 role: "Head of AI Search & Vector Modeling",
-                avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80",
+                avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80&fm=webp",
               },
               teamMembers: [
-                { role: "Entity Graph Architect", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-                { role: "Prompt Engineer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                { role: "RAG Retrieval SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                { role: "Vector Content Lead", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
-                { role: "Knowledge Graph Dev", avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=80" },
+                { role: "Entity Graph Architect", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "Prompt Engineer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "RAG Retrieval SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "Vector Content Lead", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "Knowledge Graph Dev", avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=80&fm=webp" },
               ],
             },
             {
@@ -322,11 +322,11 @@ export default function DeliverablesMatrix({
               centerPerson: {
                 name: "Data Lead",
                 role: "Chief AI Data Scientist",
-                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80",
+                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80&fm=webp",
               },
               teamMembers: [
-                { role: "LLM Pipeline Dev", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80" },
-                { role: "Citation Analyst", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
+                { role: "LLM Pipeline Dev", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "Citation Analyst", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
               ],
             },
             {
@@ -345,11 +345,11 @@ export default function DeliverablesMatrix({
               centerPerson: {
                 name: "Strategy Lead",
                 role: "VP of Generative Search",
-                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
+                avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80&fm=webp",
               },
               teamMembers: [
-                { role: "AEO Specialist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-                { role: "Search Architect", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
+                { role: "AEO Specialist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                { role: "Search Architect", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
               ],
             },
           ]
@@ -373,14 +373,14 @@ export default function DeliverablesMatrix({
                 centerPerson: {
                   name: "Regional Director",
                   role: `Dedicated ${locTitle} Strategist`,
-                  avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&auto=format&fit=crop&q=80",
+                  avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&auto=format&fit=crop&q=80&fm=webp",
                 },
                 teamMembers: [
-                  { role: "Local Map-Pack Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Regional Copywriter", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Local Citation SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Geo-Ads Manager", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Inbound Lead CRO", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80" },
+                  { role: "Local Map-Pack Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Regional Copywriter", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Local Citation SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Geo-Ads Manager", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Inbound Lead CRO", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80&fm=webp" },
                 ],
               },
               {
@@ -400,11 +400,11 @@ export default function DeliverablesMatrix({
                 centerPerson: {
                   name: "Geo-Tech Lead",
                   role: "Local Grid Specialist",
-                  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
+                  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80&fm=webp",
                 },
                 teamMembers: [
-                  { role: "Map Algorithm Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Call Attribution Dev", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
+                  { role: "Map Algorithm Lead", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Call Attribution Dev", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
                 ],
               },
               {
@@ -423,11 +423,11 @@ export default function DeliverablesMatrix({
                 centerPerson: {
                   name: "Client Lead",
                   role: `Regional Lead · ${locTitle}`,
-                  avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80",
+                  avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80&fm=webp",
                 },
                 teamMembers: [
-                  { role: "Account Director", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                  { role: "Operations Lead", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
+                  { role: "Account Director", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                  { role: "Operations Lead", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
                 ],
               },
             ]
@@ -451,14 +451,14 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "PPC Director",
                     role: "Head of Paid Acquisition",
-                    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "Google Ads Specialist", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Meta Ad Buyer", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Creative Strategist", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Landing Page CRO", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Attribution Engineer", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
+                    { role: "Google Ads Specialist", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Meta Ad Buyer", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Creative Strategist", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Landing Page CRO", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Attribution Engineer", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
                 {
@@ -478,11 +478,11 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "Attribution Lead",
                     role: "Senior Tracking Engineer",
-                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "CAPI Server Engineer", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Looker Studio Dev", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
+                    { role: "CAPI Server Engineer", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Looker Studio Dev", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
                 {
@@ -501,11 +501,11 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "Media Lead",
                     role: "Senior Growth Strategist",
-                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "Creative Producer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Performance Director", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
+                    { role: "Creative Producer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Performance Director", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
               ]
@@ -528,16 +528,16 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "Dedicated Lead",
                     role: "Dedicated Internet Marketer",
-                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "Conversion Rate Optimizer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Chief Principal Industry Strategist", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Digital PR Lead", avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=80" },
-                    { role: "SEO Content Strategist", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Solutions Architect", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80" },
+                    { role: "Conversion Rate Optimizer", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Chief Principal Industry Strategist", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Industry SME", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Digital PR Lead", avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "SEO Content Strategist", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Solutions Architect", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
                 {
@@ -558,12 +558,12 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "Tech Director",
                     role: "Head of Marketing Tech",
-                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "Data Engineer", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Algorithm Analyst", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Crawl Architect", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80" },
+                    { role: "Data Engineer", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Algorithm Analyst", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Crawl Architect", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
                 {
@@ -583,27 +583,27 @@ export default function DeliverablesMatrix({
                   centerPerson: {
                     name: "Strategy Lead",
                     role: "Client Strategy Director",
-                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80",
+                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80&fm=webp",
                   },
                   teamMembers: [
-                    { role: "Agile Scrum Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80" },
-                    { role: "Executive Strategist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" },
+                    { role: "Agile Scrum Lead", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80&fm=webp" },
+                    { role: "Executive Strategist", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80&fm=webp" },
                   ],
                 },
               ]);
 
   // 3. MID FEATURE (PART 2) - PAGE-SPECIFIC VIDEO TITLE, DESCRIPTION, PILLS & IMAGE
   const midFeatureGirlImg = isEcom
-    ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=350&auto=format&fit=crop&q=80"
+    ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=350&auto=format&fit=crop&q=80&fm=webp"
     : isBacklinks
-      ? "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=350&auto=format&fit=crop&q=80"
+      ? "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=350&auto=format&fit=crop&q=80&fm=webp"
       : isAi
-        ? "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=350&auto=format&fit=crop&q=80"
+        ? "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=350&auto=format&fit=crop&q=80&fm=webp"
         : isLoc
-          ? "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=350&auto=format&fit=crop&q=80"
+          ? "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=350&auto=format&fit=crop&q=80&fm=webp"
           : isPpc
-            ? "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=350&auto=format&fit=crop&q=80"
-            : "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=350&auto=format&fit=crop&q=80";
+            ? "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=350&auto=format&fit=crop&q=80&fm=webp"
+            : "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=350&auto=format&fit=crop&q=80&fm=webp";
 
   const resolvedMidFeature =
     midFeature ||
@@ -741,7 +741,7 @@ export default function DeliverablesMatrix({
           "Retail algorithms don't just judge keywords — they evaluate shopper intent, stock accuracy, and speed. When you combine clean faceted architecture with strategic category siloing, your catalog captures shoppers at the moment they are ready to purchase.",
         authorName: "Sarah Chen",
         authorRole: "Head of E-Commerce Search Performance",
-        avatarUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80",
+        avatarUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80&fm=webp",
       }
       : isBacklinks
         ? {
@@ -750,7 +750,7 @@ export default function DeliverablesMatrix({
             "A single high-tier editorial link on a legitimate news publication passes more sustainable algorithmic trust than hundreds of directory links. We craft proprietary industry data studies that journalists naturally want to quote and hyperlink.",
           authorName: "Julian Ross",
           authorRole: "Head of Digital PR & Media Outreach",
-          avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80",
+          avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80&fm=webp",
         }
         : isAi
           ? {
@@ -759,7 +759,7 @@ export default function DeliverablesMatrix({
               "Generative AI engines like ChatGPT and Perplexity don't just index keywords; they retrieve trusted semantic entities. By structuring your content around verifiable entity attributes and question-answer data models, your brand becomes the default cited recommendation in AI searches.",
             authorName: "Elena Rostova",
             authorRole: "Head of AI Search & Vector Modeling",
-            avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
+            avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80&fm=webp",
           }
           : isLoc
             ? {
@@ -768,7 +768,7 @@ export default function DeliverablesMatrix({
                 `In competitive markets like ${locTitle}, winning local search dominance requires understanding regional buyer behavior. When you pair localized intent modeling with high-authority local PR, ready-to-buy customers find your brand first.`,
               authorName: "Marcus Vance",
               authorRole: `Regional Director of Client Strategy · ${locTitle}`,
-              avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80",
+              avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80&fm=webp",
             }
             : isPpc
               ? {
@@ -777,7 +777,7 @@ export default function DeliverablesMatrix({
                   "In an era where every ad platform uses AI automated bidding, creative testing and conversion rate engineering are your only real unfair advantages. We constantly test high-converting angles that capture intent while ruthlessly eliminating wasted ad spend.",
                 authorName: "Kayla Jenkins",
                 authorRole: "Senior Director of Paid Performance",
-                avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80",
+                avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80&fm=webp",
               }
               : {
                 title: "How Our SEO Experts Approach Your Success",
@@ -785,7 +785,7 @@ export default function DeliverablesMatrix({
                   "Most of the things that quietly hurt organic performance never announce themselves, whether it's an algorithm update or a crawler getting blocked at your firewall. We watch for them daily so you hear it from us first, with a plan attached, instead of finding it in a traffic report.",
                 authorName: "Jordan D.",
                 authorRole: "Head of Search Performance",
-                avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80",
+                avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80&fm=webp",
               });
 
   const [activeTabId, setActiveTabId] = useState(resolvedTabs[0]?.id || "expertise");
@@ -808,7 +808,7 @@ export default function DeliverablesMatrix({
                 {eyebrow}
               </span>
             )}
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0B1222] tracking-tight leading-snug">
+            <h2 id="the-e-commerce-seo-agency-that-blends-architecture-technology-and-conversion" className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#0B1222] tracking-tight leading-snug">
               {resolvedMainTitle}
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 max-w-3xl mx-auto font-normal">
@@ -841,7 +841,7 @@ export default function DeliverablesMatrix({
 
               {/* Left Column: Heading, Paragraph, Emoji Bullets, CTA link */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <h3 className="text-xl sm:text-2xl lg:text-[24px] font-extrabold text-[#0F172A] leading-snug">
+                <h3 id="dedicated-ecommerce-squad" className="text-xl sm:text-2xl lg:text-[24px] font-extrabold text-[#0F172A] leading-snug">
                   {currentTab.headlineTitle}
                 </h3>
                 <p className="mt-3.5 text-[14px] sm:text-[15px] leading-relaxed text-[#475569]">
@@ -892,7 +892,7 @@ export default function DeliverablesMatrix({
                     <div className="relative z-10 flex flex-col items-center">
                       <div className="relative h-20 w-20 rounded-full border-[3.5px] border-[#0066CC] overflow-hidden shadow-md bg-white">
                         <Image
-                          src={currentTab.centerPerson?.avatar || "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80"}
+                          src={currentTab.centerPerson?.avatar || "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80&fm=webp"}
                           alt="Dedicated Strategist"
                           fill
                           className="object-cover"
@@ -909,48 +909,48 @@ export default function DeliverablesMatrix({
                         Google Ads Specialist
                       </span>
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                     </div>
 
                     <div className="absolute top-10 right-4 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Meta Ad Buyer</span>
                     </div>
 
                     <div className="absolute bottom-12 right-2 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Creative Strategist</span>
                     </div>
 
                     <div className="absolute -bottom-2 right-14 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Landing Page CRO</span>
                     </div>
 
                     <div className="absolute -bottom-2 left-14 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Attribution Engineer</span>
                     </div>
 
                     <div className="absolute top-1/2 -translate-y-1/2 left-0 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Content Strategist</span>
                     </div>
 
                     <div className="absolute top-10 left-6 flex flex-col items-center">
                       <div className="relative h-10 w-10 rounded-full border-2 border-white overflow-hidden shadow-xs bg-white">
-                        <Image src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80" alt="Specialist" fill className="object-cover" />
+                        <Image src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80&fm=webp" alt="Specialist" fill className="object-cover" />
                       </div>
                       <span className="text-[8px] font-semibold text-[#475569] mt-0.5 whitespace-nowrap">Solutions Architect</span>
                     </div>
@@ -1022,7 +1022,7 @@ export default function DeliverablesMatrix({
                     <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Agile Pacing</span>
-                        <h4 className="text-sm font-extrabold text-[#0B1222]">Weekly Growth Sprint Board</h4>
+                        <p className="text-sm font-extrabold text-[#0B1222]">Weekly Growth Sprint Board</p>
                       </div>
                       <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
                         Sprint 12 Active
@@ -1134,17 +1134,21 @@ export default function DeliverablesMatrix({
 
           {/* Right: Headline + Description + Light Grey Pill Tags */}
           <div className="lg:col-span-7 xl:col-span-7">
-            <h2 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0F172A] leading-snug">
+            <h2 id="retail-architecture-conversion-optimization" className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0F172A] leading-snug">
               {resolvedMidFeature.subheading ? (
                 <>
                   <span className="text-[#0066CC] block">{resolvedMidFeature.title}</span>
-                  <span className="text-sm sm:text-base font-bold text-slate-700 block mt-1">{resolvedMidFeature.subheading}</span>
+                  <span className="text-base sm:text-lg font-bold text-slate-700 block mt-1.5">{resolvedMidFeature.subheading}</span>
+                </>
+              ) : resolvedMidFeature.title.startsWith("Where") ? (
+                <>
+                  <span className="text-[#0066CC]">
+                    {resolvedMidFeature.title.includes(":") ? resolvedMidFeature.title.split(":")[0] + ":" : "Where Foundational ROI Meets AI-Powered Bid Strategy:"}
+                  </span>{" "}
+                  {resolvedMidFeature.title.includes(":") ? resolvedMidFeature.title.split(":").slice(1).join(":").trim() : resolvedMidFeature.title}
                 </>
               ) : (
-                <>
-                  <span className="text-[#0066CC]">Where Foundational SEO Meets AI-Powered Innovation:</span>{" "}
-                  {resolvedMidFeature.title.replace(/^Where Foundational SEO Meets AI-Powered Innovation:\s*/i, "")}
-                </>
+                <span className="text-[#0B1222]">{resolvedMidFeature.title}</span>
               )}
             </h2>
             <p className="mt-3.5 text-[14px] sm:text-[15px] leading-relaxed text-[#475569]">
@@ -1175,7 +1179,7 @@ export default function DeliverablesMatrix({
             {/* Left: Headline + Quote + Author Attribution */}
             <div className="lg:col-span-8 flex flex-col justify-between">
               <div>
-                <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0066CC] leading-snug">
+                <h3 id="ecommerce-seo-experts-approach" className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0066CC] leading-snug">
                   {resolvedExpertQuote.title}
                 </h3>
                 <blockquote className="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#1E293B] font-normal">
@@ -1184,7 +1188,7 @@ export default function DeliverablesMatrix({
               </div>
 
               <div className="mt-7 pt-4 border-t border-blue-200/70">
-                <h4 className="text-sm sm:text-base font-bold text-[#0F172A]">{resolvedExpertQuote.authorName}</h4>
+                <p className="text-sm sm:text-base font-bold text-[#0F172A]">{resolvedExpertQuote.authorName}</p>
                 <p className="text-xs sm:text-sm font-medium text-[#64748B]">{resolvedExpertQuote.authorRole}</p>
               </div>
             </div>
@@ -1195,7 +1199,7 @@ export default function DeliverablesMatrix({
                 <Image
                   src={
                     resolvedExpertQuote.avatarUrl ||
-                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80"
+                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80&fm=webp"
                   }
                   alt={resolvedExpertQuote.avatarAlt || resolvedExpertQuote.authorName}
                   fill

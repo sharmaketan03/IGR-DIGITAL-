@@ -106,7 +106,7 @@ export default function HealthcareLandingClient() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919772925270"
                 className="rounded-full bg-teal-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-teal-500/20 transition hover:bg-teal-400 hover:-translate-y-0.5"
               >
                 Claim Free Clinic Audit
@@ -205,7 +205,7 @@ export default function HealthcareLandingClient() {
         title="Get a Complete Diagnostic of Your Local Medical Search Presence"
         description="We will analyze your Google Map Pack visibility, local competitor keywords, and patient conversion funnel with zero obligation."
         primaryCtaText="Claim Your Free Audit"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="Contact Our Medical Team"
         secondaryCtaHref="/contact"
       />

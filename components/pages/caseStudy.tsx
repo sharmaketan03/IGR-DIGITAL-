@@ -1,5 +1,7 @@
 "use client";
 
+import { slugifyHeading } from '@/lib/slugify';
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -95,7 +97,7 @@ export default function CaseStudies({
     caseStudies.find((item) => item.id === activeTab) ?? caseStudies[0];
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* ===================================================
@@ -109,7 +111,7 @@ export default function CaseStudies({
             </div>
           )}
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl lg:text-[42px] lg:leading-[1.18]">
+          <h2 id="featured-case-studies" className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl lg:text-[42px] lg:leading-[1.18]">
             <span>{title} </span>
             {titleHighlight && <span>{titleHighlight}</span>}
           </h2>
@@ -154,137 +156,135 @@ export default function CaseStudies({
         </div>
 
         {/* ===================================================
-            ACTIVE CASE STUDY CONTENT (2-Column Reference Layout)
+            CASE STUDY CONTENT (All slides rendered in DOM for SSR)
             Left: Clean Typography, Descriptive narrative & Bullets
             Right: Soft Sky-Blue Canvas with Illustration / Visual
         =================================================== */}
-        <div
-          key={activeCase.id}
-          className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
-        >
-          {/* LEFT COLUMN: Clean Editorial Copy */}
-          <div className="lg:col-span-7 xl:col-span-7">
-            {/* Category / Sub-tag */}
-            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#4285F4]">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{activeCase.category || activeCase.tabName} Case Study</span>
-            </div>
+        {caseStudies.map((caseItem, idx) => {
+          const isCurrentActive = (caseItem.id === activeTab) || (!activeTab && idx === 0);
 
-            {/* Headline */}
-            <h3 className="mt-3 text-2xl font-bold tracking-tight text-[#16213a] sm:text-3xl lg:text-[34px] lg:leading-[1.25]">
-              {activeCase.title}
-            </h3>
+          return (
+            <div
+              key={caseItem.id}
+              className={`mt-12 items-center gap-10 lg:grid-cols-12 lg:gap-14 ${isCurrentActive ? "grid" : "hidden"}`}
+              aria-hidden={!isCurrentActive}
+            >
+              {/* LEFT COLUMN: Clean Editorial Copy */}
+              <div className="lg:col-span-7 xl:col-span-7">
+                {/* Category / Sub-tag */}
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#4285F4]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{caseItem.category || caseItem.tabName} Case Study</span>
+                </div>
 
-            {/* Narrative Paragraphs */}
-            <div className="mt-4 space-y-3.5 text-base sm:text-[16.5px] leading-relaxed text-slate-600">
-              <p>
-                {activeCase.description}
-              </p>
-              <p>
-                We build customised, performance-driven campaigns aligned directly with buyer intent, search opportunities and customer retention, from high-converting landing pages to multi-channel customer acquisition.
-              </p>
-            </div>
+                {/* Headline */}
+                <h3 id={`case-study-${slugifyHeading(caseItem.title)}`} className="mt-3 text-2xl font-bold tracking-tight text-[#16213a] sm:text-3xl lg:text-[34px] lg:leading-[1.25]">
+                  {caseItem.title}
+                </h3>
 
-            {/* Strategic Bullet Highlights */}
-            {activeCase.points && activeCase.points.length > 0 && (
-              <div className="mt-6 space-y-2.5">
-                {activeCase.points.map((point, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34A853]" />
-                    <span className="text-sm font-medium text-[#334155]">
-                      {point}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+                {/* Narrative Paragraphs */}
+                <div className="mt-4 space-y-3.5 text-base sm:text-[16.5px] leading-relaxed text-slate-600">
+                  <p>
+                    {caseItem.description}
+                  </p>
+                  <p>
+                    We build customised, performance-driven campaigns aligned directly with buyer intent, search opportunities and customer retention, from high-converting landing pages to multi-channel customer acquisition.
+                  </p>
+                </div>
 
-            {/* Metrics Mini-Bar (Clean Pill Badges) */}
-            {activeCase.results && activeCase.results.length > 0 && (
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {activeCase.results.map((res, i) => (
-                  <div
-                    key={i}
-                    className="rounded-xl border border-[#e2e8f0]/80 bg-[#f8fafc] p-3 text-left transition hover:border-[#4285F4]/40 hover:bg-white"
-                  >
-                    <div className="text-xl font-extrabold text-[#16213a]">
-                      {res.value}
-                    </div>
-                    <div className="text-[11px] font-bold text-[#475569]">
-                      {res.title}
-                    </div>
-                    <div className="text-[10px] text-[#94a3b8]">
-                      {res.description}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* CTA Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/case-studies/"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#4285F4] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3367d6] hover:shadow-md"
-              >
-                <span>{viewCaseStudyLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-
-              <Link
-                href={startProjectHref}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16213a] transition hover:text-[#EA4335]"
-              >
-                <span>{startProjectLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN: Rounded Soft Sky-Blue Canvas (Matching Image 2 Reference) */}
-          <div className="lg:col-span-5 xl:col-span-5">
-            <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[540px] items-center justify-center overflow-hidden rounded-[28px] bg-[#dcf0fb] p-4 sm:p-6 shadow-inner">
-
-              {/* Background ambient light */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#c8e8fa]/80 via-[#e3f4fd]/50 to-white/70" />
-
-              {/* Main Graphic / Mockup Image */}
-              <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-black/5">
-                <Image
-                  src={activeCase.image || "/hero/casestudy1.webp"}
-                  alt={activeCase.imageAlt || activeCase.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 540px"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                  priority={false}
-                />
-
-                {/* Subtle gradient vignette at bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-
-                {/* Stat Pill floating over graphic */}
-                {activeCase.results?.[0] && (
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-white/95 p-3 shadow-md backdrop-blur-sm sm:bottom-4 sm:left-4 sm:right-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                          Key Milestone
-                        </div>
-                        <div className="text-lg font-black text-[#16213a] sm:text-xl">
-                          {activeCase.results[0].value} {activeCase.results[0].title}
-                        </div>
+                {/* Strategic Bullet Highlights */}
+                {caseItem.points && caseItem.points.length > 0 && (
+                  <div className="mt-6 space-y-2.5">
+                    {caseItem.points.map((point, idx2) => (
+                      <div key={idx2} className="flex items-start gap-3">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34A853]" />
+                        <span className="text-sm font-medium text-[#334155]">
+                          {point}
+                        </span>
                       </div>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#34A853]/15 text-[#34A853]">
-                        <TrendingUp className="h-5 w-5" />
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 )}
+
+                {/* Metrics Mini-Bar (Clean Pill Badges) */}
+                {caseItem.results && caseItem.results.length > 0 && (
+                  <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {caseItem.results.map((res, i) => (
+                      <div
+                        key={i}
+                        className="rounded-xl border border-[#e2e8f0]/80 bg-[#f8fafc] p-3 text-left transition hover:border-[#4285F4]/40 hover:bg-white"
+                      >
+                        <div className="text-xl font-extrabold text-[#16213a]">
+                          {res.value}
+                        </div>
+                        <div className="text-[11px] font-bold text-[#475569]">
+                          {res.title}
+                        </div>
+                        <div className="text-[10px] text-[#94a3b8]">
+                          {res.description}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* CTA Actions */}
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/case-studies/"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#4285F4] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#3367d6] hover:shadow-md"
+                  >
+                    <span>{viewCaseStudyLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <Link
+                    href={startProjectHref}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16213a] transition hover:text-[#EA4335]"
+                  >
+                    <span>{startProjectLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN: Rounded Soft Sky-Blue Canvas */}
+              <div className="lg:col-span-5 xl:col-span-5">
+                <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[540px] items-center justify-center overflow-hidden rounded-[28px] bg-[#dcf0fb] p-4 sm:p-6 shadow-inner">
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#c8e8fa]/80 via-[#e3f4fd]/50 to-white/70" />
+                  <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-black/5">
+                    <Image
+                      src={caseItem.image || "/hero/casestudy1.webp"}
+                      alt={caseItem.imageAlt || caseItem.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 540px"
+                      className="object-cover transition-transform duration-700 hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
+                    {caseItem.results?.[0] && (
+                      <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-white/95 p-3 shadow-md backdrop-blur-sm sm:bottom-4 sm:left-4 sm:right-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                              Key Milestone
+                            </div>
+                            <div className="text-lg font-black text-[#16213a] sm:text-xl">
+                              {caseItem.results[0].value} {caseItem.results[0].title}
+                            </div>
+                          </div>
+                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#34A853]/15 text-[#34A853]">
+                            <TrendingUp className="h-5 w-5" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-        </div>
+          );
+        })}
 
       </div>
     </section>

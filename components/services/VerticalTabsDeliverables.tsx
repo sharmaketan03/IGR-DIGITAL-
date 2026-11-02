@@ -30,7 +30,7 @@ export default function VerticalTabsDeliverables({
   ctaText = "Schedule Consultation",
   ctaHref = "/contact",
 }: VerticalTabsDeliverablesProps) {
-  const [activeTab, setActiveTab] = useState(4); // Default to Real-time optimizations matching reference image
+  const [activeTab, setActiveTab] = useState(0);
 
   const defaultItems = [
     {
@@ -38,56 +38,56 @@ export default function VerticalTabsDeliverables({
       heading: "Dedicated account management team",
       p1: "Our dedicated team of search and growth specialists acts as an extension of your company. We manage every detail of strategy, technical implementations, and regular reporting.",
       p2: "This ensures you have direct access to senior strategists who understand your brand voice, commercial objectives, and industry competitive dynamics.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "Modeling & analytics",
       heading: "Modeling & analytics",
       p1: "Advanced keyword revenue forecasting, organic traffic opportunity modeling, and competitive deficit projections that guide every resource investment.",
       p2: "We build statistical models that evaluate organic ranking shifts against commercial conversion outcomes.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "Data integration",
       heading: "Data integration",
       p1: "Seamless synchronization across Google Search Console, GA4, Semrush, Ahrefs, and internal CRM checkout pipelines to create unified growth telemetry.",
       p2: "Eliminate siloed data points and gain complete clarity on what drives real bottom-line acquisition.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "Measurement unification",
       heading: "Measurement unification",
       p1: "Unified cross-channel attribution modeling that attributes organic rank gains and editorial placements to completed customer checkout sessions and pipeline revenue.",
       p2: "Measure true incrementality and multi-touch customer touchpoints accurately without vanity metrics.",
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "Real-time optimizations",
       heading: "Real-time optimizations",
       p1: "With the power of artificial intelligence and machine learning, our team will implement MMM solutions that track data, customer and visitor behavior and interactions, marketing strategy ROI, and bottom-line growth in real-time.",
       p2: "This enables you to access immediate insights to inform strategic, data-driven strategy optimizations to improve your ROI and revenue growth.",
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "Forecasting & budget optimization",
       heading: "Forecasting & budget optimization",
       p1: "Quarterly ROI roadmaps, budget allocation recommendations, and organic pipeline expansion models that maximize efficiency across all campaigns.",
       p2: "Predict future returns with high confidence based on verified historical conversion trends.",
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "AI-driven recommendations",
       heading: "AI-driven recommendations",
       p1: "Continuous automated scanning of competitor movements, search intent divergence, and algorithmic updates with concrete action steps.",
       p2: "Stay ahead of industry shifts with proactive intelligence and machine-learning driven insights.",
-      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
     {
       tabLabel: "And more",
       heading: "Comprehensive ongoing strategic growth",
       p1: "From executive board presentations to quarterly roadmap refinements, our team handles all facets of digital market expansion.",
       p2: "A long-term strategic partnership built around compounding growth and verifiable performance.",
-      image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=80&fm=webp",
     },
   ];
 
@@ -171,6 +171,9 @@ export default function VerticalTabsDeliverables({
                   <img
                     src={currentItem.image}
                     alt={currentItem.heading}
+                    width={800}
+                    height={600}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>

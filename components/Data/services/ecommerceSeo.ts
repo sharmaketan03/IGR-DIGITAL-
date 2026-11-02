@@ -13,13 +13,14 @@ import {
 import { siteContent } from "@/components/Data/homeData";
 import { servicesComparison } from "@/components/Data/servicedata";
 import type { ServicePageData } from "@/components/Data/servicePageData";
+import { ECOMMERCE_SEO_PAGE_CONTENT } from "@/content/ecommerce-seo";
 
 export const ecommerceSeoData: ServicePageData = {
   hero: {
     eyebrow: "ECOMMERCE SEO SERVICES",
     headline: "Ecommerce SEO Services That Turn Search Traffic Into Sales",
     paragraph:
-      "Most online stores don't have a traffic problem. They have a buying-traffic problem. IGR Digital is an ecommerce SEO company that helps your category pages, product pages and collections rank for the keywords shoppers actually buy on, so organic traffic turns into orders instead of just visits.",
+      "Ecommerce SEO services are strategic optimizations designed to increase organic search visibility, qualified traffic, and online sales for digital retail stores. IGR Digital is an ecommerce SEO agency that helps online stores rank category pages and product pages for commercial queries across the US, UK, Canada, Australia, and India. Request a free store audit today.",
     inputPlaceholder: "Enter your store URL",
     ctaLabel: "Get Your Free Store Audit",
     circles: [
@@ -254,50 +255,68 @@ export const ecommerceSeoData: ServicePageData = {
 
   // Section 12: Long-Form Content With Side Table of Contents
   serviceContent: {
-    eyebrow: "Ecommerce SEO",
-    title: "Ecommerce SEO Built to Turn Browsers into Loyal Buyers",
-    intro:
-      "Traffic only matters if it buys. Beyond rankings, we improve how your pages present products, build trust and guide shoppers to checkout: clearer headings, better product information, review signals, links to related products and faster load times. You get more qualified visitors and a better chance that each one becomes a customer.",
+    eyebrow: ECOMMERCE_SEO_PAGE_CONTENT.eyebrow,
+    title: ECOMMERCE_SEO_PAGE_CONTENT.title,
+    intro: ECOMMERCE_SEO_PAGE_CONTENT.intro,
     content: [
       {
-        heading: "What Is Ecommerce SEO?",
+        id: ECOMMERCE_SEO_PAGE_CONTENT.definitionSection.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.definitionSection.heading,
         paragraphs: [
-          "Ecommerce SEO is the process of optimizing your online store so it appears higher in Google when shoppers search for products you sell. It covers category pages, product pages, site structure, page speed, content and backlinks.",
-          "Unlike regular SEO, it deals with hundreds or thousands of pages, duplicate content from filters and variants, and buyers who are close to purchasing. Done well, it brings steady, high-intent traffic without paying for every click.",
-          "For most stores, organic search becomes the most cost-efficient sales channel over time. Ads stop the moment you stop paying. SEO keeps working.",
+          ECOMMERCE_SEO_PAGE_CONTENT.definitionSection.answerSnippet,
+          ECOMMERCE_SEO_PAGE_CONTENT.definitionSection.explanation,
         ],
       },
       {
-        heading: "Ecommerce SEO: What We Deliver",
-        paragraphs: [],
-        bullets: [
-          "Ecommerce SEO Audit: A full review of crawlability, indexation, speed, duplicate content, structure and keyword gaps, with a prioritized fix list.",
-          "Ecommerce Category Page SEO: Category pages usually drive the most revenue. We optimize targeting, headings, copy, internal links and filters so they rank for high-volume commercial keywords.",
-          "Product Page SEO Service: Unique titles and descriptions, product schema, image optimization, review markup and internal linking built to improve rankings and conversions.",
-          "Technical SEO: Site architecture, canonical tags, crawl budget, XML sitemaps, Core Web Vitals, pagination and faceted navigation.",
-          "Content and Keyword Strategy: Buying guides, comparison pages and category content that reach shoppers early and guide them to purchase.",
-          "Link Building and Authority: Relevant, quality backlinks and digital PR. No spammy links.",
-          "Reporting and Analytics: Clear dashboards for rankings, organic traffic, conversions and revenue.",
+        id: ECOMMERCE_SEO_PAGE_CONTENT.servicesIncluded.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.servicesIncluded.heading,
+        paragraphs: [
+          "Our ecommerce SEO services cover every tier of the modern retail conversion funnel:",
         ],
+        subBlocks: ECOMMERCE_SEO_PAGE_CONTENT.servicesIncluded.items.map((item) => ({
+          heading: item.heading,
+          paragraph: item.paragraph,
+        })),
       },
       {
-        heading: "Who Needs Ecommerce SEO?",
-        paragraphs: [
-          "Based in India or selling globally? Our ecommerce SEO services in India support Shopify, WooCommerce, Magento, BigCommerce and custom platforms for domestic and international markets.",
-        ],
-        bullets: [
-          "You run a small or growing store: You want sales without depending only on ads. This is where ecommerce SEO for small business pays off.",
-          "You are a D2C brand: You want to own your traffic instead of renting it from social platforms.",
-          "You have a large catalogue: Thousands of SKUs need structure, not guesswork.",
-          "Your ad costs keep rising: Organic traffic lowers your cost per acquisition over time.",
-          "You are migrating or redesigning: A badly handled migration can wipe out your rankings.",
-        ],
+        id: ECOMMERCE_SEO_PAGE_CONTENT.processSection.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.processSection.heading,
+        paragraphs: [ECOMMERCE_SEO_PAGE_CONTENT.processSection.intro],
+        orderedSteps: ECOMMERCE_SEO_PAGE_CONTENT.processSection.steps,
       },
       {
-        heading: "Ecommerce SEO Pricing and Packages",
-        paragraphs: [
-          "Every store has a different catalogue, competition level and growth goal, so we price each plan after reviewing your site. Share your store link for a free audit and a clear quote. See the plans above for what each package includes.",
-        ],
+        id: ECOMMERCE_SEO_PAGE_CONTENT.audienceSection.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.audienceSection.heading,
+        paragraphs: [ECOMMERCE_SEO_PAGE_CONTENT.audienceSection.intro],
+        bullets: ECOMMERCE_SEO_PAGE_CONTENT.audienceSection.bullets,
+      },
+      {
+        id: ECOMMERCE_SEO_PAGE_CONTENT.platformsSection.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.platformsSection.heading,
+        paragraphs: [ECOMMERCE_SEO_PAGE_CONTENT.platformsSection.intro],
+        subBlocks: ECOMMERCE_SEO_PAGE_CONTENT.platformsSection.platforms.map((p) => ({
+          heading: p.name,
+          paragraph: p.description,
+        })),
+      },
+      {
+        id: ECOMMERCE_SEO_PAGE_CONTENT.deliverablesSection.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.deliverablesSection.heading,
+        paragraphs: [ECOMMERCE_SEO_PAGE_CONTENT.deliverablesSection.intro],
+        bullets: ECOMMERCE_SEO_PAGE_CONTENT.deliverablesSection.items,
+      },
+      {
+        id: ECOMMERCE_SEO_PAGE_CONTENT.comparison.id,
+        heading: ECOMMERCE_SEO_PAGE_CONTENT.comparison.heading,
+        paragraphs: [ECOMMERCE_SEO_PAGE_CONTENT.comparison.intro],
+        table: {
+          headers: ECOMMERCE_SEO_PAGE_CONTENT.comparison.headers,
+          rows: ECOMMERCE_SEO_PAGE_CONTENT.comparison.rows.map((r) => ({
+            "Factor": r.factor,
+            "Ecommerce SEO Services": r.ecommerceSeo,
+            "General Website SEO": r.generalSeo,
+          })),
+        },
       },
     ],
     sidebarTitle: "Table of Contents",
@@ -307,73 +326,51 @@ export const ecommerceSeoData: ServicePageData = {
       {
         title: "On This Page",
         links: [
-          { label: "1. What Is Ecommerce SEO?", href: "#what-is" },
-          { label: "2. Ecommerce SEO: What We Deliver", href: "#deliver" },
-          { label: "3. Our Ecommerce SEO Process", href: "#process" },
-          { label: "4. Who Needs Ecommerce SEO?", href: "#who-needs" },
-          { label: "5. Ecommerce SEO Pricing and Packages", href: "#pricing" },
-          { label: "6. Ecommerce SEO Results and Case Studies", href: "#case-studies" },
-          { label: "7. Frequently Asked Questions About Ecommerce SEO", href: "#faq" },
-        ],
-      },
-      {
-        title: "Related Solutions",
-        links: [
-          { label: "About IGR Digital", href: "/about" },
-          { label: "Technical SEO Audit", href: "/technical-audit-services/" },
-          { label: "Link Building Services", href: "/link-building-services/" },
-          { label: "Client Case Studies", href: "/case-studies" },
-          { label: "Request Free Store Audit", href: "/contact" },
+          { label: "1. What Is Ecommerce SEO?", href: "#what-is-ecommerce-seo" },
+          { label: "2. What Our Services Include", href: "#what-our-ecommerce-seo-services-include" },
+          { label: "3. How Our Process Works", href: "#how-our-ecommerce-seo-process-works" },
+          { label: "4. Who Ecommerce SEO Is For", href: "#who-ecommerce-seo-is-for" },
+          { label: "5. Platforms We Work With", href: "#ecommerce-platforms-we-work-with" },
+          { label: "6. Deliverables and Output", href: "#what-you-get" },
+          { label: "7. Ecommerce vs General SEO", href: "#ecommerce-seo-vs-general-seo" },
+          { label: "8. Store FAQ", href: "#faq" },
         ],
       },
     ],
   },
 
-  // Section 17: Case Studies (id="case-studies")
+  // Section 17: Dedicated Growth Team & Case Studies
   team: {
-    eyebrow: "Proven Retail Outcomes",
+    eyebrow: "CASE STUDIES",
     title: "Ecommerce Growth Built by",
     highlightText: "Retail SEO Experts",
-    description: "Here is how our approach helps online stores grow.",
+    description: "Here is how our revenue-focused search optimization helps online stores scale.",
     cards: [
       {
-        eyebrow: "Fashion Ecommerce Store",
-        title: "Commercial category keywords and steady order growth.",
+        eyebrow: "Fashion & DTC Retail",
+        title: "Higher rankings for commercial category keywords and steady growth in organic orders.",
         description:
-          "Challenge: Strong products, but category pages stuck beyond page two. What we did: Restructured categories, optimized product pages and fixed crawl issues. Result: Higher rankings for commercial category keywords and steady growth in organic orders.",
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
-        className: "lg:col-span-5 lg:row-span-2 min-h-[560px]",
-      },
-      {
-        eyebrow: "Home and Lifestyle Store",
-        title: "Cleaned duplicate filters and grew non-branded clicks.",
-        description:
-          "Challenge: Thousands of duplicate filter pages diluting rankings. What we did: Canonical and indexing clean-up, plus new category content. Result: Faster indexing and more non-branded clicks.",
-        image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-3 min-h-[270px]",
-      },
-      {
-        eyebrow: "D2C Beauty Brand",
-        title: "Lowered CAC as organic orders compounded.",
-        description:
-          "Challenge: Heavy dependence on paid ads. What we did: Product page SEO, buying guides and schema markup. Result: Lower cost per acquisition as organic orders grew.",
-        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80",
+          "Restructured catalog taxonomy, optimized product pages, and eliminated duplicate URLs caused by faceted filters.",
+        image:
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
-        eyebrow: "Technical Commerce",
-        title: "Eliminating filter & crawl bloat.",
+        eyebrow: "Lifestyle & Home Goods",
+        title: "Faster category pages, improved Core Web Vitals, and higher conversion rates.",
         description:
-          "Speeding up catalog loading and solving complex headless and faceted navigation challenges.",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-4 min-h-[270px]",
+          "Theme and app script clean-ups, structured data markup, and mobile Core Web Vitals optimization.",
+        image:
+          "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=800&q=80&fm=webp",
+        className: "lg:col-span-5 min-h-[270px]",
       },
       {
         eyebrow: "Store Partnership",
         title: "Working as your in-house growth wing.",
         description:
           "Coordinating closely with your merchandising, inventory, and development teams.",
-        image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80",
+        image:
+          "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-3 min-h-[270px]",
       },
     ],
@@ -388,44 +385,8 @@ export const ecommerceSeoData: ServicePageData = {
   faqs: {
     eyebrow: "Frequently Asked Questions",
     title: "Frequently Asked Questions About Ecommerce SEO",
-    description: "Still have questions? Talk to an expert.",
-    faqs: [
-      {
-        question: "What is the best ecommerce SEO company for small businesses?",
-        answer:
-          "The best fit understands product and category pages, shows real ecommerce results and reports on revenue, not just rankings. For small stores, a focused plan around your highest-margin products usually beats a broad, expensive one.",
-      },
-      {
-        question: "How much do ecommerce SEO services cost?",
-        answer:
-          "Pricing depends on catalogue size, competition and goals. Small stores can start with a focused monthly package, while larger stores need custom plans. We recommend a plan after your free audit.",
-      },
-      {
-        question: "How long does ecommerce SEO take to show results?",
-        answer:
-          "Most stores see early improvements in 2-3 months and stronger revenue growth between 4 and 6 months. Competitive categories can take longer.",
-      },
-      {
-        question: "What is included in an ecommerce SEO audit?",
-        answer:
-          "A technical review, on-page analysis of category and product pages, keyword gap analysis, competitor comparison and a prioritized action plan.",
-      },
-      {
-        question: "Do you work with Shopify, WooCommerce and Magento?",
-        answer:
-          "Yes. We work across all major platforms and custom builds.",
-      },
-      {
-        question: "Is ecommerce SEO better than paid ads?",
-        answer:
-          "They work best together. Ads give quick traffic, while SEO builds long-term traffic that doesn't cost per click.",
-      },
-      {
-        question: "Do you offer ecommerce SEO services in India?",
-        answer:
-          "Yes. We work with Indian online stores and D2C brands, as well as stores targeting the US, UK and other global markets.",
-      },
-    ],
+    description: "Honest answers to common questions about ecommerce SEO services, ranking factors, timelines, and costs.",
+    faqs: ECOMMERCE_SEO_PAGE_CONTENT.faqs,
   },
 
   // Section 19: Proven Frameworks and Industry Insights
@@ -443,7 +404,7 @@ export const ecommerceSeoData: ServicePageData = {
           "A practical framework for ranking category pages on commercial keywords.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "Faceted Navigation and Crawl Budget Explained",
@@ -453,7 +414,7 @@ export const ecommerceSeoData: ServicePageData = {
           "How to stop filters from creating duplicate pages.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "Ecommerce Migration SEO Checklist",
@@ -463,7 +424,7 @@ export const ecommerceSeoData: ServicePageData = {
           "Protect your rankings when you change platforms or redesign.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
     ],
   },

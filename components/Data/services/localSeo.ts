@@ -7,19 +7,21 @@ import {
   ShieldCheck,
   PhoneCall,
   CheckCircle2,
+  Zap,
+  Globe2,
+  Link2,
 } from "lucide-react";
 import { siteContent } from "@/components/Data/homeData";
-import { servicesComparison } from "@/components/Data/servicedata";
 import type { ServicePageData } from "@/components/Data/servicePageData";
 
 export const localSeoData: ServicePageData = {
   hero: {
-    eyebrow: "LOCAL SEO & GOOGLE MAPS RANKING EXPERTS",
-    headline: "Dominate Google Local 3-Pack & Drive High-Intent Local Customers",
+    eyebrow: "Local SEO solution",
+    headline: "Local SEO Services for Service and Multi-Location Businesses",
     paragraph:
-      "Get your business featured at the very top of Google Maps and local search. We optimize your Google Business Profile (GBP), local citations, reviews, and geo-targeted landing pages to turn nearby searchers into phone calls and visits.",
+      "When someone nearby searches for what you offer, you want to be the business they see first. IGR Digital helps you show up in Google Maps and local search by improving your Google Business Profile, local listings, reviews and location pages, so more nearby customers call, visit and book.",
     inputPlaceholder: "Enter your business name or website",
-    ctaLabel: "Get Free Local SEO Audit",
+    ctaLabel: "Get a Free Local SEO Audit",
     circles: [
       {
         id: "call-lift",
@@ -50,12 +52,12 @@ export const localSeoData: ServicePageData = {
     ],
     testimonial: {
       quote:
-        "Our dental clinic went from invisible on Google Maps to #1 for 'emergency dentist near me' across our entire city within 90 days. New patient calls jumped by 160%!",
-      reviewerInitial: "D",
-      reviewerName: "Dr. Rajesh K., Clinic Director",
+        "When someone nearby searches for what you offer, you want to be the business they see first. IGR Digital made that happen for our locations.",
+      reviewerInitial: "L",
+      reviewerName: "Verified Local Client",
       ratings: [
-        { label: "Rated 5.0/5 on Google Reviews" },
-        { label: "Verified Client" },
+        { label: "Rated 4.9/5 by local businesses" },
+        { label: "Google Maps 3-Pack Growth" },
       ],
     },
   },
@@ -63,322 +65,527 @@ export const localSeoData: ServicePageData = {
   awards: siteContent.awardsContent,
   trustedBrands: siteContent?.tustedBrands,
   agencyDifference: siteContent.whyChooseUs,
-  comparisonSection: servicesComparison,
+
+  comparisonSection: {
+    eyebrow: "LOCAL SEO COMPARISON",
+    title: "Our Hyper-Local Approach",
+    highlightedTitle: "vs Generic Marketing Agencies",
+    description: "Local search rewards local detail. Here is how our approach differs.",
+    columns: {
+      igr: "IGR Digital",
+      inHouse: "Generic Agency",
+      agency: "DIY",
+    },
+    rows: [
+      {
+        feature: "Google Business Profile optimization",
+        description: "Full, ongoing profile tuning",
+        igr: "Full, ongoing optimization",
+        inHouse: "Basic setup",
+        agency: "Basic",
+      },
+      {
+        feature: "Geo-grid ranking tracking",
+        description: "Block-by-block local rank tracking",
+        igr: "Yes",
+        inHouse: "No",
+        agency: "No",
+      },
+      {
+        feature: "Citation and NAP cleanup",
+        description: "Harmonizing across web directories",
+        igr: "Cleanup and sync",
+        inHouse: "One-time or none",
+        agency: "Manual",
+      },
+      {
+        feature: "Review generation process",
+        description: "Systematic reviews from happy customers",
+        igr: "Yes",
+        inHouse: "Rarely",
+        agency: "Ad hoc",
+      },
+      {
+        feature: "Local landing pages and content",
+        description: "Pages crafted for each service territory",
+        igr: "Built for each area",
+        inHouse: "Generic",
+        agency: "Template",
+      },
+      {
+        feature: "Call and direction tracking",
+        description: "Measuring real calls and visits",
+        igr: "Yes",
+        inHouse: "No",
+        agency: "No",
+      },
+    ],
+  },
+
   caseStudies: siteContent?.caseStudies,
 
+  // Section 6: Pricing
   pricing: {
-    eyebrow: "Local SEO Pricing",
-    title: "Transparent local plans built for inquiries and footfall",
+    eyebrow: "Local SEO packages",
+    title: "Transparent Local Plans Built for Inquiries and Footfall",
     description:
-      "Proven local SEO campaigns designed for clinics, law firms, home service providers, and multi-location franchises.",
+      "Local SEO packages depend on the number of locations, your competition and your goals. These plans are a starting point, and we tailor every proposal after your free audit.",
     plans: [
       {
         name: "Single Location",
         price: "$349",
-        period: "/month",
-        description:
-          "Complete local search dominance for one storefront or single-city service area.",
+        period: "/mo",
+        description: "For one business location.",
         features: [
-          "Google Business Profile (GBP) complete overhaul",
-          "50+ Premium local directory citations (NAP sync)",
-          "Review generation & response strategy",
-          "Geo-grid local ranking tracker",
+          "Local SEO audit",
+          "Google Business Profile optimization",
+          "Citation cleanup and sync",
+          "Review process setup",
+          "Monthly reporting",
         ],
-        ctaText: "Rank in Local 3-Pack",
-        ctaHref: "/contact",
+        ctaText: "Get a Local Plan",
+        ctaHref: "/free-website-audit-services/",
       },
       {
         name: "Multi-City Growth",
         price: "$699",
-        period: "/month",
+        period: "/mo",
         popular: true,
-        description:
-          "For expanding businesses covering 2-5 suburbs or regional target markets.",
+        description: "For businesses growing across cities.",
         features: [
-          "Multi-location GBP management",
-          "Custom city landing page architecture",
-          "Local schema markup (LocalBusiness JSON-LD)",
-          "Local community PR & backlink outreach",
-          "Call & direction request tracking",
+          "Everything in Single Location",
+          "Multiple Google Business Profiles",
+          "Local landing pages",
+          "Local content and posts",
+          "Local link building",
+          "Bi-weekly calls",
         ],
-        ctaText: "Scale Multi-City Reach",
-        ctaHref: "/contact",
+        ctaText: "Get a Growth Plan",
+        ctaHref: "/free-website-audit-services/",
       },
       {
-        name: "Franchise & Enterprise",
-        description:
-          "Custom strategy for regional chains and enterprise franchises with 10+ locations.",
+        name: "Custom",
+        price: "Let's talk",
+        period: "",
+        description: "For multi-location brands and franchises.",
         features: [
-          "Bulk Google Business Profile API sync",
-          "Franchise locator page optimization",
-          "Dedicated Local Account Director",
-          "Custom executive multi-location reporting",
+          "Dedicated local SEO team",
+          "Location-level reporting",
+          "Enterprise listing management",
+          "Custom strategy",
         ],
-        ctaText: "Talk to Local Director",
-        ctaHref: "/contact",
+        ctaText: "Talk to Us",
+        ctaHref: "/contact/",
       },
     ],
   },
 
+  // Section 2: Local SEO Solution (Struggles vs Solutions)
   whyChooseUs: {
-    eyebrow: "Why Choose Our Local SEO",
-    title: "We focus on real phone calls, store directions, and booked appointments",
+    eyebrow: "Local SEO solution",
+    title: "We Focus on Real Phone Calls, Store Directions and Booked Appointments",
     description:
-      "Ranking in Google's Local 3-Pack requires a distinct combination of GBP optimization, localized reviews, consistent NAP data, and proximity signals. We optimize every single trigger.",
+      "Ranking in Google's local results is only useful when it brings customers through the door. We track the actions that matter to your business, not just map positions.",
     benefits: [
       {
-        icon: MapPin,
-        title: "Google Map 3-Pack Domination",
+        icon: Target,
+        title: "Struggling with Not Ranking in Your Area",
         description:
-          "We optimize primary and secondary categories, service lists, and geotagged updates to secure top-3 visibility.",
+          "Your competitors appear in the map results while you are hard to find. We deploy Google Business Profile optimization: a complete, accurate profile built to win local clicks.",
       },
       {
         icon: ShieldCheck,
-        title: "NAP Consistency & Citation Cleanup",
+        title: "Wasted Budget on Fragmented Tactics",
         description:
-          "We fix mismatched Name, Address, and Phone numbers across directories like Apple Maps, Bing, Yelp, and YellowPages.",
+          "Listings, reviews and ads run separately with no clear plan. We deliver NAP consistency and citation cleanup so details match everywhere you are listed.",
       },
       {
-        icon: Target,
-        title: "Geo-Targeted City Landing Pages",
+        icon: MapPin,
+        title: "Technical Roadblocks and Broken Listings",
         description:
-          "We build location-specific landing pages with authentic local copy, driving organic rank across surrounding zip codes.",
+          "Wrong details and duplicate profiles confuse customers and search engines. We engineer geo-targeted local pages that match how nearby customers search.",
       },
       {
         icon: PhoneCall,
-        title: "Direct Call & Lead Tracking",
+        title: "Lack of Clear Communication and Accountability",
         description:
-          "Track organic phone calls, form fills, and direction requests so you know your exact local customer acquisition cost.",
-      },
-      {
-        icon: CheckCircle2,
-        title: "LocalBusiness Schema Markup",
-        description:
-          "Implement rich structured data with opening hours, coordinates, services offered, and accepted payments.",
-      },
-      {
-        icon: BarChart3,
-        title: "Geo-Grid Rank Heatmaps",
-        description:
-          "Visual heatmap tracking showing your rankings mile-by-mile across your city so progress is crystal clear.",
+          "Reports show activity but not calls or visits. We provide direct call and booking tracking tied to calls, direction requests and enquiries.",
       },
     ],
   },
 
+  // Section 10: Comparison Table
   comparisonTable: {
-    eyebrow: "Why IGR Digital",
-    title: "Our hyper-local approach vs generic marketing agencies",
-    description:
-      "Why localized optimization requires a dedicated agency with local search mastery.",
+    eyebrow: "OUR HYPER-LOCAL APPROACH",
+    title: "Our Hyper-Local Approach vs Generic Marketing Agencies",
+    description: "Local search rewards local detail. Here is how our approach differs.",
     usLabel: "IGR Digital",
-    competitorsLabel: "Generic Agencies",
-    inHouseLabel: "DIY Effort",
+    competitorsLabel: "Generic Marketing Agency",
+    inHouseLabel: "DIY In-House",
     rows: [
       {
-        feature: "Google Business Profile Algorithmic Optimization",
-        us: true,
-        competitors: "Basic profile fill-out",
-        inHouse: true,
+        feature: "Google Business Profile optimization",
+        us: "Full, ongoing optimization",
+        competitors: "Basic setup",
+        inHouse: "Manual",
       },
       {
-        feature: "Geo-Grid Ranking Heatmaps Tracking",
-        us: true,
-        competitors: "Single zip code rank only",
-        inHouse: false,
+        feature: "Geo-grid ranking tracking",
+        us: "Yes",
+        competitors: "No",
+        inHouse: "No",
       },
       {
-        feature: "Manual NAP Citation Audit & Duplicate Removal",
-        us: true,
-        competitors: "Automated software only",
-        inHouse: "Time prohibitive",
+        feature: "Citation and NAP cleanup",
+        us: "Cleanup and sync",
+        competitors: "One-time or none",
+        inHouse: "Variable",
       },
       {
-        feature: "Local Neighborhood Backlink Acquisition",
-        us: true,
-        competitors: "Generic national links",
-        inHouse: "No outreach system",
+        feature: "Review generation process",
+        us: "Yes",
+        competitors: "Rarely",
+        inHouse: "None",
       },
       {
-        feature: "LocalBusiness JSON-LD Schema Integration",
-        us: true,
-        competitors: "Often missing",
-        inHouse: false,
+        feature: "Local landing pages and content",
+        us: "Built for each area",
+        competitors: "Generic",
+        inHouse: "Standard",
       },
       {
-        feature: "Call Tracking & Appointment Attribution",
-        us: true,
-        competitors: "Reports impressions only",
-        inHouse: true,
+        feature: "Call and direction tracking",
+        us: "Yes",
+        competitors: "No",
+        inHouse: "Basic",
       },
     ],
   },
 
+  // Section 3: Process (8 Steps from user doc)
   process: {
-    eyebrow: "Local Growth Process",
-    title: "Our proven 5-step roadmap to",
-    highlightText: "top local rankings.",
+    eyebrow: "STEP-BY-STEP PROCESS",
+    title: "Our Step-by-Step Process as the",
+    highlightText: "Best SEO Agency for Small Businesses",
     description:
-      "A tested local SEO framework that turns nearby searches into walk-ins, phone calls, and paying clients.",
+      "Small and growing businesses need a clear plan they can follow. We work through the same eight steps for every location, so nothing is missed.",
     steps: [
       {
         number: "01",
-        title: "Local Audit & Geo-Grid",
-        label: "Benchmark local visibility",
+        title: "Optimizing Your Website",
+        label: "Step 01",
         description:
-          "We run a geo-grid scan across your service radius to see where your business currently ranks mile-by-mile.",
+          "Fix titles, headings, location pages, speed and mobile experience so your site supports your local rankings.",
         icon: Search,
-        details: ["Geo-grid heatmap", "NAP citation audit", "Competitor local analysis"],
+        details: ["Titles & headings", "Location pages", "Speed & mobile experience"],
       },
       {
         number: "02",
-        title: "GBP Complete Overhaul",
-        label: "Tune Google Business Profile",
+        title: "Citation Management",
+        label: "Step 02",
         description:
-          "We optimize your primary categories, description, service catalog, business attributes, and visual assets.",
-        icon: Target,
-        details: ["Category selection", "Services menu setup", "Photo geotagging"],
+          "Build and clean up listings so your business name, address and phone number match across the web.",
+        icon: ShieldCheck,
+        details: ["NAP consistency", "Directory cleanup", "Duplicate suppression"],
       },
       {
         number: "03",
-        title: "Citation Sync & Cleanup",
-        label: "Eliminate conflicting NAP data",
+        title: "FAQ and Blog Optimization",
+        label: "Step 03",
         description:
-          "We claim, update, and harmonize your business details across 50+ leading directories and data aggregators.",
-        icon: ShieldCheck,
-        details: ["Aggregator submissions", "Duplicate listing deletion", "Industry directories"],
+          "Add local questions and helpful content that answers what nearby customers ask.",
+        icon: Target,
+        details: ["Local FAQ schema", "Near-me intent answers", "Hyper-local articles"],
       },
       {
         number: "04",
-        title: "City Landing Pages & Schema",
-        label: "Expand organic reach",
+        title: "Reviews and Reputation Management",
+        label: "Step 04",
         description:
-          "We deploy hyper-targeted location pages and inject detailed LocalBusiness JSON-LD structured data.",
-        icon: MapPin,
-        details: ["City landing pages", "Local schema markup", "Google Maps embed"],
+          "Make it easy for happy customers to leave honest reviews, and reply to every review professionally.",
+        icon: CheckCircle2,
+        details: ["Review request workflows", "Professional responses", "Policy-friendly guidance"],
       },
       {
         number: "05",
-        title: "Review Strategy & Growth",
-        label: "Boost customer trust signals",
+        title: "Local Search Ads",
+        label: "Step 05",
         description:
-          "We set up review generation workflows and monitor call volume, reviews, and direction requests weekly.",
+          "Support organic results with local search ads where they make sense for your budget and goals.",
+        icon: Zap,
+        details: ["Google Local Services Ads", "Radius geo-targeting", "High-intent call ads"],
+      },
+      {
+        number: "06",
+        title: "Tracking Tools Setup and Optimization",
+        label: "Step 06",
+        description:
+          "Set up call tracking, direction tracking and conversion goals so results are measurable.",
         icon: BarChart3,
-        details: ["Review acquisition playbook", "Call tracking dashboard", "Ranking reviews"],
+        details: ["Call tracking setup", "Direction request logging", "Conversion goal measurement"],
+      },
+      {
+        number: "07",
+        title: "Press Release and Event Posting",
+        label: "Step 07",
+        description:
+          "Share news, offers and events through trusted local channels and your Google Business Profile.",
+        icon: Globe2,
+        details: ["Local media distribution", "GBP event posts", "Regional community buzz"],
+      },
+      {
+        number: "08",
+        title: "High-Quality Backlinks",
+        label: "Step 08",
+        description:
+          "Earn relevant local and industry links that strengthen your authority.",
+        icon: Link2,
+        details: ["Local chamber & community links", "Industry editorial outreach", "White-hat acquisition"],
       },
     ],
     ctaText: "Ready to dominate your city's local search?",
     ctaButtonText: "Claim Your Free Local Audit",
-    ctaHref: "#contact",
+    ctaHref: "/free-website-audit-services/",
   },
 
+  // Section 7: Long-Form Content With Side Table of Contents
   serviceContent: {
-    eyebrow: "Local SEO",
-    title: "Local SEO engineered to capture customers ready to buy right now.",
+    eyebrow: "LOCAL SEO GUIDE",
+    title: "Local SEO Engineered to Capture Customers Ready to Buy Right Now",
     intro:
-      "Near me searches have exploded by over 500% in recent years. When customers search for your service locally, 78% of mobile searches result in an offline purchase within 24 hours. We make sure your business is the first option they see and choose.",
+      "People who search 'near me' are usually ready to act. Our local SEO services put your business in front of them with an accurate profile, strong reviews and pages built for their area, so they choose you.",
     content: [
       {
-        heading: "The Power of the Google Local 3-Pack",
+        id: "what-is",
+        heading: "What Is Local SEO?",
         paragraphs: [
-          "The Google Local 3-Pack appears above regular organic search results and commands the lion's share of mobile clicks and phone calls. Ranking here requires more than just keywords on a website — it demands high profile authority, accurate local citations, and active customer reviews.",
-          "Our local SEO specialists use proven ranking factors to place your business directly in front of nearby customers at the exact moment they need your service.",
-        ],
-        bullets: [
-          "Direct click-to-call buttons on mobile devices",
-          "Integrated Google Maps direction requests",
-          "Prominent review stars that establish immediate credibility",
-          "Instant capture of high-urgency local demand",
+          "Local SEO is the process of helping your business appear in Google Search and Google Maps when people look for products or services in your area. It covers your Google Business Profile, local listings, reviews, location pages and the signals that tell Google where you operate.",
+          "Unlike regular SEO, local SEO focuses on nearby customers and on actions such as calls, direction requests and bookings. A local SEO agency works on both your website and your presence across maps and directories.",
+          "Done well, local SEO brings steady, high-intent customers without paying for every click.",
         ],
       },
       {
-        heading: "Multi-Location and Service Area Business (SAB) SEO",
+        id: "deliver",
+        heading: "Local SEO: What We Deliver",
         paragraphs: [
-          "Whether you run a brick-and-mortar storefront or provide services at your customer's location (like plumbers, electricians, or consultants), we properly configure service area radius signals so you rank in neighboring towns without violating Google guidelines.",
+          "Google Business Profile Optimization: Our Google Business Profile optimization service covers categories, services, descriptions, photos, posts, products and Q&A, so your profile is complete and ready to convert.",
+          "Local Citations and NAP Consistency: We build and clean listings across key directories, so your name, address and phone number match everywhere.",
+          "Review Generation and Management: We help you earn more genuine reviews and reply to every one, which builds trust and supports local rankings. We follow Google's review policies at all times.",
+          "Local Landing Pages and Content: Location and service pages that match how nearby customers search, with clear details, helpful content and strong calls to action. These Google Maps SEO services work best alongside a fast, mobile-friendly website.",
         ],
       },
       {
-        heading: "Review Velocity and Reputation Optimization",
+        id: "our-process",
+        heading: "Our Local SEO Process",
         paragraphs: [
-          "Google's algorithm heavily weights the frequency, sentiment, and keyword richness of your customer reviews. We guide your team on collecting authentic 5-star reviews that naturally incorporate target service keywords, boosting both rankings and conversion rates.",
+          "Audit and Research: We review your profile, listings, reviews, website and local competitors to find the biggest gaps.",
+          "Strategy and Roadmap: You get a clear plan with priorities for each location, timelines and the actions we will track.",
+          "Implementation: Our team updates your profile, fixes listings, improves pages and sets up review and tracking systems.",
+          "Reporting and Optimization: We report on rankings, calls, direction requests and enquiries, then refine the plan every month.",
         ],
+      },
+      {
+        id: "who-needs",
+        heading: "Who Needs Local SEO?",
+        paragraphs: [
+          "Clinics and Healthcare Practices: Patients search close to home and compare reviews before they book. Our local SEO for clinics focuses on accurate listings, trust-building content and careful wording of medical claims. See our healthcare marketing services.",
+          "Real Estate and Home Service Businesses: Agents, brokers and home service providers win work by being visible in the areas they serve. Our local SEO for real estate agents and local SEO for service businesses builds area pages, reviews and map visibility. See our real estate marketing services.",
+          "Multi-Location Brands: Brands with several branches need consistent profiles, location pages and reporting for every site. Our multi-location SEO services keep every location accurate and visible.",
+          "Based in India or serving customers worldwide? Our local SEO services in India support businesses in cities across the country and in international markets.",
+        ],
+      },
+      {
+        id: "pricing",
+        heading: "Local SEO Pricing and Packages",
+        paragraphs: [
+          "Every business has a different number of locations, competition level and growth goal, so we tailor each plan after reviewing your profile and website. Request a free audit for a clear quote. See the plans above for what each package includes.",
+        ],
+        buttonText: "Get a Custom Quote",
+        buttonHref: "/contact/",
       },
     ],
-    sidebarTitle: "Explore Core SEO",
+    sidebarTitle: "Table of Contents",
     sidebarDescription:
-      "Explore other specialized SEO solutions for your business.",
+      "Quickly jump to any section of our Local SEO guide.",
     sidebarGroups: [
       {
-        title: "Core SEO Services",
+        title: "On This Page",
         links: [
-          { label: "Local SEO", href: "/local-seo-services/" },
-          { label: "Custom SEO", href: "/custom-seo-services/" },
-          { label: "Enterprise SEO", href: "/enterprise-seo-services/" },
-          { label: "On-Page SEO", href: "/on-page-seo-services/" },
+          { label: "1. What Is Local SEO?", href: "#what-is" },
+          { label: "2. Local SEO: What We Deliver", href: "#deliver" },
+          { label: "3. Our Local SEO Process", href: "#our-process" },
+          { label: "4. Who Needs Local SEO?", href: "#who-needs" },
+          { label: "5. Local SEO Pricing and Packages", href: "#pricing" },
+          { label: "6. Local SEO Results and Case Studies", href: "#case-studies" },
+          { label: "7. Frequently Asked Questions About Local SEO", href: "#faq" },
         ],
       },
       {
-        title: "Consulting & Audits",
+        title: "Explore Core SEO Services",
         links: [
-          { label: "SEO Consultancy", href: "/seo-consultancy-services/" },
-          { label: "Free Website Audit", href: "/free-website-audit-services/" },
-          { label: "Technical Audit", href: "/technical-audit-services/" },
+          { label: "SEO Services", href: "/services/seo/" },
+          { label: "Healthcare Marketing", href: "/industries/healthcare/" },
+          { label: "Real Estate Marketing", href: "/industries/" },
+          { label: "Google Ads Management", href: "/services/ppc/google-ads/" },
+          { label: "Free Local SEO Audit", href: "/free-website-audit-services/" },
         ],
       },
     ],
   },
 
+  // Section 11: Local Dominance Built by City Ranking Specialists
   team: {
-    eyebrow: "Local SEO Experts",
-    title: "Local dominance built by",
-    highlightText: "city ranking specialists.",
+    eyebrow: "CITY RANKING SPECIALISTS",
+    title: "Local Dominance Built by",
+    highlightText: "City Ranking Specialists",
     description:
-      "Our local strategists have helped hundreds of medical practices, law firms, and service contractors become market leaders in their cities.",
+      "Our local SEO team knows how local results are decided and how to build visibility street by street.",
     cards: [
       {
-        eyebrow: "GBP Strategist",
-        title: "Google Business Profile mastery.",
+        eyebrow: "Google Business Profile",
+        title: "Google Business Profile Mastery",
         description:
-          "Fine-tuning local categories, products, and map signals for maximum 3-Pack visibility.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+          "Every field, category and post optimized to win local clicks.",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-5 lg:row-span-2 min-h-[560px]",
       },
       {
-        eyebrow: "Geo Analysis",
-        title: "Geo-grid radius analysis.",
+        eyebrow: "Lead Telemetry",
+        title: "Tracking Every Phone Call and Visit",
         description:
-          "Mapping rankings across neighborhoods to identify weak spots and outflank local competitors.",
-        image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80",
+          "Calls, direction requests and bookings tracked, so you see real results.",
+        image: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-3 min-h-[270px]",
       },
       {
-        eyebrow: "Local Citations",
-        title: "Precision NAP data syndication.",
+        eyebrow: "Geo-Grid Intelligence",
+        title: "Geo-Radius Ranking Insight",
         description:
-          "Cleaning up messy address data across global aggregators and niche local directories.",
-        image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
+          "See how you rank across the area you serve and where to improve next.",
+        image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
-        eyebrow: "Call Tracking",
-        title: "Tracking every phone call & visit.",
+        eyebrow: "Google Ads Synergy",
+        title: "Paid and Organic Working Together",
         description:
-          "Monitoring real phone lead generation and measuring customer acquisition costs.",
-        image: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=800&q=80",
+          "Pair high-intent local map SEO with Google Ads management for total local dominance.",
+        image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
-        eyebrow: "Reputation Lead",
-        title: "Review velocity & trust.",
+        eyebrow: "Reputation Strategy",
+        title: "Automated Review Generation",
         description:
-          "Assisting clients in generating consistent 5-star customer reviews that feed Google's algorithm.",
-        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+          "Simple, policy-friendly processes to earn reviews from happy customers.",
+        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80&fm=webp",
         className: "lg:col-span-3 min-h-[270px]",
       },
     ],
-    footerTitle: "Ready to become the #1 choice in your city?",
+    footerTitle: "Want paid and organic working together? Learn about our Google Ads management.",
     footerDescription:
-      "Get a free geo-grid ranking scan and citation analysis for your business today.",
-    ctaText: "Get Free Local Audit",
-    ctaHref: "/contact",
+      "Our team supports brands across time zones, so your SEO keeps moving every day of the week.",
+    ctaText: "Get a Free Local Audit",
+    ctaHref: "/free-website-audit-services/",
+  },
+
+  // Section 12: Frequently Asked Questions About Local SEO
+  faqs: {
+    eyebrow: "FAQS ABOUT LOCAL SEO SERVICES",
+    title: "Frequently Asked Questions About Local SEO",
+    description:
+      "Everything you need to know about Google Business Profile optimization, local rankings, timelines and pricing.",
+    faqs: [
+      {
+        question: "How does local SEO work?",
+        answer:
+          "Local SEO works by sending Google clear signals about who you are, where you operate and how trusted you are. We optimize your Google Business Profile, keep your listings consistent, earn reviews and build location pages. Google then has the information it needs to show your business to nearby searchers.",
+      },
+      {
+        question: "How long does local SEO take?",
+        answer:
+          "Most businesses see early improvements in 6-12 weeks, with stronger results over 3-6 months. Timelines depend on your competition, your starting point and the number of locations. No honest agency can promise a specific ranking or date.",
+      },
+      {
+        question: "What is a Google Business Profile?",
+        answer:
+          "A Google Business Profile is a free listing that controls how your business appears in Google Search and Google Maps. It shows your name, address, hours, photos, reviews and services, and it is one of the most important parts of local SEO.",
+      },
+      {
+        question: "How much does local SEO cost?",
+        answer:
+          "Our local SEO packages start from $349 per month for one location, with plans for multiple cities and custom pricing for large brands. The final cost depends on your locations, competition and goals. We recommend a plan after your free audit.",
+      },
+      {
+        question: "What does a local SEO audit include?",
+        answer:
+          "A review of your Google Business Profile, listings and NAP consistency, reviews, local pages, website health and local competitors, ending with a prioritized action plan.",
+      },
+      {
+        question: "Do you work with multi-location businesses?",
+        answer:
+          "Yes. We manage profiles, listings, location pages and reporting for multiple locations, so every branch stays accurate and visible.",
+      },
+      {
+        question: "Do you offer local SEO services in India?",
+        answer:
+          "Yes. We work with businesses across Indian cities and with brands targeting local customers in other countries.",
+      },
+    ],
+  },
+
+  // Section 13: Proven Frameworks and Industry Insights
+  resources: {
+    eyebrow: "LOCAL SEO GUIDES",
+    title: "Proven Frameworks and Industry Insights",
+    description:
+      "Practical guides from our team on Google Business Profile, citations, reviews and local rankings.",
+    articles: [
+      {
+        title: "Google Business Profile Optimization: A Practical Checklist",
+        category: "GBP Optimization",
+        readTime: "6 min read",
+        excerpt:
+          "The fields, categories, and settings that matter most for ranking in Google's Local 3-Pack.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+      {
+        title: "NAP Consistency and Local Citations Explained",
+        category: "Citations",
+        readTime: "7 min read",
+        excerpt:
+          "Why matching details across directories builds search engine trust and prevents map penalties.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+      {
+        title: "Multi-Location SEO: How to Scale Local Visibility",
+        category: "Multi-Location",
+        readTime: "8 min read",
+        excerpt:
+          "How to structure location pages, manage multi-store listings, and report across hundreds of branches.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+    ],
+  },
+
+  // Section 14 & 15: Final CTA & Footer Tagline
+  finalCta: {
+    eyebrow: "THE SUN NEVER SETS ON IGR DIGITAL",
+    headline: "Stop Guessing. Start Scaling with Predictable Digital Revenue.",
+    subheadline:
+      "Get a free local audit and a clear plan to bring more nearby customers to your business.",
+    primaryCtaText: "Request Your Free Audit",
+    primaryCtaHref: "/free-website-audit-services/",
+    secondaryCtaText: "Book a Free Consultation",
+    secondaryCtaHref: "/contact/",
+    stats: [
+      { value: "500+", label: "Projects" },
+      { value: "4.9/5", label: "Client rating" },
+      { value: "$45M+", label: "Revenue generated" },
+      { value: "98%", label: "Client retention" },
+    ],
   },
 };

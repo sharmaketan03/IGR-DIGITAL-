@@ -44,7 +44,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Segmented Target-ROAS Google Shopping campaigns filtering negative search terms",
       "High-converting mobile PDP checkout funnel optimization dropping cart abandons by 22%",
     ],
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Aura Luxury Fashion E-commerce storefront analytics",
     stats: [
       { value: "380%", label: "Revenue Surge", sublabel: "YoY online store GMV", isHighlight: true },
@@ -80,7 +80,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Dynamic Rich Snippets for price drops, stock availability, and review ratings",
       "Multi-market Shopify Markets international indexing for US, UK, and EU",
     ],
-    image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Nordic Living modern D2C storefront and order logistics",
     stats: [
       { value: "310%", label: "Store GMV Lift", sublabel: "YoY Shopify sales", isHighlight: true },
@@ -116,7 +116,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Authoritative practice area topic clusters routing authority from 300+ legal guides",
       "Database query optimization dropping Time To First Byte (TTFB) to 120ms",
     ],
-    image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Corporate legal counsel conference room and digital strategy",
     stats: [
       { value: "520%", label: "Retainer Inquiries", sublabel: "qualified client leads", isHighlight: true },
@@ -152,7 +152,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Client-first semantic HTML naming ensuring flawless accessibility and crawler parsing",
       "Embedded interactive design ROI calculators capturing 650+ high-tier SaaS MQLs monthly",
     ],
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Synthetix design studio digital interface and modern laptop",
     stats: [
       { value: "180K", label: "Monthly Visits", sublabel: "qualified design leaders", isHighlight: true },
@@ -188,7 +188,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Architected interactive Cloud Cost ROI calculator generating 420+ monthly qualified enterprise leads",
       "Digital PR outreach acquiring 90+ tier-1 editorial links from GitHub, HackerNews, and Dev.to",
     ],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "PulseFlow SaaS analytics enterprise dashboard",
     stats: [
       { value: "5.4X", label: "SQL Pipeline", sublabel: "qualified enterprise leads", isHighlight: true },
@@ -224,7 +224,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Automated HIPPA-compliant review funnel generating 1,200+ 5-star verified patient reviews",
       "Hyper-targeted geo-fenced Google Local Services Ads capturing emergency appointment searches",
     ],
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Medical center clinic consultations and digital local patient bookings",
     stats: [
       { value: "460%", label: "Appointments", sublabel: "verified online bookings", isHighlight: true },
@@ -260,7 +260,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Account-based retargeting tracking Fortune 500 IP visits on technical spec sheets",
       "Bespoke whitepapers that became mandatory reading for manufacturing procurement boards",
     ],
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Industrial automation factory robotics manufacturing",
     stats: [
       { value: "$14.2M", label: "Closed Value", sublabel: "verified contract pipeline", isHighlight: true },
@@ -295,7 +295,7 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
       "Pitched them to finance and technology publications",
       "Ran manual outreach to relevant blogs",
     ],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85&fm=webp",
     imageAlt: "Link building case study results for a wealth tech brand",
     stats: [
       { value: "+310%", label: "Keyword Rankings", sublabel: "top-10 rankings surge", isHighlight: true },
@@ -314,4 +314,118 @@ export const DIVERSE_CASE_STUDIES: Record<string, IndustryCaseStudy> = {
     impactVerdict: "Placements on respected sites, stronger rankings for competitive keywords and growing visibility",
     tags: ["Digital PR", "Editorial Backlinks", "AI Citations", "Wealth Tech"],
   },
+
+  enterpriseEcommerce: {
+    id: "enterpriseEcommerce",
+    client: "Large Online Retailer",
+    industry: "Enterprise Retail",
+    serviceCategory: "Enterprise Ecommerce SEO",
+    badge: "Enterprise Ecommerce",
+    title: "How a large online retailer grew organic revenue by 220% in 14 months",
+    tagline: "Faceted Navigation and Template Scale Architecture",
+    narrative:
+      "We fixed crawl waste caused by faceted navigation, rebuilt category templates and scaled product page optimisation across the catalogue.",
+    solutionPoints: [
+      "Fixed crawl waste and duplicate URLs caused by faceted navigation",
+      "Rebuilt core category templates with optimized schema and internal links",
+      "Scaled product page optimization across the full catalog",
+      "Accelerated page speed across dynamic shopping templates",
+    ],
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85&fm=webp",
+    imageAlt: "enterprise SEO audit dashboard showing organic revenue growth",
+    stats: [
+      { value: "220%", label: "Organic Revenue", sublabel: "Organic revenue growth", isHighlight: true },
+      { value: "3x", label: "Indexed Pages", sublabel: "Indexed product pages" },
+      { value: "48%", label: "Page Load", sublabel: "Faster page load" },
+    ],
+    duration: "14 Months Execution",
+    impactVerdict: "Grew organic revenue by 220% in 14 months",
+    tags: ["Enterprise SEO", "Ecommerce", "Crawl Control", "Faceted Navigation"],
+  },
+
+  enterpriseMigration: {
+    id: "enterpriseMigration",
+    client: "Global Enterprise Brand",
+    industry: "Platform Migration",
+    serviceCategory: "Enterprise Migration SEO",
+    badge: "Platform Migration",
+    title: "How a global brand moved platforms without losing rankings",
+    tagline: "Zero Traffic Loss Replatforming Architecture",
+    narrative:
+      "We planned redirects, protected top pages, tested staging environments and monitored traffic daily after launch.",
+    solutionPoints: [
+      "Full URL inventory and priority 1:1 redirect mapping",
+      "Staging environment testing for metadata, canonicals and robots directives",
+      "Launch-day technical surveillance and rapid fix deployment",
+      "Daily post-launch crawl, indexation and revenue monitoring",
+    ],
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85&fm=webp",
+    imageAlt: "enterprise SEO team reviewing site migration plan",
+    stats: [
+      { value: "0%", label: "Traffic Loss", sublabel: "Traffic loss after launch", isHighlight: true },
+      { value: "100%", label: "URLs Mapped", sublabel: "Priority URLs mapped" },
+      { value: "30 days", label: "Recovery Window", sublabel: "Post-launch recovery window" },
+    ],
+    duration: "90 Days Execution",
+    impactVerdict: "Moved platforms with 0% traffic loss after launch",
+    tags: ["Platform Migration", "Enterprise SEO", "Redirects", "Governance"],
+  },
+
+  onPageFashionEcommerce: {
+    id: "onPageFashionEcommerce",
+    client: "Fashion Ecommerce Brand",
+    industry: "Fashion Ecommerce",
+    serviceCategory: "On-Page SEO & Google Shopping",
+    badge: "PROVEN RESULTS",
+    title: "How a Fashion Ecommerce Brand Grew Organic Revenue by Improving Its Existing SEO and Google Shopping",
+    tagline: "High-Intent Search Intent & Metadata Optimization",
+    narrative:
+      "A fashion ecommerce brand had good products but weak product and category pages, so it was missing high-intent searches. We rewrote titles and meta tags, improved headings and copy, added schema and cleaned up internal links, then aligned product feeds with the page changes. This resulted in better rankings for product and category keywords and steady growth in organic orders.",
+    solutionPoints: [
+      "Rewrote titles and meta tags mapped to transactional search intent",
+      "Improved headings and commercial product copy across top categories",
+      "Added Product and BreadcrumbList structured data markup",
+      "Cleaned up internal linking architecture and aligned Google Shopping feeds",
+    ],
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85&fm=webp",
+    imageAlt: "On-page SEO case study results for a fashion ecommerce brand",
+    stats: [
+      { value: "+150%", label: "Organic Revenue", sublabel: "YoY organic order growth", isHighlight: true },
+      { value: "+85%", label: "Category Keywords", sublabel: "Non-branded rankings in top 10" },
+      { value: "+65%", label: "Conversion Rate", sublabel: "From organic search visits" },
+    ],
+    duration: "6 Months Execution",
+    impactVerdict: "Better rankings for product and category keywords and steady growth in organic orders.",
+    tags: ["On-Page SEO", "Ecommerce", "Meta Optimization", "Internal Linking"],
+  },
+
+  enterpriseCloud: {
+    id: "enterpriseCloud",
+    client: "Enterprise Cloud Infrastructure Brand",
+    industry: "Enterprise Cloud & SaaS",
+    serviceCategory: "SEO Strategy & Roadmap Consulting",
+    badge: "SEO CONSULTANCY",
+    title: "Engineering a 5.4X pipeline expansion for an enterprise cloud infrastructure brand",
+    tagline: "Technical Barriers, Solution Pages & Execution Guidance",
+    narrative:
+      "The brand had strong products but low visibility for high-intent searches. We built a roadmap, fixed technical barriers, created solution pages and guided the team through execution.",
+    solutionPoints: [
+      "Built a prioritised 90-day SEO roadmap tied directly to pipeline growth",
+      "Resolved critical technical barriers, indexation bloat, and rendering issues",
+      "Created high-converting commercial solution and comparison landing pages",
+      "Guided internal developer and content teams through execution sprints",
+    ],
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85&fm=webp",
+    imageAlt: "SEO consulting strategy session with startup team",
+    stats: [
+      { value: "5.4X", label: "Pipeline Expansion", sublabel: "Sales-qualified organic pipeline", isHighlight: true },
+      { value: "120%", label: "Organic Traffic Growth", sublabel: "High-intent search visitors" },
+      { value: "3 mos", label: "Time to First Results", sublabel: "Measurable commercial movement" },
+    ],
+    duration: "90 Days Execution",
+    impactVerdict: "Engineered a 5.4X pipeline expansion and 120% organic traffic growth in 3 months.",
+    tags: ["SEO Consulting", "SaaS", "B2B SEO", "Technical Roadmap"],
+  },
 };
+
+

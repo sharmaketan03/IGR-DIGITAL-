@@ -49,7 +49,7 @@ export default function Awards({
             {eyebrow}
           </p> */}
 
-          <h2 className="mt-3 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
+          <h2 id="awards-certifications" className="mt-3 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
             {headlinePlain}{" "}
             <span className="">{headlineHighlight}</span>
           </h2>
@@ -108,6 +108,7 @@ export default function Awards({
                   >
                     <Image
                       src={award.image}
+                      loading="lazy"
                       alt={(award as any).alt || award.title}
                       fill
                       sizes="(max-width: 640px) 112px, 144px"

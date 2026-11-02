@@ -1,6 +1,6 @@
-
 "use client";
 
+import { slugifyHeading } from "@/lib/slugify";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 const services = [
@@ -80,7 +80,7 @@ export default function Pricing() {
             Simple and transparent pricing
           </div>
 
-          <h2 className="whitespace-nowrap text-ink text-[28px] sm:text-[32px] md:text-[38px]">
+          <h2 id="pricing" className="whitespace-nowrap text-ink text-[28px] sm:text-[32px] md:text-[38px]">
             Our Cost-Effective{" "}
             <span className="">Service Pricing</span>
           </h2>
@@ -118,7 +118,7 @@ export default function Pricing() {
               </div>
 
               {/* Name */}
-              <h3 className="text-lg font-bold tracking-tight text-ink">
+              <h3 id={`pricing-${slugifyHeading(service.name)}`} className="text-lg font-bold tracking-tight text-ink">
                 {service.name}
               </h3>
 

@@ -1,15 +1,33 @@
 
 export const heroContent = {
   eyebrow: "Integrated Growth Results: SEO, AI Search, Paid Media and Content",
-  headlineLine1: "SEO and Digital Marketing Agency That",
-  headlineLine2: "Turns Search Into Qualified Leads",
+  headlineLine1: "SEO and Digital Marketing Agency",
+  headlineLine2: "That Turns Search Into Qualified Leads",
   subheadline: "",
   description:
     "IGR Digital combines SEO, AI search optimization, Google Ads and conversion-focused content so your marketing produces enquiries you can act on. You get a clear plan, honest reporting and one team accountable for the numbers that matter to your business.",
-  ctaPrimary: { label: "Get a Free SEO Audit", href: "/free-seo-audit/" },
+  ctaPrimary: { label: "Get a Free Website Audit for SEO", href: "/free-website-audit-services/" },
   ctaSecondary: { label: "Book a Discovery Call", href: "/book-a-meeting" },
   clientCount: "6K+",
   clientAvatarInitials: ["A", "R", "S", "M"],
+  clientAvatars: [
+    {
+      src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80&fm=webp",
+      alt: "Client review 1",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80&fm=webp",
+      alt: "Client review 2",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80&fm=webp",
+      alt: "Client review 3",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80&fm=webp",
+      alt: "Client review 4",
+    },
+  ],
   stats: [
   {
     title: "500+ Successful Projects",
@@ -53,8 +71,6 @@ export const heroContent = {
   },
  
 ],
-  // Replace with your own file at /public/videos/hero-bg.mp4 (and an optional
-  // poster image at /public/videos/hero-poster.jpg for the loading frame).
-  videoSrc: "/public/Hero.mp4",
-  posterSrc: "/public/Hero/hero-poster.jpg",
+  videoSrc: "/Hero.mp4",
+  posterSrc: "/hero/leadBanner.webp",
 };

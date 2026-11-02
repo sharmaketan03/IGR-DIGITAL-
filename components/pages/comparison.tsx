@@ -157,7 +157,7 @@ export default function ComparisonTable({
             </span>
           )}
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1120] sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
+          <h2 id="ecommerce-comparison" className="text-3xl font-extrabold tracking-tight text-[#0B1120] sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
             {titleParts.main}{" "}
             {titleParts.highlight ? (
               <span>{titleParts.highlight}</span>

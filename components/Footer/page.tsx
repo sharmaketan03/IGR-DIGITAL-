@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { siteConfig } from "@/lib/site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -21,51 +22,66 @@ import {
 /* ---------------------------------------------------------------------- */
 /* DATA FOR GLOBAL PRESENCE (TOP RIBBON OF FOOTER)                        */
 /* ---------------------------------------------------------------------- */
-const GLOBAL_OFFICES = [
+interface GlobalPresenceCard {
+  country: string;
+  code: string;
+  flag: string;
+  tag: string;
+  isHq?: boolean;
+  address?: string;
+  phone?: string;
+  phoneTel?: string;
+  serviceText?: string;
+  email: string;
+}
+
+const GLOBAL_OFFICES: GlobalPresenceCard[] = [
   {
+    code: "IN",
     country: "India (HQ)",
-    city: "Jaipur, Rajasthan",
-    address: "Mansarovar & Malviya Nagar Tech Corridor, Jaipur, Rajasthan 302020",
-    phone: "+91 98765 43210",
-    email: "hello@igrdigital.com",
     tag: "Headquarters",
     flag: "🇮🇳",
+    isHq: true,
+    address: siteConfig.address.formatted,
+    phone: siteConfig.telephoneFormatted,
+    phoneTel: siteConfig.telephone,
+    email: siteConfig.email,
   },
   {
+    code: "US",
     country: "United States",
-    city: "New York / Austin",
-    address: "One World Trade Center, Suite 8500, New York, NY 10007",
-    phone: "+1 (800) 412-9856",
-    email: "usa@igrdigital.com",
-    tag: "North America Hub",
+    tag: "We Serve",
     flag: "🇺🇸",
+    isHq: false,
+    serviceText: "We provide SEO and digital marketing services to businesses in the United States.",
+    email: siteConfig.email,
   },
   {
+    code: "GB",
     country: "United Kingdom",
-    city: "London",
-    address: "30 St Mary Axe, City of London, London EC3A 8EP",
-    phone: "+44 20 7946 0921",
-    email: "uk@igrdigital.com",
-    tag: "Europe Hub",
+    tag: "We Serve",
     flag: "🇬🇧",
+    isHq: false,
+    serviceText: "We provide SEO and digital marketing services to businesses in the United Kingdom.",
+    email: siteConfig.email,
   },
   {
+    code: "AE",
     country: "United Arab Emirates",
-    city: "Dubai",
-    address: "DIFC Gate Precinct 4, Level 5, Dubai, UAE",
-    phone: "+971 4 312 8900",
-    email: "uae@igrdigital.com",
-    tag: "MENA Hub",
+    tag: "We Serve",
     flag: "🇦🇪",
+    isHq: false,
+    serviceText: "We provide SEO and digital marketing services to businesses in the United Arab Emirates.",
+    email: siteConfig.email,
   },
   {
+    code: "AU",
     country: "Australia",
-    city: "Sydney",
-    address: "Barangaroo International Towers, Tower 3, Sydney NSW 2000",
-    phone: "+61 2 8015 5234",
-    email: "au@igrdigital.com",
-    tag: "APAC Hub",
+    tag: "We Serve",
     flag: "🇦🇺",
+    isHq: false,
+    serviceText: "We provide SEO and digital marketing services to businesses in Australia.",
+    email: siteConfig.email,
   },
 ];
 
@@ -89,8 +105,8 @@ const FOOTER_COLUMNS = [
     title: "Core Services",
     links: [
       { label: "SEO Services", href: "/custom-seo-services/" },
-      { label: "AI Search & AEO", href: "/ai-seo-services/" },
-      { label: "Google Ads & PPC", href: "/google-ads-services/" },
+      { label: "AI Search & AEO", href: "/services/ai-search/" },
+      { label: "Google Ads & PPC", href: "/services/ppc/google-ads/" },
       { label: "Social Media Growth", href: "/social-media-services/" },
       { label: "Content Marketing", href: "/content-marketing-services/" },
       { label: "Ecommerce Marketing", href: "/ecommerce-marketing-services/" },
@@ -102,9 +118,9 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Growth Knowledge Hub", href: "/blog" },
       { label: "Free Website Audit", href: "/free-website-audit-services/" },
-      { label: "Technical SEO Checklist", href: "/technical-audit-services/" },
-      { label: "Competitor Telemetry", href: "/resources/competitor-intel" },
-      { label: "Agency Comparison", href: "/resources/comparison" },
+      { label: "Technical SEO Checklist", href: "/services/seo/technical-seo/" },
+      { label: "Competitor Telemetry", href: "/free-website-audit-services/" },
+      { label: "Agency Comparison", href: "/services/#comparison" },
       { label: "Sitemap Index", href: "/sitemap.xml" },
     ],
   },
@@ -114,8 +130,8 @@ const FOOTER_COLUMNS = [
       { label: "Starter Brand Retainer", href: "/services#pricing" },
       { label: "Enterprise Scale Retainer", href: "/enterprise-seo-services/" },
       { label: "International Multi-Region", href: "/services#pricing" },
-      { label: "AI Optimization Blueprint", href: "/ai-seo-services/" },
-      { label: "Full-Funnel Paid Acquisition", href: "/ppc-advertising-services/" },
+      { label: "AI Optimization Blueprint", href: "/services/ai-search/" },
+      { label: "Full-Funnel Paid Acquisition", href: "/services/ppc-advertising/" },
     ],
   },
 ];
@@ -163,11 +179,10 @@ export default function GlobalFooter() {
       {/* 1. TOP GLOBAL REACH HEADLINE & LOCATIONS RIBBON                  */}
       {/* ================================================================ */}
       <div
-        className={`border-b border-white/10 bg-[#001F60] transition-all duration-300 ${
-          isOverlappingPage
+        className={`border-b border-white/10 bg-[#001F60] transition-all duration-300 ${isOverlappingPage
             ? "pt-32 sm:pt-40 lg:pt-48 pb-12"
             : "py-12"
-        }`}
+          }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
@@ -175,12 +190,16 @@ export default function GlobalFooter() {
               <Globe2 className="h-3.5 w-3.5 text-[#34d399]" />
               24/7 Global Campaign Operations
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <p className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
               The Sun Never Sets on <span className="text-blue-300">IGR</span>{" "}
               <span className="text-[#34d399]">Digital</span>
-            </h2>
+            </p>
             <p className="mt-2 text-sm text-blue-100 max-w-2xl mx-auto">
-              Delivering high-velocity organic rankings, scaled paid acquisition, and enterprise data telemetry across premier international commercial hubs.
+              {pathname?.includes("/ppc")
+                ? "Our team supports brands across time zones, so your campaigns keep moving every day of the week."
+                : pathname?.includes("/services/ai-search") || pathname?.includes("/services/ai-seo")
+                  ? "Our team supports brands across time zones, so your SEO keeps moving every day of the week."
+                  : "Delivering high-velocity organic rankings, scaled paid acquisition, and enterprise data telemetry across premier international commercial hubs."}
             </p>
           </div>
 
@@ -189,30 +208,58 @@ export default function GlobalFooter() {
             {GLOBAL_OFFICES.map((office) => (
               <div
                 key={office.country}
-                className="group relative rounded-2xl border border-white/10 bg-white/[0.05] p-5 transition-all duration-300 hover:border-[#02926E]/60 hover:bg-white/[0.1] hover:-translate-y-1 shadow-sm"
+                className="group relative rounded-2xl border border-white/10 bg-white/[0.05] p-5 transition-all duration-300 hover:border-[#02926E]/60 hover:bg-white/[0.1] hover:-translate-y-1 shadow-sm flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl" role="img" aria-label={office.country}>
-                    {office.flag}
-                  </span>
-                  <span className="rounded-full bg-blue-950/70 px-2 py-0.5 text-[10px] font-semibold text-blue-200 border border-white/10">
-                    {office.tag}
-                  </span>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl font-extrabold tracking-wider text-white">
+                      {office.code}
+                    </span>
+                    <span className="rounded-full bg-blue-950/70 px-2 py-0.5 text-[10px] font-semibold text-blue-200 border border-white/10">
+                      {office.tag}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm font-bold text-white group-hover:text-[#34d399] transition-colors">
+                    {office.country}
+                  </p>
+                  {office.isHq ? (
+                    <p className="mt-1 text-xs text-blue-100/80 line-clamp-2 leading-relaxed">
+                      {office.address}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-xs text-blue-100/80 line-clamp-2 leading-relaxed">
+                      {office.serviceText}
+                    </p>
+                  )}
                 </div>
-                <h3 className="mt-3 text-sm font-bold text-white group-hover:text-[#34d399] transition-colors">
-                  {office.country}
-                </h3>
-                <p className="mt-1 text-xs text-blue-100/80 line-clamp-2 leading-relaxed">
-                  {office.address}
-                </p>
+
                 <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-blue-200">
-                  <a
-                    href={`tel:${office.phone.replace(/[^0-9+]/g, "")}`}
-                    className="hover:text-white transition flex items-center gap-1 font-medium"
-                  >
-                    <Phone className="h-3 w-3 text-[#34d399]" />
-                    <span>{office.phone}</span>
-                  </a>
+                  {office.isHq && office.phone && office.phoneTel ? (
+                    <a
+                      href={`tel:${office.phoneTel}`}
+                      className="hover:text-white transition flex items-center gap-1 font-medium"
+                    >
+                      <Phone className="h-3 w-3 text-[#34d399]" />
+                      <span>{office.phone}</span>
+                    </a>
+                  ) : (
+                    <div className="flex items-center justify-between w-full">
+                      <Link
+                        href="/contact"
+                        className="text-[#34d399] hover:text-white transition font-medium flex items-center gap-1"
+                      >
+                        <span>Contact us</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                      <a
+                        href={`mailto:${office.email}`}
+                        className="hover:text-white transition flex items-center gap-1"
+                        aria-label={`Email ${office.email}`}
+                      >
+                        <Mail className="h-3 w-3 text-blue-300" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -227,17 +274,22 @@ export default function GlobalFooter() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Brand, Leadership Bio & Trust Badge */}
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-flex items-center gap-2 group transition-opacity hover:opacity-90">
+            <Link href="/" aria-label="IGR Digital Homepage" className="inline-flex items-center gap-2 group transition-opacity hover:opacity-90">
               <div className="rounded-xl bg-white px-3.5 py-1.5 shadow-md">
                 <Image
-                  src="/Brand-clean.png"
+                  src="/Brand-clean.webp"
                   alt="IGR Digital Logo"
                   width={200}
                   height={65}
+                  loading="lazy"
                   className="h-10 sm:h-11 w-auto object-contain"
                 />
               </div>
             </Link>
+
+            <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+              IGR Digital is a full-service SEO and digital marketing agency offering SEO, AI search optimization, paid media and content marketing.
+            </p>
 
             {/* Leadership Snippet */}
             <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
@@ -246,7 +298,7 @@ export default function GlobalFooter() {
                   GS
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Govind Swami</h4>
+                  <p className="text-sm font-bold text-white">Garvet Sharma</p>
                   <p className="text-xs text-[#34d399] font-medium">Founder & Chief Growth Strategist</p>
                 </div>
               </div>
@@ -256,10 +308,10 @@ export default function GlobalFooter() {
               <div className="mt-3 pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-blue-200">
                 <Mail className="h-3.5 w-3.5 text-[#34d399]" />
                 <a
-                  href="mailto:hello@igrdigital.com"
+                  href="mailto:igrdigital15@gmail.com"
                   className="font-medium text-white hover:text-[#34d399] transition"
                 >
-                  hello@igrdigital.com
+                  igrdigital15@gmail.com
                 </a>
               </div>
             </div>
@@ -285,7 +337,7 @@ export default function GlobalFooter() {
 
               {/* Direct WhatsApp CTA */}
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919772925270"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-md hover:bg-[#20ba59] transition"
@@ -300,9 +352,9 @@ export default function GlobalFooter() {
           <div className="lg:col-span-8 grid grid-cols-2 gap-8 sm:grid-cols-4">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-white/10 pb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-white border-b border-white/10 pb-2">
                   {col.title}
-                </h4>
+                </p>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
@@ -337,9 +389,9 @@ export default function GlobalFooter() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-white group-hover:text-blue-200 transition-colors">
+                    <p className="text-xs font-bold text-white group-hover:text-blue-200 transition-colors">
                       {card.title}
-                    </h5>
+                    </p>
                     <p className="text-[11px] text-blue-200/80 mt-0.5 line-clamp-1">
                       {card.desc}
                     </p>
@@ -393,10 +445,10 @@ export default function GlobalFooter() {
                 <span className="text-[11px] text-blue-100 font-semibold">Bing Select Partner</span>
               </div>
 
-              {/* ISO 9001 */}
+              {/* Semrush Partner */}
               <div className="flex items-center gap-1.5 text-white text-xs font-bold">
-                <ShieldCheck className="h-4 w-4 text-[#34d399]" />
-                <span className="text-[11px] text-blue-100 font-semibold">ISO 9001:2015 Quality</span>
+                <ShieldCheck className="h-4 w-4 text-[#FF642D]" />
+                <span className="text-[11px] text-blue-100 font-semibold">Semrush Agency Partner</span>
               </div>
 
               {/* DMCA Protection */}
@@ -414,9 +466,17 @@ export default function GlobalFooter() {
       {/* ================================================================ */}
       <div className="border-t border-white/10 bg-[#000F33] py-6 text-xs text-blue-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-center sm:text-left">
-            © {new Date().getFullYear()} <strong className="text-white font-semibold">IGR Digital</strong>. All Rights Reserved. International Performance Digital Agency.
-          </p>
+          <div className="text-center sm:text-left space-y-1">
+            <p>
+              © {new Date().getFullYear()} <strong className="text-white font-semibold">IGR Digital</strong>. All Rights Reserved. International Performance Digital Agency.
+            </p>
+            <p className="text-[11px] text-blue-200/70">
+              Last updated:{" "}
+              <time dateTime={siteConfig.lastUpdatedDateOnly}>
+                {siteConfig.lastUpdatedText}
+              </time>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-blue-200">
             <Link href="/privacy-policy" className="hover:text-white transition">
               Privacy Policy
@@ -439,7 +499,7 @@ export default function GlobalFooter() {
 
       {/* Floating WhatsApp Quick Contact Badge */}
       <a
-        href="https://wa.me/919876543210"
+        href="https://wa.me/919772925270"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with IGR Digital"

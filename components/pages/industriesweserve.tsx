@@ -1,5 +1,7 @@
 "use client";
 
+import { slugifyHeading } from '@/lib/slugify';
+
 import React from "react";
 import {
   ShoppingBag,
@@ -37,7 +39,7 @@ const primaryIndustries = [
       "Accurate, trust-building content that shows real experience, local visibility for clinics and practices, and careful wording of medical claims.",
     icon: HeartPulse,
     color: "#EA4335",
-    href: "/industries/healthcare-marketing/",
+    href: "/industries/healthcare/",
   },
   {
     name: "Education",
@@ -61,7 +63,7 @@ const primaryIndustries = [
       "Location and listing pages, local search visibility and lead generation for agents, brokers and developers.",
     icon: House,
     color: "#EA4335",
-    href: "/industries/real-estate-marketing/",
+    href: "/custom-seo-services/",
   },
   {
     name: "Lifestyle and SaaS",
@@ -69,7 +71,7 @@ const primaryIndustries = [
       "From travel and wellness to software, topic hubs and use-case content that answer buyer questions.",
     icon: Laptop,
     color: "#EA4335",
-    href: "/industries/startup-marketing/",
+    href: "/b2b-marketing-services/",
   },
 ];
 
@@ -85,24 +87,47 @@ const allIndustryTags = [
   "Home Services",
 ];
 
-export default function IndustriesWeServe() {
+export interface IndustryItem {
+  name: string;
+  description: string;
+  icon?: any;
+  color?: string;
+  href?: string;
+}
+
+interface IndustriesWeServeProps {
+  title?: string;
+  description?: string;
+  industries?: IndustryItem[];
+  extraTags?: string[];
+}
+
+export default function IndustriesWeServe({
+  title = "Industries We Work With",
+  description = "Search behaviour and buying journeys differ by industry. We adapt keyword strategy, content and compliance care to fit.",
+  industries,
+  extraTags,
+}: IndustriesWeServeProps = {}) {
+  const displayIndustries = industries || primaryIndustries;
+  const displayTags = extraTags || allIndustryTags;
+
   return (
-    <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* ================= HEADER ================= */}
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl md:text-[44px] lg:leading-[1.2]">
-            Industries We Work With
+          <h2 id="industries-we-serve" className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl md:text-[44px] lg:leading-[1.2]">
+            {title}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
-            Search behaviour and buying journeys differ by industry. We adapt keyword strategy, content and compliance care to fit.
+            {description}
           </p>
         </div>
 
         {/* ================= MINIMALIST 6-GRID CARDS ================= */}
-        <div className="mt-16 sm:mt-20 grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {primaryIndustries.map((item) => {
-            const Icon = item.icon;
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {displayIndustries.map((item, idx) => {
+            const Icon = item.icon || primaryIndustries[idx % primaryIndustries.length].icon;
 
             return (
               <a
@@ -116,7 +141,7 @@ export default function IndustriesWeServe() {
                 </div>
 
                 {/* Bold Clean Industry Title */}
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16213a] transition-colors duration-200 group-hover:text-[#4285F4]">
+                <h3 id={`industry-${slugifyHeading(item.name)}`} className="text-xl sm:text-2xl font-bold tracking-tight text-[#16213a] transition-colors duration-200 group-hover:text-[#4285F4]">
                   {item.name}
                 </h3>
 
@@ -130,12 +155,12 @@ export default function IndustriesWeServe() {
         </div>
 
         {/* ================= BOTTOM TAGS & CTA BUTTON ================= */}
-        <div className="mt-20 pt-10 border-t border-slate-100 flex flex-col items-center justify-center text-center">
+        <div className="mt-8 pt-2 flex flex-col items-center justify-center text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Also working across
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2 max-w-3xl">
-            {allIndustryTags.map((tag) => (
+            {displayTags.map((tag) => (
               <span
                 key={tag}
                 className="rounded-full bg-slate-50 border border-slate-200/80 px-4 py-1.5 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50/50"

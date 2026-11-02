@@ -291,7 +291,7 @@ export default function DigitalMarketingLandingPage() {
         primaryCtaText="Book Strategy Session"
         primaryCtaHref="/contact"
         secondaryCtaText="Talk on WhatsApp"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* ========================================================
@@ -409,9 +409,9 @@ export default function DigitalMarketingLandingPage() {
         title="Ready to Stop Wasting Ad Spend and Unlock Scalable 4x+ ROAS?"
         description="We audit your Google, Meta, and paid media funnels to identify profit leaks and launch high-converting creative engines."
         primaryCtaText="Claim Free Ad Audit"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="Chat on WhatsApp"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* Dynamic Digital Marketing Articles & Guides */}

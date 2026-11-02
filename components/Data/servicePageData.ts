@@ -32,6 +32,9 @@ export interface ServiceHeroContent {
   paragraph: string;
   inputPlaceholder: string;
   ctaLabel: string;
+  ctaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
   circles: StatCircleItem[];
   testimonial: {
     quote: string;
@@ -42,14 +45,19 @@ export interface ServiceHeroContent {
 }
 
 export interface PricingPlan {
+  id?: string;
   name: string;
   price?: string;
   period?: string;
   description: string;
   features: string[];
   popular?: boolean;
+  badge?: string;
+  highlighted?: boolean;
   ctaText?: string;
   ctaHref?: string;
+  buttonText?: string;
+  buttonHref?: string;
 }
 
 export interface PricingSectionData {
@@ -63,6 +71,8 @@ export interface WhyChooseBenefit {
   icon: LucideIcon;
   title: string;
   description: string;
+  struggleTitle?: string;
+  struggleDescription?: string;
 }
 
 export interface WhyChooseUsData {
@@ -126,6 +136,11 @@ export interface ContentBlock {
     paragraphs?: string[];
   }>;
   bullets?: string[];
+  orderedSteps?: Array<{ title: string; text: string }>;
+  table?: {
+    headers: string[];
+    rows: { [key: string]: string }[];
+  };
   buttonText?: string;
   buttonHref?: string;
 }
@@ -178,7 +193,10 @@ export interface TeamSectionData {
 export interface ServicePageData {
   hero: ServiceHeroContent;
   awards: typeof siteContent.awardsContent;
-  trustedBrands: typeof siteContent.tustedBrands;
+  trustedBrands: (typeof siteContent.tustedBrands) & {
+    buttonLabel?: string;
+    buttonHref?: string;
+  };
   agencyDifference: typeof siteContent.whyChooseUs;
   comparisonSection: typeof servicesComparison;
   caseStudies: typeof siteContent.caseStudies;
@@ -572,15 +590,15 @@ export const digitalMarketingServiceData: ServicePageData = {
           },
           {
             label: "Performance Marketing",
-            href: "/services/performance-marketing",
+            href: "/performance-marketing-services/",
           },
           {
             label: "Growth Marketing",
-            href: "/services/growth-marketing",
+            href: "/services/seo/",
           },
           {
             label: "Online Marketing Services",
-            href: "/services/digital-marketing",
+            href: "/digital-marketing/",
           },
         ],
       },
@@ -589,27 +607,27 @@ export const digitalMarketingServiceData: ServicePageData = {
         links: [
           {
             label: "SEO Services",
-            href: "/services/seo",
+            href: "/services/seo/",
           },
           {
             label: "Technical SEO",
-            href: "/services/seo",
+            href: "/services/seo/",
           },
           {
             label: "Local SEO",
-            href: "/services/local-seo",
+            href: "/services/seo/local-seo/",
           },
           {
             label: "International SEO",
-            href: "/services/international-seo",
+            href: "/enterprise-seo-services/",
           },
           {
             label: "Ecommerce SEO",
-            href: "/services/ecommerce-seo",
+            href: "/ecommerce-seo-services/",
           },
           {
             label: "AI SEO",
-            href: "/services/ai-seo",
+            href: "/services/ai-search/",
           },
           {
             label: "AEO Services",
@@ -626,19 +644,19 @@ export const digitalMarketingServiceData: ServicePageData = {
           },
           {
             label: "PPC Management",
-            href: "/services/ppc",
+            href: "/services/ppc-advertising",
           },
           {
             label: "Paid Search",
-            href: "/services/ppc",
+            href: "/services/ppc-advertising",
           },
           {
             label: "Display Advertising",
-            href: "/services/ppc",
+            href: "/services/ppc-advertising",
           },
           {
             label: "Remarketing",
-            href: "/services/ppc",
+            href: "/services/ppc-advertising",
           },
         ],
       },

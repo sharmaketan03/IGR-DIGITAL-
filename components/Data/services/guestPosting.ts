@@ -330,7 +330,7 @@ export const guestPostingData: ServicePageData = {
         description:
           "Specializing in Tier-1 media outreach, editorial relationships and high-DR contextual link acquisitions.",
         image:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
@@ -339,7 +339,7 @@ export const guestPostingData: ServicePageData = {
         description:
           "Overseeing bespoke research articles, journalist angles, and editor pitch customization across industry sectors.",
         image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
       {
@@ -348,7 +348,7 @@ export const guestPostingData: ServicePageData = {
         description:
           "Auditing domain traffic trends, anchor profiles, indexation status and search safety on every live URL.",
         image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[270px]",
       },
     ],
@@ -493,7 +493,7 @@ export const guestPostingData: ServicePageData = {
         readTime: "7 min read",
         excerpt: "How to earn links safely and steadily through manual outreach and editor-approved content.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "How to Choose High-Quality Guest Post Sites",
@@ -501,7 +501,7 @@ export const guestPostingData: ServicePageData = {
         readTime: "6 min read",
         excerpt: "The checks that separate real sites from link farms and protect your domain reputation.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
       {
         title: "Guest Post Outreach Templates That Get Replies",
@@ -509,7 +509,7 @@ export const guestPostingData: ServicePageData = {
         readTime: "8 min read",
         excerpt: "What editors want to see in a pitch and how to craft subject lines that win placements.",
         href: "/blog",
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80&fm=webp",
       },
     ],
   },

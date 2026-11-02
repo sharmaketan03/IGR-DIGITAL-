@@ -33,7 +33,7 @@ export default function CaseStudiesHero() {
 
         {/* Main Title & Subtitle */}
         <div className="mx-auto mt-6 max-w-4xl text-center">
-          <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
+          <h1 id="case-studies-hero" className="text-3xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
             Real Businesses. Real Search Rankings.{" "}
             <span className="text-[#FFAE00]">Verifiable Growth.</span>
           </h1>
@@ -65,13 +65,13 @@ export default function CaseStudiesHero() {
         <div className="mt-14 lg:mt-18 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 backdrop-blur-md text-center transition hover:border-blue-400/40">
             <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#FFAE00]">
-              7000+
+              500+
             </div>
             <div className="mt-1 text-xs sm:text-sm font-bold text-white">
               Projects Delivered
             </div>
             <div className="mt-0.5 text-[11px] text-slate-300">
-              Across 67+ Countries
+              Across 20+ Countries
             </div>
           </div>
 

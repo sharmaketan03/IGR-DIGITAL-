@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { slugifyHeading as slugify } from "@/lib/slugify";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -51,7 +52,7 @@ export default function CaseStudiesGrid() {
             <span>EXACT AUDITED PERFORMANCE CARDS</span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-5xl">
+          <h2 id="ranking-proof-and-breakdowns" className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-5xl">
             Real Ranking Proof & Growth Breakdowns
           </h2>
 
@@ -103,7 +104,7 @@ export default function CaseStudiesGrid() {
               {/* 1. TOP DARK HEADER BAR (#033B6C / #004245) */}
               <div className="bg-[#004245] px-6 py-4.5 sm:px-8 flex items-center justify-between text-white">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-black tracking-wider uppercase text-white font-sans">
+                  <h3 id={slugify(study.client)} className="text-lg sm:text-xl font-black tracking-wider uppercase text-white font-sans">
                     {study.client}
                   </h3>
                   <p className="text-[11px] font-medium text-emerald-200/80 mt-0.5">

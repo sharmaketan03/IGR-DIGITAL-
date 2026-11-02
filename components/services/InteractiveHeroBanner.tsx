@@ -28,11 +28,15 @@ export interface InteractiveHeroBannerProps {
   eyebrow?: string;
   headlineTitle?: string;
   headlineHighlight?: string;
+  subheading?: string;
   description?: string;
   primaryCtaText?: string;
   primaryCtaHref?: string;
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
+  bullets?: string[];
+  trustLine?: string;
+  imageAlt?: string;
 }
 
 export default function InteractiveHeroBanner({
@@ -40,11 +44,15 @@ export default function InteractiveHeroBanner({
   eyebrow,
   headlineTitle,
   headlineHighlight,
+  subheading,
   description,
   primaryCtaText,
-  primaryCtaHref = "https://wa.me/919876543210",
+  primaryCtaHref = "https://wa.me/919772925270",
   secondaryCtaText,
   secondaryCtaHref = "/contact",
+  bullets,
+  trustLine,
+  imageAlt,
 }: InteractiveHeroBannerProps) {
   /* =========================================================================
      1. AEO / PERPLEXITY HERO (Dark Teal / Marine #176577 - Reference Design)
@@ -313,16 +321,25 @@ export default function InteractiveHeroBanner({
                 {desc}
               </p>
 
+              {bullets && bullets.length > 0 && (
+                <ul className="mt-5 space-y-2 text-sm text-slate-200">
+                  {bullets.map((bullet, idx) => (
+                    <li key={idx} className="flex items-center gap-2.5">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               {/* Primary High-Conversion Button */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
+                <Link
                   href={primaryCtaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-xl bg-[#06B6D4] px-7 py-4 text-sm sm:text-base font-bold text-[#051329] shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:bg-[#22d3ee] hover:-translate-y-0.5"
                 >
                   <span>{btnText}</span>
-                </a>
+                </Link>
 
                 {secondaryCtaText && (
                   <Link
@@ -334,9 +351,14 @@ export default function InteractiveHeroBanner({
                 )}
               </div>
 
+              {trustLine && (
+                <p className="mt-4 text-xs font-medium text-cyan-200/90">
+                  {trustLine}
+                </p>
+              )}
+
               {/* Verified Trust Badges */}
               <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-cyan-100/80">
-
                 <div className="flex items-center gap-1.5 font-medium">
                   <CheckCircle2 className="h-4 w-4 text-[#06B6D4]" />
                   <span>100% Crawl & Indexing Parity</span>
@@ -487,20 +509,36 @@ export default function InteractiveHeroBanner({
               <span>{highlight}</span>
             </h1>
 
+            {subheading && (
+              <p className="mt-2 text-base sm:text-lg font-bold text-yellow-300">
+                {subheading}
+              </p>
+            )}
+
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-slate-100/90 font-normal max-w-2xl">
               {desc}
             </p>
 
+            {/* Bullets */}
+            {bullets && bullets.length > 0 && (
+              <ul className="mt-5 space-y-2.5 max-w-xl">
+                {bullets.map((bullet, idx) => (
+                  <li key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-teal-100/90 font-medium">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFAE00]" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {/* Action Buttons (Golden Amber matching AEO) */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
+              <Link
                 href={primaryCtaHref}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-xl bg-[#FFAE00] px-7 py-4 text-sm sm:text-base font-bold text-[#111827] shadow-lg shadow-black/20 transition-all duration-200 hover:bg-[#ffbe26] hover:-translate-y-0.5"
               >
                 <span>{btnText}</span>
-              </a>
+              </Link>
 
               {secondaryCtaText && (
                 <Link
@@ -513,20 +551,22 @@ export default function InteractiveHeroBanner({
             </div>
 
             {/* Verified Trust Badges */}
-            <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-teal-100/80">
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
-                <span>ChatGPT & SearchGPT Citation Ready</span>
+            {(!bullets || bullets.length === 0) && (
+              <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-teal-100/80">
+                <div className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
+                  <span>ChatGPT & SearchGPT Citation Ready</span>
+                </div>
+                <div className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
+                  <span>Google SGE & Gemini Model Alignment</span>
+                </div>
+                <div className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
+                  <span>Vector Semantic Knowledge Graph</span>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
-                <span>Google SGE & Gemini Model Alignment</span>
-              </div>
-              <div className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="h-4 w-4 text-[#FFAE00]" />
-                <span>Vector Semantic Knowledge Graph</span>
-              </div>
-            </div>
+            )}
           </div>
 
           {/* Right Mockup Column (Phone device with AI Prompt Interface + Connected Badges matching AEO style) */}
@@ -562,7 +602,11 @@ export default function InteractiveHeroBanner({
               </div>
 
               {/* Smartphone Device Frame matching AEO styling */}
-              <div className="relative w-[285px] sm:w-[315px] rounded-[42px] bg-[#271015] p-2.5 shadow-[0_25px_60px_rgba(0,0,0,0.45)] border-[3px] border-[#4a2630]">
+              <div
+                role="img"
+                aria-label={imageAlt || "AI SEO dashboard showing brand mentions and citations in AI search results"}
+                className="relative w-[285px] sm:w-[315px] rounded-[42px] bg-[#271015] p-2.5 shadow-[0_25px_60px_rgba(0,0,0,0.45)] border-[3px] border-[#4a2630]"
+              >
                 <div className="overflow-hidden rounded-[34px] bg-white text-slate-800 shadow-inner">
                   {/* Dynamic Island / Notch */}
                   <div className="pt-2.5 pb-1 flex justify-center bg-white">

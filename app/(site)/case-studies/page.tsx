@@ -5,20 +5,32 @@ import CaseStudiesGrid from "@/components/pages/CaseStudiesGrid";
 import UniversalCtaBanner from "@/components/services/UniversalCtaBanner";
 import FAQSection from "@/components/pages/faqSection";
 import FinalLeadFormSection from "@/components/pages/FinalLeadFormSection";
+import CaseStudiesSchema from "@/components/CaseStudiesSchema";
+import { buildUrl } from "@/lib/site-config";
+
+const canonicalUrl = buildUrl("/case-studies/");
+const pageTitle = "SEO and Link Building Case Studies | IGR Digital";
+const metaDescription =
+  "Explore IGR Digital case studies showing how white hat link building, digital PR and SEO helped SaaS, B2B and startup brands grow authority, rankings and organic traffic.";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Client ROI | Verifiable SEO Results | IGR Digital",
-  description:
-    "Explore real-world case studies of PJ Dhaba, St. Joseph School Dholpur, Regain Roots Clinic, and Jawaharat. See how IGR Digital's SEO, Google Maps optimization, and performance campaigns deliver compounding revenue.",
+  title: pageTitle,
+  description: metaDescription,
   alternates: {
-    canonical: "https://igrdigital.com/case-studies",
+    canonical: canonicalUrl,
   },
+  authors: [{ name: "IGR Digital", url: "https://igrdigital.com/" }],
   openGraph: {
-    title: "Case Studies & Verified Client Growth | IGR Digital",
-    description:
-      "Real businesses, real rankings, verifiable organic search and footfall growth. Browse client breakthroughs across hospitality, education, healthcare, and retail.",
-    url: "https://igrdigital.com/case-studies",
+    title: pageTitle,
+    description: metaDescription,
+    url: canonicalUrl,
     type: "website",
+    siteName: "IGR Digital",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: metaDescription,
   },
 };
 
@@ -48,13 +60,20 @@ const CASE_STUDIES_FAQS = [
 export default function CaseStudiesPage() {
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
+      {/* JSON-LD Structured Data */}
+      <CaseStudiesSchema
+        name={pageTitle}
+        description={metaDescription}
+        faqs={CASE_STUDIES_FAQS}
+      />
+
       {/* 1. HERO SECTION: High-Trust Visual Header without video dependency */}
       <CaseStudiesHero />
 
-      {/* 2. CASE STUDIES DETAILED BREAKDOWN GRID: Mixed UI of Image 1 & 2 */}
+      {/* 2. CASE STUDIES DETAILED BREAKDOWN GRID */}
       <CaseStudiesGrid />
 
-      {/* 3. UNIVERSAL AUTHORITY CTA BANNER: Deep Navy authority strip */}
+      {/* 3. UNIVERSAL AUTHORITY CTA BANNER */}
       <UniversalCtaBanner
         variant="navy-consult"
         eyebrow="READY FOR YOUR BREAKTHROUGH?"
@@ -63,7 +82,7 @@ export default function CaseStudiesPage() {
         primaryCtaText="Request Free Growth Blueprint"
         primaryCtaHref="/contact"
         secondaryCtaText="Chat on WhatsApp"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* 4. FREQUENTLY ASKED QUESTIONS */}

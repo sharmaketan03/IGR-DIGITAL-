@@ -14,9 +14,16 @@ interface LocationMainPageProps {
   }>;
 }
 
-// Generate static params for all 10 countries and all listed cities
+// Generate static params for all countries and cities
 export async function generateStaticParams() {
-  return [];
+  const params: { location: string }[] = [];
+  for (const country of TARGET_COUNTRIES) {
+    params.push({ location: country.slug });
+    for (const city of country.cities) {
+      params.push({ location: city.slug });
+    }
+  }
+  return params;
 }
 
 // Generate SEO Metadata for every country and city

@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+import { slugifyHeading as slugify } from "@/lib/slugify";
+
 export default function OverlappingSupportCard() {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -18,27 +21,37 @@ export default function OverlappingSupportCard() {
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.email.trim() || loading) return;
 
     setLoading(true);
+    setErrorMessage("");
+
     try {
-      await fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: [formData.firstName, formData.lastName].filter(Boolean).join(" "),
-          email: formData.email,
-          phone: `${formData.phoneCode} ${formData.phoneNumber}`,
-          message: formData.message,
-          formSource: "overlapping-support-card",
-        }),
+      const res = await submitToFormSubmit({
+        subject: "Quote Request — Discover How We Can Help (Home Card)",
+        data: {
+          "First Name": formData.firstName.trim(),
+          "Last Name": formData.lastName.trim() || "N/A",
+          Email: formData.email.trim(),
+          Phone: `${formData.phoneCode} ${formData.phoneNumber.trim()}`,
+          "Monthly Budget": formData.monthlyBudget || "Not specified",
+          Country: formData.country || "Not specified",
+          "Website URL": formData.websiteUrl || "Not specified",
+          Message: formData.message.trim() || "N/A",
+        },
       });
-      setSubmitted(true);
-    } catch (err) {
-      setSubmitted(true);
+
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage(res.message);
+      }
+    } catch {
+      setErrorMessage("Failed to send message. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -49,10 +62,10 @@ export default function OverlappingSupportCard() {
       {/* 2-Column Floating Card (Rounded, White, Drop Shadow) matching Screenshot */}
       <div className="overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] border border-slate-200/80">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          
+
           {/* Left Column (7 cols): Clean form */}
           <div className="p-6 sm:p-10 lg:p-12 lg:col-span-7 flex flex-col justify-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1120] tracking-tight leading-tight">
+            <h2 id={slugify("Discover How We Can Help Your Business Grow.")} className="text-2xl sm:text-3xl font-extrabold text-[#0B1120] tracking-tight leading-tight">
               Discover How We Can Help Your Business Grow.
             </h2>
 
@@ -64,15 +77,24 @@ export default function OverlappingSupportCard() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
+                {errorMessage && (
+                  <div role="alert" aria-live="polite" className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700">
+                    {errorMessage}
+                  </div>
+                )}
                 {/* Row 1: First Name & Last Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-first-name" className="block text-xs font-semibold text-slate-700 mb-1">
                       First Name <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="support-first-name"
+                      name="firstName"
+                      autoComplete="given-name"
                       type="text"
                       required
+                      aria-required="true"
                       placeholder="E.g., John's Coffee Shop"
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
@@ -80,12 +102,16 @@ export default function OverlappingSupportCard() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-last-name" className="block text-xs font-semibold text-slate-700 mb-1">
                       Last Name <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="support-last-name"
+                      name="lastName"
+                      autoComplete="family-name"
                       type="text"
                       required
+                      aria-required="true"
                       placeholder="Enter last Name"
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
@@ -97,12 +123,16 @@ export default function OverlappingSupportCard() {
                 {/* Row 2: Email Address & Monthly Budget */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-email" className="block text-xs font-semibold text-slate-700 mb-1">
                       Email Address <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="support-email"
+                      name="email"
+                      autoComplete="email"
                       type="email"
                       required
+                      aria-required="true"
                       placeholder="E.g., john@doe.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -110,10 +140,12 @@ export default function OverlappingSupportCard() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-budget" className="block text-xs font-semibold text-slate-700 mb-1">
                       Monthly Budget for Search Marketing
                     </label>
                     <input
+                      id="support-budget"
+                      name="monthlyBudget"
                       type="text"
                       placeholder="E.g., $750"
                       value={formData.monthlyBudget}
@@ -126,12 +158,16 @@ export default function OverlappingSupportCard() {
                 {/* Row 3: Country/Region & Website URL */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-country" className="block text-xs font-semibold text-slate-700 mb-1">
                       Country/Region <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="support-country"
+                      name="country"
+                      autoComplete="country-name"
                       type="text"
                       required
+                      aria-required="true"
                       placeholder="E.g., India"
                       value={formData.country}
                       onChange={(e) => setFormData({ ...formData, country: e.target.value })}
@@ -139,12 +175,16 @@ export default function OverlappingSupportCard() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label htmlFor="support-url" className="block text-xs font-semibold text-slate-700 mb-1">
                       Website URL <span className="text-rose-500">*</span>
                     </label>
                     <input
-                      type="text"
+                      id="support-url"
+                      name="websiteUrl"
+                      autoComplete="url"
+                      type="url"
                       required
+                      aria-required="true"
                       placeholder="Enter your website URL (e.g., https://yourwebsite.com)"
                       value={formData.websiteUrl}
                       onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
@@ -155,11 +195,14 @@ export default function OverlappingSupportCard() {
 
                 {/* Row 4: Phone Code & Phone Number */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="support-phone" className="block text-xs font-semibold text-slate-700 mb-1">
                     Phone Number <span className="text-rose-500">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <select
+                      id="support-phone-code"
+                      name="phoneCode"
+                      aria-label="Country calling code"
                       value={formData.phoneCode}
                       onChange={(e) => setFormData({ ...formData, phoneCode: e.target.value })}
                       className="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-[#0041CD] focus:outline-none"
@@ -171,8 +214,12 @@ export default function OverlappingSupportCard() {
                       <option value="+971">+971 (UAE)</option>
                     </select>
                     <input
+                      id="support-phone"
+                      name="phoneNumber"
+                      autoComplete="tel"
                       type="tel"
                       required
+                      aria-required="true"
                       placeholder="Enter phone number"
                       value={formData.phoneNumber}
                       onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
@@ -183,10 +230,12 @@ export default function OverlappingSupportCard() {
 
                 {/* Row 5: Message */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor="support-message" className="block text-xs font-semibold text-slate-700 mb-1">
                     Message <span className="text-rose-500">*</span>
                   </label>
                   <textarea
+                    id="support-message"
+                    name="message"
                     rows={2}
                     placeholder="Enter your message"
                     value={formData.message}
@@ -212,7 +261,7 @@ export default function OverlappingSupportCard() {
           {/* Right Column (5 cols): Call Specialist Photo matching exact screenshot */}
           <div className="relative min-h-[350px] lg:min-h-full lg:col-span-5 bg-gradient-to-br from-amber-50 to-slate-200 overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80&fm=webp"
               alt="Growth Strategist Specialist"
               fill
               className="object-cover object-center"

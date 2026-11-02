@@ -48,6 +48,7 @@ export interface ServiceBannerProps {
   headlinePrefix?: string;
   headlineHighlight?: string;
   headlineSuffix?: string;
+  separateHighlightFromH1?: boolean;
   description?: string;
   features?: string[];
   ctaText?: string;
@@ -60,6 +61,9 @@ export interface ServiceBannerProps {
     icon?: React.ReactNode;
   }>;
   ratingBadges?: boolean;
+  trustLine?: string;
+  subheading?: string;
+  imageAlt?: string;
 }
 
 export default function ServicePageBanner({
@@ -68,6 +72,7 @@ export default function ServicePageBanner({
   headlinePrefix,
   headlineHighlight,
   headlineSuffix,
+  separateHighlightFromH1 = false,
   description,
   features,
   ctaText = "Learn More",
@@ -76,6 +81,9 @@ export default function ServicePageBanner({
   secondaryCtaHref = "/audit",
   stats,
   ratingBadges = false,
+  trustLine,
+  subheading,
+  imageAlt,
 }: ServiceBannerProps) {
   const [activeTab, setActiveTab] = useState<string>("shopify");
 
@@ -323,16 +331,39 @@ export default function ServicePageBanner({
 
 
             {/* Main Headline */}
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
-              <span>{headlinePrefix || d.titlePrefix}</span>
-              <span className={d.titleHighlightColor}>
-                {headlineHighlight || d.titleHighlight}
-              </span>
-              {headlineSuffix && <span>{headlineSuffix}</span>}
-            </h1>
+            {separateHighlightFromH1 ? (
+              <div className="mt-4">
+                <h1 id="hero-heading" className="inline text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
+                  {headlinePrefix || d.titlePrefix}
+                </h1>
+                <span className={`inline text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.2] ${d.titleHighlightColor}`}>
+                  {headlineHighlight || d.titleHighlight}
+                </span>
+                {headlineSuffix && (
+                  <span className="inline text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
+                    {headlineSuffix}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <h1 id="hero-heading" className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
+                <span>{headlinePrefix || d.titlePrefix}</span>
+                <span className={d.titleHighlightColor}>
+                  {headlineHighlight || d.titleHighlight}
+                </span>
+                {headlineSuffix && <span>{headlineSuffix}</span>}
+              </h1>
+            )}
+
+            {/* Subheading / Design Headline */}
+            {subheading && (
+              <p className={`mt-2 text-base sm:text-lg font-bold ${isDark ? "text-emerald-300" : "text-slate-800"}`}>
+                {subheading}
+              </p>
+            )}
 
             {/* Description */}
-            <p className={`mt-3.5 max-w-xl text-sm leading-relaxed sm:text-base ${isDark ? "text-slate-300" : "text-slate-600"
+            <p id="hero-description" className={`mt-3.5 max-w-xl text-sm leading-relaxed sm:text-base ${isDark ? "text-slate-300" : "text-slate-600"
               }`}>
               {description || d.desc}
             </p>
@@ -380,6 +411,14 @@ export default function ServicePageBanner({
                 </Link>
               )}
             </div>
+
+            {/* Trust line */}
+            {trustLine && (
+              <p className="mt-3.5 text-xs font-semibold text-slate-600 flex items-center gap-2">
+                <span className="text-amber-500">★★★★★</span>
+                <span>{trustLine}</span>
+              </p>
+            )}
 
 
             {/* Micro Stats Row (From Reference Image: 3M+ keywords, 2M+ leads, 10K+ happy clients) */}
@@ -784,7 +823,11 @@ export default function ServicePageBanner({
                   </div>
 
                   {/* Smartphone Simulation Frame */}
-                  <div className="mt-4 mx-auto max-w-[280px] rounded-2xl bg-slate-900 p-3 border-2 border-slate-700 shadow-xl">
+                  <div
+                    role="img"
+                    aria-label={imageAlt || "PPC campaign dashboard showing leads, cost per lead and return on ad spend"}
+                    className="mt-4 mx-auto max-w-[280px] rounded-2xl bg-slate-900 p-3 border-2 border-slate-700 shadow-xl"
+                  >
                     <div className="rounded-xl bg-white p-3 text-slate-900 text-left">
                       <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-500">
                         <span className="rounded bg-amber-400 px-1 py-0.2 text-[9px] text-slate-900 font-extrabold">Sponsored</span>

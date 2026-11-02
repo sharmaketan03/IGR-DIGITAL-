@@ -38,6 +38,8 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -53,22 +55,22 @@ export default function NewsletterForm() {
     setError("");
 
     try {
-      const res = await fetch("/api/newsletter/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source: "blog-newsletter" }),
+      const res = await submitToFormSubmit({
+        subject: "Blog Newsletter Subscription",
+        data: {
+          Email: email.trim(),
+          Source: "Blog Resources Newsletter Form",
+        },
       });
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
+      if (res.success) {
         setSubmitted(true);
-        setMessage(data.message || "Thank you for subscribing! Your email has been saved.");
+        setMessage("Thank you for subscribing! Your email has been saved.");
         setEmail("");
       } else {
-        setError(data.message || "Failed to subscribe. Please try again.");
+        setError(res.message || "Failed to subscribe. Please try again.");
       }
-    } catch (err: any) {
+    } catch {
       setError("Network error. Please try again later.");
     } finally {
       setLoading(false);

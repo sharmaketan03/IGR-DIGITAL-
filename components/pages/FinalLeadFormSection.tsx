@@ -27,6 +27,8 @@ const SERVICE_OPTIONS = [
   "Not Sure Yet",
 ];
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function FinalLeadFormSection() {
   const [formData, setFormData] = useState({
     name: "",
@@ -58,19 +60,24 @@ export default function FinalLeadFormSection() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, formSource: "final-lead-form-section" }),
+      const res = await submitToFormSubmit({
+        subject: "Lead Enquiry — Final Lead Section",
+        data: {
+          Name: formData.name.trim(),
+          "Business Email": formData.businessEmail.trim(),
+          "Website URL": formData.websiteUrl.trim(),
+          "Service Required": formData.serviceRequired,
+          "Project Description": formData.projectDescription.trim() || "N/A",
+        },
       });
 
-      if (res.ok) {
+      if (res.success) {
         setSubmitted(true);
       } else {
-        setSubmitted(true);
+        setErrorMessage(res.message);
       }
     } catch {
-      setSubmitted(true);
+      setErrorMessage("Failed to send message. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -90,7 +97,7 @@ export default function FinalLeadFormSection() {
             <span>Ready for Measurable Growth</span>
           </div>
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[46px] lg:leading-[1.18]">
+          <h2 id="contact-growth-audit" className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[46px] lg:leading-[1.18]">
             Let’s Talk About Your Growth Goals
           </h2>
 
@@ -114,12 +121,12 @@ export default function FinalLeadFormSection() {
             {/* LEFT 5 COLUMNS: IMAGE SIDE (Male Call Center & Support Specialist with Headset) */}
             <div className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-full lg:col-span-5 bg-slate-100 overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=85&fm=webp"
                 alt="IGR Digital Male Support and Consultation Specialist with Headset"
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                priority
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-black/20" />
               
@@ -168,7 +175,7 @@ export default function FinalLeadFormSection() {
                   {/* Row 1: Name & Business Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label htmlFor="lead-name" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         <span className="flex items-center gap-1.5">
                           <User className="h-3.5 w-3.5 text-slate-400" />
                           Name
@@ -176,8 +183,10 @@ export default function FinalLeadFormSection() {
                         <span className="text-[#EA4335] text-sm leading-none">*</span>
                       </label>
                       <input
+                        id="lead-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         required
                         value={formData.name}
                         onChange={handleChange}
@@ -187,7 +196,7 @@ export default function FinalLeadFormSection() {
                     </div>
 
                     <div>
-                      <label className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label htmlFor="lead-email" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         <span className="flex items-center gap-1.5">
                           <Mail className="h-3.5 w-3.5 text-slate-400" />
                           Business email
@@ -195,8 +204,10 @@ export default function FinalLeadFormSection() {
                         <span className="text-[#EA4335] text-sm leading-none">*</span>
                       </label>
                       <input
+                        id="lead-email"
                         type="email"
                         name="businessEmail"
+                        autoComplete="email"
                         required
                         value={formData.businessEmail}
                         onChange={handleChange}
@@ -209,7 +220,7 @@ export default function FinalLeadFormSection() {
                   {/* Row 2: Website URL & Service Required */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label htmlFor="lead-website" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         <span className="flex items-center gap-1.5">
                           <Globe className="h-3.5 w-3.5 text-slate-400" />
                           Website URL
@@ -217,8 +228,10 @@ export default function FinalLeadFormSection() {
                         <span className="text-[#EA4335] text-sm leading-none">*</span>
                       </label>
                       <input
+                        id="lead-website"
                         type="url"
                         name="websiteUrl"
+                        autoComplete="url"
                         required
                         value={formData.websiteUrl}
                         onChange={handleChange}
@@ -228,7 +241,7 @@ export default function FinalLeadFormSection() {
                     </div>
 
                     <div>
-                      <label className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label htmlFor="lead-service" className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         <span className="flex items-center gap-1.5">
                           <HelpCircle className="h-3.5 w-3.5 text-slate-400" />
                           Service required
@@ -236,6 +249,7 @@ export default function FinalLeadFormSection() {
                       </label>
                       <div className="relative">
                         <select
+                          id="lead-service"
                           name="serviceRequired"
                           value={formData.serviceRequired}
                           onChange={handleChange}
@@ -254,10 +268,11 @@ export default function FinalLeadFormSection() {
 
                   {/* Row 3: Short project description */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label htmlFor="lead-description" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Short project description (optional)
                     </label>
                     <textarea
+                      id="lead-description"
                       name="projectDescription"
                       rows={3}
                       value={formData.projectDescription}

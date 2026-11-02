@@ -1,5 +1,7 @@
 "use client";
 
+import { slugifyHeading } from '@/lib/slugify';
+
 import Image from "next/image";
 import { useState } from "react";
 import {
@@ -75,7 +77,7 @@ export default function ProvenResults({
   };
 
   return (
-    <section className="relative z-10 w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+    <section className="relative z-10 w-full overflow-hidden bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       {/* =====================================================
           BACKGROUND
       ====================================================== */}
@@ -106,7 +108,7 @@ export default function ProvenResults({
             </div>
           )}
 
-          <h2 className="max-w-4xl text-4xl font-bold leading-[1] tracking-[-0.055em] text-[#0B1120] sm:text-5xl lg:text-[60px]">
+          <h2 id="case-results" className="max-w-4xl text-4xl font-bold leading-[1] tracking-[-0.055em] text-[#0B1120] sm:text-5xl lg:text-[60px]">
             {content.title}
 
             {content.titleHighlight && (
@@ -248,70 +250,62 @@ export default function ProvenResults({
               </div>
             </div>
 
-            {/* Story */}
-
-            <div className="flex flex-1 flex-col justify-center px-6 pb-8 sm:px-9 lg:px-12 lg:pb-12">
-              {/* Category */}
-
-              <div
-                key={`${activeCase.client}-category`}
-                className="animate-[slideUp_.4s_ease]"
-              >
-                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]" />
-
-                  {activeCase.category}
-                </span>
-              </div>
-
-              {/* Client */}
-
-              <div
-                key={`${activeCase.client}-client`}
-                className="mt-5 animate-[slideUp_.45s_ease]"
-              >
-                <h3 className="max-w-[560px] text-5xl font-bold tracking-[-0.06em] text-white sm:text-6xl lg:text-[68px] lg:leading-[0.95]">
-                  {activeCase.client}
-                </h3>
-              </div>
-
-              {/* Description */}
-
-              <p
-                key={`${activeCase.client}-description`}
-                className="mt-7 max-w-[500px] animate-[slideUp_.5s_ease] text-sm leading-6 text-white/55 sm:text-[15px] sm:leading-7"
-              >
-                {activeCase.description}
-              </p>
-
-              {/* CTA */}
-
-              <div className="mt-8">
-                {activeCase.href ? (
-                  <a
-                    href={activeCase.href}
-                    className="group inline-flex items-center gap-3 text-sm font-semibold text-white"
-                  >
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[#34A853] text-white transition-transform duration-300 group-hover:scale-105">
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            {/* Story (Render all cases in DOM for SSR) */}
+            {caseStudies.map((caseItem, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <div
+                  key={caseItem.client}
+                  className={`flex-1 flex-col justify-center px-6 pb-8 sm:px-9 lg:px-12 lg:pb-12 ${isCurrent ? "flex" : "hidden"}`}
+                  aria-hidden={!isCurrent}
+                >
+                  {/* Category */}
+                  <div>
+                    <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#EA4335]" />
+                      {caseItem.category}
                     </span>
+                  </div>
 
-                    {content.exploreLabel || "Explore Case Study"}
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    className="group inline-flex items-center gap-3 text-sm font-semibold text-white"
-                  >
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[#34A853] text-white transition-transform duration-300 group-hover:scale-105">
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                  {/* Client */}
+                  <div className="mt-5">
+                    <h3 id={`case-${slugifyHeading(caseItem.client)}`} className="max-w-[560px] text-5xl font-bold tracking-[-0.06em] text-white sm:text-6xl lg:text-[68px] lg:leading-[0.95]">
+                      {caseItem.client}
+                    </h3>
+                  </div>
 
-                    {content.exploreLabel || "Explore Case Study"}
-                  </button>
-                )}
-              </div>
-            </div>
+                  {/* Description */}
+                  <p className="mt-7 max-w-[500px] text-sm leading-6 text-white/55 sm:text-[15px] sm:leading-7">
+                    {caseItem.description}
+                  </p>
+
+                  {/* CTA */}
+                  <div className="mt-8">
+                    {caseItem.href ? (
+                      <a
+                        href={caseItem.href}
+                        className="group inline-flex items-center gap-3 text-sm font-semibold text-white"
+                      >
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-[#34A853] text-white transition-transform duration-300 group-hover:scale-105">
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </span>
+                        {content.exploreLabel || "Explore Case Study"}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className="group inline-flex items-center gap-3 text-sm font-semibold text-white"
+                      >
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-[#34A853] text-white transition-transform duration-300 group-hover:scale-105">
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </span>
+                        {content.exploreLabel || "Explore Case Study"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
 
             {/* =================================================
                 DESKTOP RESULTS
@@ -351,6 +345,7 @@ export default function ProvenResults({
                 alt={`${activeCase.client} ${activeCase.category} case study`}
                 fill
                 sizes="calc(100vw - 40px)"
+                loading="lazy"
                 className="object-cover object-center"
               />
 

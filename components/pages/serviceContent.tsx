@@ -13,12 +13,24 @@ export type ContentSubBlock = {
   paragraph: string | React.ReactNode;
 };
 
+export type TableData = {
+  headers: string[];
+  rows: { [key: string]: string }[];
+};
+
+export type OrderedStep = {
+  title: string;
+  text: string;
+};
+
 export type ContentBlock = {
   id?: string;
   heading?: string;
   paragraphs?: (string | React.ReactNode)[];
   subBlocks?: ContentSubBlock[];
   bullets?: string[];
+  orderedSteps?: OrderedStep[];
+  table?: TableData;
   buttonText?: string;
   buttonHref?: string;
 };
@@ -74,17 +86,17 @@ export default function ServiceContent({
     { label: "Google Clarifies AEO & GEO for AI Search", href: "/aeo-services/" },
     { label: "SEO for Indian Startups: The Roadmap to Your First 100K Visitors", href: "/industries/startups" },
     { label: "What Is Domain Authority? Boost Your Website's Power in 2026", href: "/link-building-services/" },
-    { label: "Top 5 DA PA Checker Tools Every SEO Expert Must Use", href: "/technical-audit-services/" },
-    { label: "Robots.txt for SEO: What It Is, How It Works, and Why It Matters", href: "/technical-audit-services/" },
+    { label: "Top 5 DA PA Checker Tools Every SEO Expert Must Use", href: "/services/seo/technical-seo/" },
+    { label: "Robots.txt for SEO: What It Is, How It Works, and Why It Matters", href: "/services/seo/technical-seo/" },
     { label: "What Is Semantic SEO and Topic Clustering?", href: "/on-page-seo-services/" },
     { label: "E-commerce SEO Strategies to Boost Online Sales", href: "/ecommerce-seo-services/" },
-    { label: "Technical SEO Audit Checklist for Modern Web Apps", href: "/technical-audit-services/" },
+    { label: "Technical SEO Audit Checklist for Modern Web Apps", href: "/services/seo/technical-seo/" },
   ];
 
   const displayedLinks = allSidebarLinks.length > 0 ? allSidebarLinks : defaultLinks;
 
   return (
-    <section className="w-full bg-white py-14 sm:py-18 lg:py-24">
+    <section className="w-full bg-white py-10 sm:py-12 lg:py-14">
       
       {/* =========================================================
           TOP TWO-COLUMN SECTION:
@@ -98,7 +110,7 @@ export default function ServiceContent({
           {/* LEFT COLUMN: ONLY user specified content */}
           <div className="w-full min-w-0">
             {/* Main Heading */}
-            <h2 className="text-[26px] sm:text-[32px] lg:text-[36px] font-black tracking-tight text-[#161c2d] leading-[1.25]">
+            <h2 id="ecommerce-seo-what-we-deliver" className="text-[26px] sm:text-[32px] lg:text-[36px] font-black tracking-tight text-[#161c2d] leading-[1.25]">
               {title || "Data-Driven Performance Marketing built around your business growth goals."}
             </h2>
 
@@ -153,14 +165,19 @@ export default function ServiceContent({
 
                         // Parse internal anchor links if present in the text string
                         const linkMap: { [key: string]: string } = {
-                          "ecommerce SEO": "/ecommerce-seo-services/",
-                          "WordPress SEO": "/wordpress-seo-services/",
-                          "Shopify SEO": "/shopify-seo-services/",
-                          "Webflow SEO": "/webflow-seo-services/",
-                          "free audit": "/free-website-audit-services/",
-                          "free review": "/free-website-audit-services/",
+                          "Technical SEO": "/services/seo/technical-seo/",
+                          "technical SEO": "/services/seo/technical-seo/",
+                          "Link Building": "/link-building-services/",
                           "link building": "/link-building-services/",
-                          "guest posting company": "/guest-posting-services/",
+                          "AI search optimization": "/services/ai-search/",
+                          "AI search": "/services/ai-search/",
+                          "Content Marketing": "/content-marketing-services/",
+                          "content marketing": "/content-marketing-services/",
+                          "Shopify SEO": "/shopify-seo-services/",
+                          "WordPress SEO": "/wordpress-seo-services/",
+                          "Free Website Audit": "/free-website-audit-services/",
+                          "free audit": "/free-website-audit-services/",
+                          "free store audit": "/free-website-audit-services/",
                           "case studies": "/case-studies/",
                         };
 
@@ -198,10 +215,83 @@ export default function ServiceContent({
                             </h4>
                           )}
                           <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#334155]">
-                            {sub.paragraph}
+                            {typeof sub.paragraph === "string" ? (() => {
+                              const linkMap: { [key: string]: string } = {
+                                "Technical SEO": "/services/seo/technical-seo/",
+                                "technical SEO": "/services/seo/technical-seo/",
+                                "Link Building": "/link-building-services/",
+                                "link building": "/link-building-services/",
+                                "AI search optimization": "/services/ai-search/",
+                                "AI search": "/services/ai-search/",
+                                "Content Marketing": "/content-marketing-services/",
+                                "content marketing": "/content-marketing-services/",
+                                "Shopify SEO": "/shopify-seo-services/",
+                                "WordPress SEO": "/wordpress-seo-services/",
+                                "Free Website Audit": "/free-website-audit-services/",
+                                "free audit": "/free-website-audit-services/",
+                                "free store audit": "/free-website-audit-services/",
+                                "case studies": "/case-studies/",
+                              };
+                              const regex = new RegExp(`\\b(${Object.keys(linkMap).join("|")})\\b`, "g");
+                              const parts = sub.paragraph.split(regex);
+                              return parts.map((part: string, i: number) => {
+                                if (linkMap[part]) {
+                                  return (
+                                    <Link key={i} href={linkMap[part]} className="font-medium text-blue-600 hover:underline">
+                                      {part}
+                                    </Link>
+                                  );
+                                }
+                                return part;
+                              });
+                            })() : sub.paragraph}
                           </p>
                         </div>
                       ))}
+                    {block.orderedSteps && block.orderedSteps.length > 0 && (
+                      <ol className="space-y-3.5 pt-2 list-none text-[14px] sm:text-[15px] leading-relaxed text-[#334155]">
+                        {block.orderedSteps.map((step: any, stIdx: number) => (
+                          <li key={stIdx} className="flex items-start gap-3.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white mt-0.5">
+                              {stIdx + 1}
+                            </span>
+                            <div>
+                              <strong className="font-bold text-[#0f172a]">{step.title}: </strong>
+                              <span>{step.text}</span>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                    {block.table && (
+                      <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+                        <table className="w-full min-w-[500px] border-collapse text-left text-sm">
+                          <thead>
+                            <tr className="border-b border-slate-200 bg-slate-50 text-slate-900">
+                              {block.table.headers.map((h: string, hIdx: number) => (
+                                <th key={hIdx} scope="col" className="px-4 py-3 font-bold text-xs uppercase tracking-wider text-slate-700">
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {block.table.rows.map((row: any, rIdx: number) => (
+                              <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-slate-50/50"}>
+                                {block.table.headers.map((h: string, cIdx: number) => {
+                                  const val = row[h] || Object.values(row)[cIdx] || "";
+                                  return (
+                                    <td key={cIdx} className="px-4 py-3 text-[13.5px] text-slate-600 leading-normal">
+                                      {cIdx === 0 ? <strong className="font-semibold text-slate-900">{val}</strong> : val}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
                     {block.bullets && block.bullets.length > 0 && (
                       <ul className="space-y-3 pt-1 text-[14px] sm:text-[15px] leading-relaxed text-[#334155]">
                         {block.bullets.map((bullet: any, blIdx: number) => (
@@ -289,9 +379,9 @@ export default function ServiceContent({
               
               {/* Header: "Learn More" with red bottom underline rule */}
               <div className="relative pb-3 border-b-2 border-[#E11D48] flex items-center justify-between">
-                <h3 className="text-base sm:text-lg font-bold text-[#161c2d]">
+                <p className="text-base sm:text-lg font-bold text-[#161c2d]">
                   {sidebarTitle}
-                </h3>
+                </p>
               </div>
 
               {/* Scroll Container with directional indicators */}
@@ -328,12 +418,10 @@ export default function ServiceContent({
       </div>
 
       {/* =========================================================
-          FULL-WIDTH DIVIDER BORDER & SECOND SECTION:
-          Divider border extends across, and content has standard site margins
+          SECOND SECTION:
+          Content has standard site margins
           ========================================================= */}
-      <div className="mt-14 w-full border-t border-slate-200" />
-      
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
         <div className="w-full space-y-4 text-[14px] sm:text-[15px] leading-relaxed text-[#334155]">
           <p className="w-full">
             Every industry has unique search trends, customer behavior, and competitive challenges. That's why IGR Digital delivers customized SEO strategies designed for your specific business niche. From healthcare, legal, SaaS, ecommerce, and real estate to hospitality, home services, and manufacturing, our industry-focused SEO solutions help improve search visibility, attract qualified traffic, and drive long-term business growth.

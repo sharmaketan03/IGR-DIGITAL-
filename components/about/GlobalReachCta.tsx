@@ -39,7 +39,7 @@ export default function GlobalReachCta() {
                 </Link>
 
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/919772925270"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/20"
@@ -59,8 +59,8 @@ export default function GlobalReachCta() {
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider text-slate-400 font-bold">Direct Email</div>
-                    <a href="mailto:hello@igrdigital.com" className="text-sm sm:text-base font-bold text-white hover:text-blue-300">
-                      hello@igrdigital.com
+                    <a href="mailto:igrdigital15@gmail.com" className="text-sm sm:text-base font-bold text-white hover:text-blue-300">
+                      igrdigital15@gmail.com
                     </a>
                   </div>
                 </div>
@@ -73,8 +73,8 @@ export default function GlobalReachCta() {
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider text-slate-400 font-bold">Direct Hotline</div>
-                    <a href="tel:+919876543210" className="text-sm sm:text-base font-bold text-white hover:text-emerald-300">
-                      +91 98765 43210
+                    <a href="tel:+919772925270" className="text-sm sm:text-base font-bold text-white hover:text-emerald-300">
+                      +91 97729 25270
                     </a>
                   </div>
                 </div>

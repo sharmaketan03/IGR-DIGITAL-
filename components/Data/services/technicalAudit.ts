@@ -14,49 +14,49 @@ import type { ServicePageData } from "@/components/Data/servicePageData";
 
 export const technicalAuditData: ServicePageData = {
   hero: {
-    eyebrow: "COMPREHENSIVE TECHNICAL SEO AUDIT & REMEDIATION",
-    headline: "Uncover Hidden Technical SEO Errors Sabotaging Your Google Rankings",
+    eyebrow: "Technical SEO Agency for SaaS, Ecommerce and Large Websites",
+    headline: "Technical SEO Services and Audits That Fix What Blocks Rankings",
     paragraph:
-      "Find and fix crawl bloat, broken architecture, JavaScript rendering gaps, and Core Web Vitals bottlenecks. We deliver actionable developer-ready blueprints that unlock immediate organic traffic growth.",
+      "You can publish great content and still stay invisible if search engines cannot crawl, render or index your pages properly. IGR Digital's technical SEO services find the hidden errors that suppress your rankings and organic revenue, then give your developers clear, code-level fixes to resolve them.",
     inputPlaceholder: "Enter your website URL",
-    ctaLabel: "Request Technical Audit",
+    ctaLabel: "Get a Free Technical Audit",
     circles: [
       {
-        id: "issues-fixed",
-        value: 120,
-        suffix: "+",
-        label: "CHECKPOINTS AUDITED",
-        sub: "Crawl, index, & code",
-        backText: "Inspecting every single angle of your technical SEO foundation.",
+        id: "stat-1",
+        value: 92,
+        suffix: "%",
+        label: "Average Technical Health Score",
+        sub: "Typical site health score after recommended fixes.",
+        backText: "Typical site health score after recommended fixes.",
         className: "circle-blue",
       },
       {
-        id: "traffic-recovery",
-        value: 165,
+        id: "stat-2",
+        value: 60,
         suffix: "%",
-        label: "AVG. TRAFFIC RECOVERY",
-        sub: "Post-audit fix implementation",
-        backText: "Resolving penalties and indexation blocks that restrict growth.",
+        label: "Page Load Time Reduction",
+        sub: "Faster pages through prioritised code and asset improvements.",
+        backText: "Faster pages through prioritised code and asset improvements.",
         className: "circle-violet",
       },
       {
-        id: "speed-score",
-        value: 95,
-        suffix: "/100",
-        label: "AVG. PAGESPEED SCORE",
-        sub: "Mobile Core Web Vitals",
-        backText: "Optimizing LCP, INP, and CLS for seamless search engine crawling.",
+        id: "stat-3",
+        value: 100,
+        suffix: "%",
+        label: "Indexation Parity",
+        sub: "Priority pages indexed and eligible to rank.",
+        backText: "Priority pages indexed and eligible to rank.",
         className: "circle-navy",
       },
     ],
     testimonial: {
       quote:
-        "IGR Digital's technical audit discovered a catastrophic canonical loop and JavaScript hydration issue that 3 previous agencies missed. Our organic traffic doubled within 60 days of the fix.",
-      reviewerInitial: "S",
-      reviewerName: "Sanjay Patel, Head of Engineering at FinServe",
+        "IGR Digital's technical SEO services find the hidden errors that suppress your rankings and organic revenue, then give your developers clear, code-level fixes to resolve them.",
+      reviewerInitial: "R",
+      reviewerName: "Rated 4.9/5 by growth-focused brands",
       ratings: [
-        { label: "Rated 5.0/5 for Technical Rigor" },
-        { label: "Enterprise Ready" },
+        { label: "Rated 4.9/5 by growth-focused brands" },
+        { label: "100% White-Hat Practices" },
       ],
     },
   },
@@ -68,318 +68,521 @@ export const technicalAuditData: ServicePageData = {
   caseStudies: siteContent?.caseStudies,
 
   pricing: {
-    eyebrow: "Audit Packages",
-    title: "In-depth technical audits with code-level fix guides",
+    eyebrow: "5. Technical SEO Pricing and Packages",
+    title: "5. Technical SEO Pricing and Packages",
     description:
-      "No automated surface-level PDF dumps. You receive hands-on code solutions, Jira tickets, and developer walkthroughs.",
+      "Technical SEO audit cost depends on your site's size, platform and complexity. We keep pricing clear, with scoped deliverables and no hidden extras.",
     plans: [
       {
         name: "Standard Audit",
         price: "$749",
-        period: "/one-time",
-        description:
-          "Comprehensive health check for websites with up to 10,000 pages.",
+        period: " one-time",
+        description: "Best for: Small to mid-size sites",
         features: [
-          "Complete site crawl (Screaming Frog / Sitebulb)",
-          "Indexation & canonical tag audit",
-          "Mobile Core Web Vitals diagnosis",
-          "Prioritized action plan with dev notes",
+          "Crawl and indexing: Full crawl and coverage review",
+          "Core Web Vitals: Key templates",
+          "JavaScript / Next.js: Basic checks",
+          "Deliverables: Report and prioritised fixes",
+          "Support: Email",
         ],
-        ctaText: "Order Technical Audit",
-        ctaHref: "/contact",
+        ctaText: "Get a Custom Technical SEO Quote",
+        ctaHref: "/contact/",
       },
       {
-        name: "Enterprise & Headless",
+        name: "Enterprise / Deep Audit",
         price: "$1,849",
-        period: "/one-time",
+        period: " one-time",
         popular: true,
-        description:
-          "Deep dive for complex architectures, large ecommerce catalogs, and JavaScript/Next.js frameworks.",
+        description: "Best for: Large sites, stores and web apps",
         features: [
-          "JavaScript rendering & SSR verification",
-          "Faceted navigation & crawl budget optimization",
-          "Structured data & schema validation",
-          "Direct engineer-to-engineer review call",
-          "30-day post-implementation verification crawl",
+          "Crawl and indexing: Crawl, log files and rendering",
+          "Core Web Vitals: All template types",
+          "JavaScript / Next.js: Full rendering audit",
+          "Deliverables: Report, tickets and walkthrough",
+          "Support: Strategy call",
         ],
-        ctaText: "Book Enterprise Audit",
-        ctaHref: "/contact",
+        ctaText: "Get a Custom Technical SEO Quote",
+        ctaHref: "/contact/",
       },
       {
-        name: "Audit + Full Remediation",
-        description:
-          "Our senior technical SEO developers implement all fixes directly in your codebase or CMS.",
+        name: "Audit + Implementation",
+        price: "Custom",
+        description: "Best for: Teams needing fixes delivered",
         features: [
-          "Hands-on code fixes (React, Next.js, WordPress, Shopify)",
-          "Redirect map execution & staging QA",
-          "Core Web Vitals code-level optimization",
-          "Guaranteed penalty-recovery roadmap",
+          "Crawl and indexing: Ongoing monitoring",
+          "Core Web Vitals: Fix support and testing",
+          "JavaScript / Next.js: Developer collaboration",
+          "Deliverables: Tickets, QA and validation",
+          "Support: Dedicated technical SEO consultant",
         ],
-        ctaText: "Get Remediation Quote",
-        ctaHref: "/contact",
+        ctaText: "Get a Custom Technical SEO Quote",
+        ctaHref: "/contact/",
       },
     ],
   },
 
   whyChooseUs: {
     eyebrow: "Why Choose Our Technical Audits",
-    title: "We don't hand you an automated PDF. We solve real engineering problems.",
+    title: "Diagnostics Led by Senior SEO Engineers",
     description:
-      "Most agencies press a button in an automated tool and hand you a 50-page confusing report. We dig into your source code, server headers, and DOM to find the exact root causes holding your rankings back.",
+      "Behind every audit is a team of senior technical SEOs and developers who speak your engineering team's language. Technical SEO leads analyse crawling, indexing and rendering; performance engineers diagnose speed and Core Web Vitals issues; framework specialists review Next.js, React and other JavaScript setups; and analysts connect fixes to traffic and revenue.",
     benefits: [
       {
-        icon: Code2,
-        title: "Developer-Ready Jira Tasks",
+        icon: Search,
+        title: "Technical SEO Leads",
         description:
-          "We write clear, engineer-friendly specifications with exact code snippets and expected outcomes.",
-      },
-      {
-        icon: FileSearch,
-        title: "JavaScript & SSR Rendering Analysis",
-        description:
-          "We inspect what Googlebot renders vs what human users see to prevent JavaScript indexing black holes.",
+          "Technical SEO leads analyse crawling, indexing and rendering to eliminate wasted crawl budget and indexation barriers.",
       },
       {
         icon: Zap,
-        title: "Crawl Budget Optimization",
+        title: "Performance Engineers",
         description:
-          "Stop search bots from wasting requests on thin or useless URLs so your high-value pages get crawled faster.",
+          "Performance engineers diagnose speed and Core Web Vitals issues to pass LCP, INP, and CLS standards.",
       },
       {
-        icon: ShieldCheck,
-        title: "Penalty & Algorithmic Drop Diagnosis",
+        icon: Code2,
+        title: "Framework Specialists",
         description:
-          "Identify exact dates and technical causes behind sudden organic visibility drops and core update hits.",
+          "Framework specialists review Next.js, React and other JavaScript setups to ensure complete bot render parity.",
       },
       {
-        icon: Target,
-        title: "International Hreflang Validation",
+        icon: TrendingUp,
+        title: "Traffic & Revenue Analysts",
         description:
-          "Ensure global multi-language and multi-region sites serve the right localized versions to the right users.",
-      },
-      {
-        icon: BarChart3,
-        title: "Post-Implementation Verification",
-        description:
-          "We rerun crawls once your team applies changes to certify all errors have been cleanly resolved.",
+          "Analysts connect technical fixes directly to qualified organic search traffic and revenue expansion.",
       },
     ],
   },
 
   comparisonTable: {
-    eyebrow: "Why IGR Digital",
-    title: "IGR technical audits vs automated software exports",
+    eyebrow: "IGR Technical Audits vs Automated Software Exports",
+    title: "IGR Technical Audits vs Automated Software Exports",
     description:
       "See the difference between superficial checklists and deep engineering diagnostics.",
-    usLabel: "IGR Digital",
-    competitorsLabel: "Generic Agencies",
-    inHouseLabel: "In-House Devs",
+    usLabel: "IGR Technical Audit",
+    competitorsLabel: "Automated Software Export",
     rows: [
       {
-        feature: "Manual Source Code & DOM Inspection",
-        us: true,
-        competitors: "Automated scanner only",
-        inHouse: "Often lack SEO context",
+        feature: "Expert human review",
+        us: "Yes",
+        competitors: "No",
       },
       {
-        feature: "Developer-Friendly Jira Action Items",
-        us: true,
-        competitors: "Vague generic bullet points",
-        inHouse: "N/A",
+        feature: "Issues ranked by business impact",
+        us: "Yes",
+        competitors: "Long, unsorted list",
       },
       {
-        feature: "JavaScript (React / Next.js) Rendering Audit",
-        us: true,
-        competitors: "Miss client-side rendering",
-        inHouse: true,
+        feature: "JavaScript and rendering analysis",
+        us: "Included",
+        competitors: "Often limited",
       },
       {
-        feature: "Live Engineer-to-Engineer Walkthrough Call",
-        us: true,
-        competitors: "Email PDF only",
-        inHouse: true,
+        feature: "Developer-ready tickets",
+        us: "Included",
+        competitors: "No",
       },
       {
-        feature: "30-Day Follow-Up Crawl Verification",
-        us: true,
-        competitors: "Charge extra fee",
-        inHouse: "No specialized tooling",
+        feature: "Fix validation after release",
+        us: "Included",
+        competitors: "No",
       },
       {
-        feature: "Root-Cause Algorithmic Penalty Analysis",
-        us: true,
-        competitors: "Guesswork",
-        inHouse: false,
+        feature: "Walkthrough with your team",
+        us: "Included",
+        competitors: "No",
+      },
+      {
+        feature: "Context for your platform",
+        us: "Yes",
+        competitors: "Generic",
       },
     ],
   },
 
   process: {
-    eyebrow: "Technical Audit Roadmap",
-    title: "How we diagnose and",
-    highlightText: "fix your technical SEO.",
+    eyebrow: "How We Diagnose and Fix Your Technical SEO",
+    title: "How We Diagnose and",
+    highlightText: "Fix Your Technical SEO",
     description:
-      "A systematic, 5-phase engineering protocol to ensure your website is 100% crawlable, indexable, and search engine friendly.",
+      "Our five-step method takes you from hidden problems to confirmed fixes.",
     steps: [
       {
         number: "01",
         title: "Full-Site Deep Crawl",
-        label: "Simulate Googlebot rendering",
+        label: "Crawl Every URL",
         description:
-          "We crawl every page, resource, and API endpoint using custom Googlebot user agents and headless browsers.",
+          "We crawl every reachable URL and compare it with your sitemap, analytics and Search Console data.",
         icon: Search,
-        details: ["Log file analysis", "Robots.txt evaluation", "XML sitemap verification"],
+        details: [
+          "Crawl reachable URLs",
+          "Compare with sitemap & analytics",
+          "Search Console data audit",
+        ],
       },
       {
         number: "02",
-        title: "Architecture & Indexation",
-        label: "Identify index bloat",
+        title: "Architecture and Indexation",
+        label: "Structure & Rules",
         description:
-          "We audit canonical tags, noindex directives, pagination, and internal link depth distributions.",
+          "We review site structure, canonicals, robots rules and which pages are actually indexed.",
         icon: Target,
-        details: ["Canonical loops", "Orphaned page discovery", "Redirect chain cleanup"],
+        details: [
+          "Site structure review",
+          "Canonicals & robots rules",
+          "Active indexation checks",
+        ],
       },
       {
         number: "03",
-        title: "Core Web Vitals & Speed",
-        label: "Benchmark speed & rendering",
+        title: "Core Web Vitals and Speed",
+        label: "Performance Analysis",
         description:
-          "We analyze Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS).",
+          "We measure real-user and lab data, then find what slows your pages down.",
         icon: Zap,
-        details: ["JavaScript execution time", "Render-blocking resources", "Image compression"],
+        details: [
+          "Real-user & lab data metrics",
+          "Identify page bottlenecks",
+          "Prioritised speed improvements",
+        ],
       },
       {
         number: "04",
-        title: "Schema & Structured Data",
-        label: "Rich snippet validation",
+        title: "Schema and Structured Data",
+        label: "Rich Markup Validation",
         description:
-          "We inspect structured data formatting (Organization, Product, Article, FAQ) for syntax and entity accuracy.",
+          "We check markup so search engines and AI tools understand your content.",
         icon: Code2,
-        details: ["JSON-LD debugging", "Entity connection", "Rich snippet preview"],
+        details: [
+          "Structured data check",
+          "Search engine & AI clarity",
+          "Rich snippet eligibility",
+        ],
       },
       {
         number: "05",
-        title: "Dev Brief & Walkthrough",
-        label: "Implementation support",
+        title: "Dev Handoff and Walkthrough",
+        label: "Engineering Blueprints",
         description:
-          "We deliver prioritized recommendations, host a technical review with your engineers, and verify fixes post-deployment.",
+          "We deliver prioritised tickets and walk your team through every fix.",
         icon: BarChart3,
-        details: ["Jira-ready tickets", "Dev team Q&A call", "Verification re-crawl"],
+        details: [
+          "Prioritised dev tickets",
+          "Team walkthrough call",
+          "Post-fix verification",
+        ],
       },
     ],
-    ctaText: "Ready to eliminate technical ranking barriers?",
-    ctaButtonText: "Book Your Technical Audit",
-    ctaHref: "#contact",
+    ctaText: "Ready to fix what blocks rankings?",
+    ctaButtonText: "Get a Free Technical Audit",
+    ctaHref: "/free-website-audit-services/",
   },
 
   serviceContent: {
-    eyebrow: "Technical SEO",
-    title: "Technical SEO audits designed to unlock your site's full potential.",
+    eyebrow: "Technical SEO Audits",
+    title: "Technical SEO Audits Designed to Unlock Your Site's Full Potential",
     intro:
-      "No amount of content or backlinks will help your website rank if search engine crawlers cannot efficiently access, render, and index your pages. Our technical SEO audits eliminate the hidden friction between your website code and Google's ranking algorithms.",
+      "A technical SEO audit is only useful if it leads to action. Many reports hand you a long list of warnings with no way to tell what matters. Ours rank every issue by impact and effort, explain the cause and tell your developers exactly what to change.",
     content: [
       {
-        heading: "Why Technical SEO is the Bedrock of Organic Growth",
+        id: "what-is-technical-seo",
+        heading: "1. What Is Technical SEO?",
         paragraphs: [
-          "Search engines have finite crawl budgets and complex rendering pipelines. If your site has redirect chains, 404 error loops, slow server response times, or broken canonical references, crawlers abandon pages before discovering your best content.",
-          "We analyze your server log files, rendering behaviors, and internal architecture to ensure search bots can traverse and understand every single dollar-generating URL on your site.",
+          "Technical SEO is the work of making sure search engines can find, crawl, render and index your website efficiently. It covers the foundation beneath your content: site structure, server responses, page speed, mobile usability, structured data and how your pages are served to browsers and bots.",
+          "If content is what you say, technical SEO is whether anyone can hear you. A site with crawl errors, duplicate URLs, slow pages or JavaScript rendering problems can lose rankings no matter how strong its articles are. Fixing these issues often produces some of the fastest, most measurable SEO gains.",
+          "Technical SEO also supports AI search. Clean structure, fast pages and clear schema help search engines and AI tools understand and trust your content.",
+          "Part of a wider strategy: Technical work sits inside your full SEO programme, alongside content and authority building.",
+        ],
+      },
+      {
+        id: "what-we-deliver",
+        heading: "2. Technical SEO: What We Deliver",
+        paragraphs: [
+          "Our technical SEO services combine deep analysis with hands-on guidance, so problems get found, prioritised and fixed.",
+        ],
+        subBlocks: [
+          {
+            heading: "2.1 Crawlability and Indexing Audit",
+            paragraph:
+              "Our website crawlability audit shows how search engines move through your site and which pages they can and cannot index. We find wasted crawl budget, blocked resources, orphan pages and conflicting signals, then give you a clear plan for indexing issues fix work. Includes: Full crawl and log file review; Robots.txt, sitemap and canonical checks; Index coverage and duplicate page analysis; Orphan page and internal link review.",
+          },
+          {
+            heading: "2.2 Core Web Vitals and Site Speed Optimization",
+            paragraph:
+              "Our Core Web Vitals optimization service targets the metrics Google uses to judge page experience: loading speed (LCP), responsiveness (INP) and visual stability (CLS). We identify what slows pages down, whether that is heavy images, render-blocking scripts or slow servers, and give your team exact fixes. Includes: Real-user and lab performance analysis; Image, font and script optimisation; Server response and caching recommendations; Mobile page experience review.",
+          },
+          {
+            heading: "2.3 Site Migration SEO",
+            paragraph:
+              "Migrations are one of the biggest ranking risks. Our site migration SEO service covers URL mapping, redirects, staging checks, launch support and post-launch monitoring, so a redesign, replatform or domain change does not erase your traffic. For very large sites, see our enterprise SEO service. Includes: Pre-migration benchmark and URL inventory; Redirect mapping and staging QA; Launch-day monitoring; Post-launch recovery tracking.",
+          },
+          {
+            heading: "2.4 JavaScript and Next.js SEO",
+            paragraph:
+              "Modern frameworks can hide content from search engines if they are set up incorrectly. Our JavaScript SEO audit and Next.js SEO audit check rendering, metadata, routing, internal links and structured data, so your pages are fully visible. We also support teams on other platforms, including Webflow SEO. Includes: Server-side rendering, static generation and hydration review; Metadata and canonical implementation; Dynamic routes, pagination and sitemap generation; Structured data validation.",
+          },
+        ],
+      },
+      {
+        id: "our-process",
+        heading: "3. Our Technical SEO Process",
+        paragraphs: [
+          "Our process is built for fast diagnosis and smooth collaboration with your development team.",
+        ],
+        subBlocks: [
+          {
+            heading: "3.1 Audit and Research",
+            paragraph:
+              "Weeks 1 to 2. We crawl your site, review Search Console, analytics and server data and map your platform and templates. We identify what blocks crawling, indexing and ranking.",
+          },
+          {
+            heading: "3.2 Strategy and Roadmap",
+            paragraph:
+              "Weeks 2 to 3. We rank every finding by impact and effort and build a roadmap your team can plan into sprints. You get a clear walkthrough so everyone understands the priorities. For expert guidance on strategy, see our SEO services.",
+          },
+          {
+            heading: "3.3 Implementation",
+            paragraph:
+              "Weeks 3 to 8. Your developers apply the fixes using our tickets, or we work with them directly. We review staging builds and test changes before they go live.",
+          },
+          {
+            heading: "3.4 Reporting and Optimization",
+            paragraph:
+              "Monthly after launch. We re-crawl, verify fixes and track indexing, speed and ranking changes. Reports show progress in plain language, and we update the roadmap as your site grows.",
+          },
+          {
+            heading: "Strict Standards and 100% White-Hat Practices",
+            paragraph:
+              "We follow Google's guidelines at every step. We never recommend cloaking, hidden content, link schemes or other shortcuts that risk penalties.",
+          },
+        ],
+      },
+      {
+        id: "who-needs",
+        heading: "4. Who Needs Technical SEO?",
+        paragraphs: [
+          "Technical SEO matters most when your site is complex, fast-changing or already showing warning signs.",
+        ],
+        subBlocks: [
+          {
+            heading: "4.1 SaaS Companies and Web Apps",
+            paragraph:
+              "SaaS sites often rely on JavaScript frameworks, dynamic pages and fast release cycles. Technical SEO for SaaS makes sure product, pricing and solution pages are rendered, indexed and fast, so buyers can find you. Poor rendering can hide your best pages from search entirely.",
+          },
+          {
+            heading: "4.2 Ecommerce and Large Sites",
+            paragraph:
+              "Stores and large sites generate huge numbers of URLs through filters, sorting and variants. Technical SEO controls crawl waste, fixes duplicate content and helps your most valuable categories and products rank. See our ecommerce SEO and enterprise SEO services for ongoing support.",
+          },
+          {
+            heading: "4.3 Sites With Indexing Problems or Traffic Drops",
+            paragraph:
+              "If pages are not indexed, traffic suddenly fell or a migration went badly, a technical audit is the fastest way to find the cause. We trace the problem, fix it and help you recover.",
+          },
         ],
         bullets: [
-          "Maximized crawl efficiency and indexation speed",
-          "Resolution of duplicate content and canonical dilution",
-          "Improved mobile UX and Core Web Vitals compliance",
-          "Smooth site migrations without losing existing rankings",
+          "Based in India or serving global customers? IGR Digital provides technical SEO services in India and worldwide, supporting local brands and international teams.",
+          "Not sure if your site has technical issues? Request a free SEO audit.",
         ],
+        buttonText: "Request a Free SEO Audit",
+        buttonHref: "/free-website-audit-services/",
       },
       {
-        heading: "JavaScript SEO and Modern Framework Challenges",
+        id: "pricing-factors",
+        heading: "What Affects Technical SEO Audit Cost",
         paragraphs: [
-          "Websites built on modern JavaScript frameworks like React, Next.js, Vue, or Angular often experience severe rendering delays where Googlebot sees blank HTML. We inspect server-side rendering (SSR), dynamic rendering, and hydration bottlenecks to guarantee complete indexing.",
+          "What affects technical SEO audit cost:",
         ],
+        bullets: [
+          "Number of pages and templates",
+          "Platform and framework complexity",
+          "Number of markets and languages",
+          "Migration or replatforming needs",
+          "Level of developer support required",
+        ],
+        buttonText: "Get a Custom Technical SEO Quote",
+        buttonHref: "/contact/",
       },
       {
-        heading: "Actionable Dev Tasks Over Generic Checklists",
+        id: "results-case-studies",
+        heading: "6. Technical SEO Results and Case Studies",
         paragraphs: [
-          "Our audit deliverables are designed specifically for software engineers. Instead of vague suggestions like 'improve speed,' we pinpoint the exact JavaScript files causing main-thread blockage and provide the code changes needed to resolve them.",
+          "We measure technical SEO by what changes: more pages indexed, faster load times, fewer errors and growth in traffic and leads.",
+          "Case Study: Engineering a 5.4X Pipeline Expansion for Enterprise Cloud Infrastructure. Challenge: A cloud infrastructure brand's key product pages were slow to render and only partly indexed. What we did: We fixed rendering and crawl issues, improved Core Web Vitals and rebuilt internal linking around solution pages. Results: 5.4X pipeline expansion, 120% organic traffic growth, 3 months time to first results.",
         ],
+        bullets: [
+          "Cleaner crawling and faster indexing of priority pages",
+          "Better Core Web Vitals scores and page experience",
+          "Safer migrations and fewer ranking surprises",
+          "Clear, developer-friendly documentation",
+          "Higher organic traffic and lead volume over time",
+        ],
+        buttonText: "Read Our Case Studies",
+        buttonHref: "/case-studies/",
       },
     ],
-    sidebarTitle: "Explore Consulting",
-    sidebarDescription:
-      "Discover our consulting, auditing, and strategy services.",
+    sidebarTitle: "On This Page",
+    sidebarDescription: "Jump to key sections of our technical SEO guide:",
     sidebarGroups: [
       {
-        title: "Consulting & Audits",
+        title: "On This Page",
         links: [
-          { label: "Technical Audit", href: "/technical-audit-services/" },
-          { label: "SEO Consultancy", href: "/seo-consultancy-services/" },
-          { label: "Free Website Audit", href: "/free-website-audit-services/" },
+          { label: "What technical SEO is", href: "#what-is-technical-seo" },
+          { label: "What we deliver", href: "#what-we-deliver" },
+          { label: "Our process", href: "#our-process" },
+          { label: "Who needs it", href: "#who-needs" },
+          { label: "Pricing and results", href: "#pricing-packages" },
+          { label: "Frequently asked questions", href: "#faq" },
         ],
       },
       {
-        title: "Platform SEO Services",
+        title: "Relevant Services",
         links: [
-          { label: "E-commerce SEO", href: "/ecommerce-seo-services/" },
-          { label: "Shopify SEO", href: "/shopify-seo-services/" },
-          { label: "WordPress SEO", href: "/wordpress-seo-services/" },
+          { label: "SEO Services", href: "/services/seo/" },
+          { label: "Ecommerce SEO", href: "/ecommerce-seo-services/" },
+          { label: "Enterprise SEO", href: "/services/seo/enterprise-seo/" },
           { label: "Webflow SEO", href: "/webflow-seo-services/" },
+          { label: "Free SEO Audit", href: "/free-website-audit-services/" },
+          { label: "Case Studies", href: "/case-studies/" },
         ],
       },
     ],
   },
 
   team: {
-    eyebrow: "Technical Engineers",
-    title: "Diagnostics led by",
-    highlightText: "senior SEO engineers.",
+    eyebrow: "Diagnostics Led by Senior SEO Engineers",
+    title: "Diagnostics Led by",
+    highlightText: "Senior SEO Engineers",
     description:
-      "Our team combines deep computer science and web development experience with advanced search engine algorithmic expertise.",
+      "Behind every audit is a team of senior technical SEOs and developers who speak your engineering team's language.",
     cards: [
       {
-        eyebrow: "Lead Tech Architect",
-        title: "Crawl architecture & log analysis.",
+        eyebrow: "Technical SEO Leads",
+        title: "Crawlability, Indexing & Rendering",
         description:
-          "Uncovering hidden server errors and crawl budget waste on multi-million URL databases.",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-        className: "lg:col-span-5 lg:row-span-2 min-h-[560px]",
+          "Technical SEO leads analyse crawling, indexing and rendering to eliminate wasted crawl budget and ensure complete index coverage.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
+        className: "lg:col-span-3 min-h-[320px]",
       },
       {
-        eyebrow: "JavaScript SEO",
-        title: "Next.js & React hydration auditing.",
+        eyebrow: "Performance Engineers",
+        title: "Speed and Core Web Vitals",
         description:
-          "Ensuring modern headless web apps render perfectly inside Googlebot's headless browser.",
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-3 min-h-[270px]",
+          "Performance engineers diagnose speed and Core Web Vitals issues, shaving seconds off LCP and stabilizing layout shifts.",
+        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80&fm=webp",
+        className: "lg:col-span-3 min-h-[320px]",
       },
       {
-        eyebrow: "Web Vitals Specialist",
-        title: "Core Web Vitals optimization.",
+        eyebrow: "Framework Specialists",
+        title: "Next.js & React Rendering",
         description:
-          "Shaving seconds off LCP and eliminating layout shifts on complex responsive templates.",
-        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-4 min-h-[270px]",
+          "Framework specialists review Next.js, React and other JavaScript setups to ensure hydration and SSR parity for bots.",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80&fm=webp",
+        className: "lg:col-span-3 min-h-[320px]",
       },
       {
-        eyebrow: "Schema Engineer",
-        title: "Complex JSON-LD knowledge graphs.",
+        eyebrow: "SEO Analysts",
+        title: "Traffic & Commercial Revenue",
         description:
-          "Structuring nested schemas to win rich snippets and establish clear brand entities.",
-        image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-4 min-h-[270px]",
-      },
-      {
-        eyebrow: "Engineering Liaison",
-        title: "Dev team collaboration & QA.",
-        description:
-          "Translating technical SEO into actionable tickets and verifying fixes on staging environments.",
-        image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80",
-        className: "lg:col-span-3 min-h-[270px]",
+          "Analysts connect technical fixes directly to organic search traffic gains and commercial conversion pipeline growth.",
+        image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80&fm=webp",
+        className: "lg:col-span-3 min-h-[320px]",
       },
     ],
-    footerTitle: "Ready to fix your technical SEO roadblocks?",
+    footerTitle: "Ready to fix what blocks your rankings?",
     footerDescription:
-      "Schedule a technical audit scoping call with our senior SEO architects.",
-    ctaText: "Schedule Technical Scope Call",
-    ctaHref: "/contact",
+      "Talk to a senior technical SEO consultant from IGR Digital.",
+    ctaText: "Talk to a Technical SEO Consultant",
+    ctaHref: "/contact/",
+  },
+
+  faqs: {
+    eyebrow: "7. Frequently Asked Questions",
+    title: "7. Frequently Asked Questions About Technical SEO",
+    description:
+      "Everything you need to know about technical SEO audits, fixes, timelines, costs and frameworks.",
+    faqs: [
+      {
+        question: "What is a technical SEO audit?",
+        answer:
+          "A technical SEO audit is a detailed review of how search engines crawl, render and index your website. It checks site structure, status codes, canonicals, speed, mobile usability, structured data and JavaScript rendering, then lists the issues blocking your rankings with clear steps to fix them.",
+      },
+      {
+        question: "How do you fix indexing issues?",
+        answer:
+          "We first find why pages are not indexed, such as blocked resources, noindex tags, duplicate content, weak internal links or rendering problems. Then we fix the cause, improve internal links and sitemaps, request reindexing for key pages and monitor Search Console until the pages are indexed.",
+      },
+      {
+        question: "Is Next.js good for SEO?",
+        answer:
+          "Yes, when it is set up correctly. Next.js supports server-side rendering and static generation, which help search engines see your content. Problems appear with client-only rendering, missing metadata, poor routing or slow scripts. A Next.js SEO audit checks these areas and fixes them.",
+      },
+      {
+        question: "How long does a technical SEO audit take?",
+        answer:
+          "Most audits take one to three weeks, depending on site size, number of templates and platform complexity. Very large sites or sites with heavy JavaScript can take longer. We confirm the timeline after a short discovery call.",
+      },
+      {
+        question: "How much does a technical SEO audit cost?",
+        answer:
+          "Technical SEO audit cost depends on your site's size, platform and complexity. Our audits start from $749, with larger and enterprise projects quoted after a free initial review. You receive a clear scope before any work begins.",
+      },
+      {
+        question: "Do you offer technical SEO services in India?",
+        answer:
+          "Yes. IGR Digital provides technical SEO services in India and globally for SaaS companies, ecommerce brands and large websites, with local and international search expertise.",
+      },
+    ],
+  },
+
+  resources: {
+    eyebrow: "Related Resources",
+    title: "Related Resources",
+    description:
+      "Deep-dive technical guides on rendering, speed optimization, and crawl efficiency.",
+    articles: [
+      {
+        title: "JavaScript SEO and Server-Side Rendering Explained",
+        category: "Rendering",
+        readTime: "8 min read",
+        excerpt: "How rendering affects crawling and indexing in modern JavaScript web apps.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+      {
+        title: "Core Web Vitals Optimization Guide",
+        category: "Performance",
+        readTime: "6 min read",
+        excerpt: "Practical speed fixes for better rankings, sub-second LCP and zero layout shifts.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+      {
+        title: "Crawl Budget Optimization for Large Websites",
+        category: "Architecture",
+        readTime: "7 min read",
+        excerpt: "Control what search engines crawl, prune thin pages, and guide bots to high-value URLs.",
+        href: "/blog/",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
+      },
+    ],
+  },
+
+  finalCta: {
+    eyebrow: "Stop Guessing, Start Fixing Your Technical SEO",
+    headline: "Stop Guessing, Start Fixing Your Technical SEO",
+    subheadline:
+      "Get a free technical audit from IGR Digital and see what is blocking your rankings.",
+    primaryCtaText: "Get My Free Technical Audit",
+    primaryCtaHref: "/free-website-audit-services/",
+    secondaryCtaText: "Talk to a Technical SEO Expert",
+    secondaryCtaHref: "/contact/",
+    stats: [
+      { value: "500+", label: "Issues fixed and verified" },
+      { value: "4.9/5", label: "Client satisfaction" },
+      { value: "$45M+", label: "Revenue influenced" },
+      { value: "98%", label: "Client retention" },
+    ],
   },
 };
+

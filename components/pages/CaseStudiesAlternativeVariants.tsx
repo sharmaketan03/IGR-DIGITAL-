@@ -43,7 +43,7 @@ export function CaseStudiesMetricStripVariant({
             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-200/60 rounded-full px-3 py-0.5">
               {customEyebrow || `${study.badge} Case Study`}
             </span>
-            <h2 className="mt-2.5 text-2xl font-black text-slate-900 sm:text-3xl">
+            <h2 id="turn-organic-search-traffic-into-predictable-sales" className="mt-2.5 text-2xl font-black text-slate-900 sm:text-3xl">
               {customTitle || study.title}
             </h2>
           </div>
@@ -75,7 +75,7 @@ export function CaseStudiesMetricStripVariant({
         {/* Narrative & Visual Split */}
         <div className="mt-6 grid items-center gap-6 lg:grid-cols-12 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-7 shadow-xs">
           <div className="lg:col-span-7">
-            <h3 className="text-lg font-bold text-slate-900 sm:text-xl">
+            <h3 id="featured-case-study" className="text-lg font-bold text-slate-900 sm:text-xl">
               {study.tagline}
             </h3>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
@@ -125,25 +125,41 @@ export function CaseStudiesMetricStripVariant({
 export function CaseStudiesDualCardVariant({
   primaryKey = "ecommerce",
   secondaryKey = "saas",
+  eyebrow = "Verified Industry Outcomes",
+  title = "Real Proof Across Distinct Business Models",
+  description = "See how specialized execution yields measurable revenue across direct-to-consumer and business-to-business models.",
+  ctaText,
+  ctaHref,
+  id,
+  customCaseA,
+  customCaseB,
 }: {
   primaryKey?: string;
   secondaryKey?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  id?: string;
+  customCaseA?: Partial<typeof DIVERSE_CASE_STUDIES.ecommerce>;
+  customCaseB?: Partial<typeof DIVERSE_CASE_STUDIES.saas>;
 }) {
-  const caseA = DIVERSE_CASE_STUDIES[primaryKey] || DIVERSE_CASE_STUDIES.ecommerce;
-  const caseB = DIVERSE_CASE_STUDIES[secondaryKey] || DIVERSE_CASE_STUDIES.saas;
+  const caseA = { ...(DIVERSE_CASE_STUDIES[primaryKey] || DIVERSE_CASE_STUDIES.ecommerce), ...customCaseA };
+  const caseB = { ...(DIVERSE_CASE_STUDIES[secondaryKey] || DIVERSE_CASE_STUDIES.saas), ...customCaseB };
 
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 bg-white border-y border-slate-200/80">
+    <section id={id} className="relative overflow-hidden py-12 sm:py-16 bg-white border-y border-slate-200/80">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-3 py-0.5">
-            Verified Industry Outcomes
+            {eyebrow}
           </span>
-          <h2 className="mt-2.5 text-2xl font-black text-slate-900 sm:text-3xl">
-            Real Proof Across Distinct Business Models
+          <h2 id="turn-organic-search-traffic-into-predictable-sales" className="mt-2.5 text-2xl font-black text-slate-900 sm:text-3xl">
+            {title}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
-            See how specialized execution yields measurable revenue across direct-to-consumer and business-to-business models.
+            {description}
           </p>
         </div>
 
@@ -168,7 +184,7 @@ export function CaseStudiesDualCardVariant({
                 <span className="text-[10px] text-slate-500">{caseA.duration}</span>
               </div>
 
-              <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
+              <h3 id="case-study-aura-luxury" className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
                 {caseA.title}
               </h3>
 
@@ -209,7 +225,7 @@ export function CaseStudiesDualCardVariant({
                 <span className="text-[10px] text-slate-500">{caseB.duration}</span>
               </div>
 
-              <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
+              <h3 id="case-study-synthetix-ai" className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
                 {caseB.title}
               </h3>
 
@@ -230,6 +246,18 @@ export function CaseStudiesDualCardVariant({
             </div>
           </div>
         </div>
+
+        {ctaText && (
+          <div className="mt-8 text-center">
+            <Link
+              href={ctaHref || "/case-studies/"}
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-slate-800 transition"
+            >
+              <span>{ctaText}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

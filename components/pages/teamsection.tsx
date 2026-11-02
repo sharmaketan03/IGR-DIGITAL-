@@ -1,27 +1,41 @@
 'use client';
 
 const TEAM = [
-  { name: 'Dnyanesh Pansal', role: 'Marketing Executive', img: 'https://i.pravatar.cc/300?img=12' },
-  { name: 'Lakshay Dua', role: 'Marketing Executive', img: 'https://i.pravatar.cc/300?img=13' },
-  { name: 'Muskan Sharma', role: 'Marketing Executive', img: 'https://i.pravatar.cc/300?img=45' },
-  { name: 'Jitendra Kumre', role: 'Sr. Developer', img: 'https://i.pravatar.cc/300?img=51' },
+  {
+    name: 'Garvet Sharma',
+    role: 'CEO & Founder',
+    img: '/team/Ceo-Founder.webp?v=2',
+  },
+  {
+    name: 'Pooja Verma',
+    role: 'Sr. Marketing Expert',
+    img: '/team/Sr. Marketing  Expert.webp?v=2',
+  },
+  {
+    name: 'Muskan Sharma',
+    role: 'Social Media Manager',
+    img: '/team/Social-Media-Manager.webp?v=2',
+  },
+  {
+    name: 'Lakshay Dua',
+    role: 'Video Editor',
+    img: '/team/video-editor.webp?v=2',
+  },
+  {
+    name: 'Ketan Sharma',
+    role: 'React Native Developer',
+    img: '/team/ReactNative.webp?v=2',
+  },
 ];
 
 export default function MeetTheExperts() {
   return (
     <section className="experts-section">
-      <button className="arrow-btn arrow-left" aria-label="Previous team members">
-        &#8249;
-      </button>
-      <button className="arrow-btn arrow-right" aria-label="Next team members">
-        &#8250;
-      </button>
-
       <div className="eyebrow">
         <span className="dot" /> MEET THE EXPERTS <span className="dot" />
       </div>
 
-      <h2 className="text-3xl font-extrabold sm:text-4xl text-ink">
+      <h2 id="team-experts" className="text-3xl font-extrabold sm:text-4xl text-ink">
         Know the Team Behind <span className="accent">Our Success</span>
       </h2>
 
@@ -36,21 +50,40 @@ export default function MeetTheExperts() {
       </p>
       <p className="subhead">Meet the experts who make it happen.</p>
 
-      <div className="team-grid">
-        {TEAM.slice(0, 3).map((member) => (
-          <div className="member" key={member.name}>
-            <div className="avatar-wrap">
-              <img src={member.img} alt={`${member.name}, ${member.role} at IGR Digital`} loading="lazy" decoding="async" />
+      <div className="team-container">
+        {/* Row 1: 3 Team Members */}
+        <div className="team-row row-1">
+          {TEAM.slice(0, 3).map((member) => (
+            <div className="member" key={member.name}>
+              <div className="avatar-wrap">
+                <img
+                  src={member.img}
+                  alt={`${member.name}, ${member.role} at IGR Digital`}
+                  width={140}
+                  height={140}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{member.name}</h3>
+              <p>{member.role}</p>
             </div>
-            <h3>{member.name}</h3>
-            <p>{member.role}</p>
-          </div>
-        ))}
-        <div className="row2">
+          ))}
+        </div>
+
+        {/* Row 2: 2 Team Members (Centered) */}
+        <div className="team-row row-2">
           {TEAM.slice(3).map((member) => (
             <div className="member" key={member.name}>
               <div className="avatar-wrap">
-                <img src={member.img} alt={`${member.name}, ${member.role} at IGR Digital`} loading="lazy" decoding="async" />
+                <img
+                  src={member.img}
+                  alt={`${member.name}, ${member.role} at IGR Digital`}
+                  width={140}
+                  height={140}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <h3>{member.name}</h3>
               <p>{member.role}</p>
@@ -143,38 +176,45 @@ export default function MeetTheExperts() {
           font-size: 18px;
           margin-bottom: 44px;
         }
-        .team-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 44px 30px;
-          max-width: 900px;
+        .team-container {
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+          max-width: 980px;
           margin: 0 auto;
         }
-        .row2 {
-          grid-column: span 3;
+        .team-row {
           display: flex;
           justify-content: center;
-          gap: 30px;
-          margin-top: 4px;
+          align-items: flex-start;
+          gap: 40px;
+          flex-wrap: wrap;
         }
-        .row2 .member {
-          width: calc(38.33% - 20px);
+        .row-1 .member {
+          flex: 0 1 calc(33.333% - 30px);
+          max-width: 280px;
+        }
+        .row-2 .member {
+          flex: 0 1 calc(33.333% - 30px);
+          max-width: 280px;
         }
         .member {
           text-align: center;
         }
         .avatar-wrap {
-          width: 150px;
-          height: 150px;
+          width: 140px;
+          height: 140px;
           border-radius: 50%;
-          border: 3px solid var(--google-red);
-          padding: 6px;
+          border: 3px solid var(--brand-amber);
+          padding: 5px;
           margin: 0 auto 18px;
           transition: transform 0.25s ease, box-shadow 0.25s ease;
+          background: #fff;
         }
         .avatar-wrap:hover {
           transform: translateY(-4px);
-          box-shadow: 0 10px 24px rgba(234, 67, 53, 0.25);
+          box-shadow: 0 10px 24px rgba(222, 160, 41, 0.25);
+          border-color: var(--brand-green);
         }
         .avatar-wrap :global(img) {
           width: 100%;
@@ -184,13 +224,14 @@ export default function MeetTheExperts() {
           display: block;
         }
         .member h3 {
-          font-size: 19px;
+          font-size: 18px;
           margin: 0 0 4px;
           font-weight: 700;
+          color: var(--ink);
         }
         .member p {
           margin: 0;
-          color: var(--google-red);
+          color: var(--brand-green);
           font-weight: 600;
           font-size: 14px;
         }
@@ -255,6 +296,16 @@ export default function MeetTheExperts() {
           background: var(--google-red);
           border-radius: 2px;
         }
+        @media (max-width: 900px) {
+          .team-row {
+            gap: 24px;
+          }
+          .row-1 .member,
+          .row-2 .member {
+            flex: 0 1 calc(50% - 16px);
+            max-width: 260px;
+          }
+        }
         @media (max-width: 800px) {
           .experts-section {
             padding: 50px 20px;
@@ -262,35 +313,19 @@ export default function MeetTheExperts() {
           h2 {
             font-size: 32px;
           }
-          .team-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px 16px;
-          }
-          .row2 {
-            grid-column: span 2;
-          }
-          .row2 .member {
-            width: calc(50% - 8px);
-          }
           .avatar-wrap {
-            width: 110px;
-            height: 110px;
+            width: 120px;
+            height: 120px;
           }
           .arrow-btn {
             display: none;
           }
         }
-        @media (max-width: 480px) {
-          .team-grid {
-            grid-template-columns: 1fr;
-          }
-          .row2 {
-            grid-column: span 1;
-            flex-direction: column;
-            align-items: center;
-          }
-          .row2 .member {
-            width: 100%;
+        @media (max-width: 520px) {
+          .row-1 .member,
+          .row-2 .member {
+            flex: 0 1 100%;
+            max-width: 100%;
           }
         }
       `}</style>

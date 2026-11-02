@@ -53,7 +53,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "Local SEO & Footfall Scaling",
     headlineSummary: "500% user growth, 240% more backlinks, and 14.2K keywords ranked — strong SEO results.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "PJ Dhaba live portal and dining floor",
     semrushOverview: {
       authorityScore: 48,
@@ -94,7 +94,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "Admissions Search Authority",
     headlineSummary: "380% online enquiry jump, 92% local SERP dominance, and 9.8K monthly parent visits.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "St Joseph School campus portal and admission section",
     semrushOverview: {
       authorityScore: 42,
@@ -135,7 +135,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "Buyer Lead Acquisition",
     headlineSummary: "326% more test drive bookings, 79% reduction in customer acquisition cost.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "Rajasthan Car World virtual vehicle inventory showroom",
     semrushOverview: {
       authorityScore: 45,
@@ -176,7 +176,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "High-Ticket Property Leads",
     headlineSummary: "310% jump in site inspections, ₹18Cr+ directly closed residential sales pipeline.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "Dream House Group modern luxury property portfolio",
     semrushOverview: {
       authorityScore: 51,
@@ -217,7 +217,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "Medical Search Authority",
     headlineSummary: "360% surge in verified patient consultations, 81.7% lower patient acquisition cost.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "Regain Roots modern aesthetics clinic consultation portal",
     semrushOverview: {
       authorityScore: 47,
@@ -258,7 +258,7 @@ export const CASE_STUDIES_PAGE_DATA: DetailedCaseStudy[] = [
     badge: "Omnichannel D2C & Showroom",
     headlineSummary: "326% VIP showroom appointments, 280% organic bridal diamond catalog volume.",
     screenshotImage:
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=85&fm=webp",
     screenshotAlt: "Jawaharat fine diamond jewellery online catalog and bridal display",
     semrushOverview: {
       authorityScore: 53,

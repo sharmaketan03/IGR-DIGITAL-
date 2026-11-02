@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-"dev": "next dev --webpack",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-     "payload": "payload"
+    "payload": "payload",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@payloadcms/db-mongodb": "^3.90.1",
     "@payloadcms/next": "^3.90.1",
     "@payloadcms/richtext-lexical": "^3.90.1",
@@ -35,6 +37,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cheerio": "^1.2.0",
     "eslint": "^9",
     "eslint-config-next": "^16.3.3",
     "tailwindcss": "^4",

@@ -3,7 +3,25 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-export default function SearchMarketingIntro() {
+interface SearchMarketingIntroProps {
+  eyebrow?: string;
+  heading?: string;
+  paragraph1?: string;
+  paragraph2?: string;
+  ctaStatement?: string;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+export default function SearchMarketingIntro({
+  eyebrow = "8+ Years of Results",
+  heading = "Your Search Engine Marketing Partner for Sustainable Growth",
+  paragraph1 = "For over 8 years, IGR Digital has helped businesses grow through SEO, paid search, content and conversion-focused strategies. As an SEO and digital marketing agency, we work to increase visibility, attract qualified traffic and turn search demand into enquiries and sales.",
+  paragraph2 = "We do not sell one-size-fits-all packages. Every plan starts with your goals, customers, competitors and budget, then becomes a practical roadmap with measurable targets. Whether you want to rank higher, generate more leads, increase online sales or build long-term visibility, we agree how success will be measured before work begins.",
+  ctaStatement = "Ready to turn search visibility into measurable business growth?",
+  ctaText = "Get a Free SEO Audit",
+  ctaHref = "/free-website-audit-services/",
+}: SearchMarketingIntroProps) {
   return (
     <section className="bg-white py-10 sm:py-10 ">
       <div className="mx-auto max-w-7xl px-4  sm:px-6 lg:px-8">
@@ -26,7 +44,7 @@ export default function SearchMarketingIntro() {
               lg:text-[16px]
             "
           >
-            8+ Years of Results
+            {eyebrow}
           </p>
         </div>
 
@@ -42,7 +60,7 @@ export default function SearchMarketingIntro() {
              text-[#0B1120]
           "
         >
-          Your Search Engine Marketing Partner for Sustainable Growth
+          {heading}
         </h2>
 
         {/* ================================
@@ -69,7 +87,7 @@ export default function SearchMarketingIntro() {
               !xxl:text-[20px]
             "
           >
-            For over 8 years, IGR Digital has helped businesses grow through SEO, paid search, content and conversion-focused strategies. As an SEO and digital marketing agency, we work to increase visibility, attract qualified traffic and turn search demand into enquiries and sales.
+            {paragraph1}
           </p>
 
           {/* Paragraph 2 */}
@@ -91,7 +109,7 @@ export default function SearchMarketingIntro() {
               !xxl:text-[20px]
             "
           >
-            We do not sell one-size-fits-all packages. Every plan starts with your goals, customers, competitors and budget, then becomes a practical roadmap with measurable targets. Whether you want to rank higher, generate more leads, increase online sales or build long-term visibility, we agree how success will be measured before work begins.
+            {paragraph2}
           </p>
 
           {/* ================================
@@ -116,7 +134,7 @@ export default function SearchMarketingIntro() {
               xl:text-[30px]
             "
           >
-            Ready to turn search visibility into measurable business growth?
+            {ctaStatement}
           </p>
 
           {/* ================================
@@ -125,7 +143,7 @@ export default function SearchMarketingIntro() {
 
           <div className="mt-10 sm:mt-12">
             <Link
-              href="/free-seo-audit/"
+              href={ctaHref}
               className="
                 group
                 inline-flex
@@ -191,7 +209,7 @@ export default function SearchMarketingIntro() {
               </span>
 
               <span>
-                Get a Free SEO Audit
+                {ctaText}
               </span>
             </Link>
           </div>

@@ -10,8 +10,18 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: 'Services | IGR Digital',
-  description: 'Digital Marketing & SEO Services',
+  title: 'SEO & Digital Marketing Services | IGR Digital',
+  description: 'Explore comprehensive SEO, AI search optimization, PPC advertising, and digital marketing services offered by IGR Digital.',
+  alternates: {
+    canonical: 'https://igrdigital.com/services/',
+  },
+  openGraph: {
+    title: 'SEO & Digital Marketing Services | IGR Digital',
+    description: 'Explore comprehensive SEO, AI search optimization, PPC advertising, and digital marketing services offered by IGR Digital.',
+    url: 'https://igrdigital.com/services/',
+    siteName: 'IGR Digital',
+    type: 'website',
+  },
 };
 
 export default function ServicesLayout({

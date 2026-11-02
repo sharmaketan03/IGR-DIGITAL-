@@ -78,8 +78,8 @@ const CHART = {
   center: 215,
 
   outerRadius: 120,
-  innerRadius: 86,
-  hoverInnerRadius: 66,
+  innerRadius: 96, // By default has gap from center circle (radius 80)
+  hoverInnerRadius: 80, // Expands inward on hover to meet inner center circle border
 
   connectorRadius: 142,
 };
@@ -254,11 +254,35 @@ function RevenueIcon() {
   );
 }
 
+function SalesforceIcon() {
+  return (
+    <div className="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.12)]">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"
+          fill="#00A1E0"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function HubSpotIcon() {
+  return (
+    <div className="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.12)]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="5" fill="#FF7A59" />
+        <path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="#FF7A59" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
 /* =========================================================
    ICON RENDERER
 ========================================================= */
 
-function renderIcon(icon: IconType) {
+function renderIcon(icon: string) {
   switch (icon) {
     case "google":
       return <GoogleIcon />;
@@ -267,10 +291,10 @@ function renderIcon(icon: IconType) {
       return <AIIcon />;
 
     case "pipeline":
-      return <PipelineIcon />;
+      return <HubSpotIcon />;
 
     case "revenue":
-      return <RevenueIcon />;
+      return <SalesforceIcon />;
 
     default:
       return null;
@@ -278,7 +302,7 @@ function renderIcon(icon: IconType) {
 }
 
 /* =========================================================
-   HOVER ICONS
+   HOVER ICONS (Positioned on the radius where slice meets center circle)
 ========================================================= */
 
 function HoverIcons({
@@ -286,42 +310,45 @@ function HoverIcons({
 }: {
   slice: RevenueSlice;
 }) {
-  const positionClass = {
-    "top-left":
-      "left-[22%] top-[38%]",
+  // Center is (215, 215), hoverInnerRadius is 80 (exact outer radius of center circle)
+  // Angles for each quadrant slice:
+  // Acquisition (top-left, 90 to 180 deg): icons at 122 deg and 156 deg
+  // Pipeline (top-right, 0 to 90 deg): icons at 58 deg and 24 deg
+  // Revenue (bottom-right, 270 to 360 deg): icons at 302 deg and 336 deg
+  // AI Intelligence (bottom-left, 180 to 270 deg): icons at 214 deg and 246 deg
+  const junctionRadius = CHART.hoverInnerRadius + 1; // Exactly on the meeting seam when hovered
 
-    "top-right":
-      "right-[22%] top-[38%]",
+  const sliceAngles: Record<string, number[]> = {
+    "top-left": [124, 156],
+    "top-right": [56, 24],
+    "bottom-right": [304, 336],
+    "bottom-left": [236, 204],
+  };
 
-    "bottom-right":
-      "right-[22%] bottom-[38%]",
-
-    "bottom-left":
-      "left-[22%] bottom-[38%]",
-  }[slice.position];
-
-  const secondPosition =
-    slice.position === "top-left"
-      ? "left-[15%] top-[45%]"
-      : positionClass;
+  const angles = sliceAngles[slice.position] || [135, 160];
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20">
-      {slice.icons.map((icon, index) => (
-        <div
-          key={`${icon}-${index}`}
-          className={`absolute ${index === 1
-            ? secondPosition
-            : positionClass
-            }`}
-          style={{
-            animation:
-              "revenueIconPop 280ms ease-out both",
-          }}
-        >
-          {renderIcon(icon)}
-        </div>
-      ))}
+      {slice.icons.map((icon, index) => {
+        const angle = angles[index] ?? angles[0];
+        const pt = point(junctionRadius, angle);
+        const leftPercent = `${(pt.x / CHART.size) * 100}%`;
+        const topPercent = `${(pt.y / CHART.size) * 100}%`;
+
+        return (
+          <div
+            key={`${icon}-${index}`}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: leftPercent,
+              top: topPercent,
+              animation: "revenueIconPop 240ms cubic-bezier(0.16, 1, 0.3, 1) both",
+            }}
+          >
+            {renderIcon(icon)}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -439,23 +466,14 @@ function SliceLabel(props: any) {
 ========================================================= */
 
 function ChartDecorations() {
-  const r = CHART.connectorRadius;
+  const r = 142; // Outer track radius
 
-  const blue = point(r, 135);
-  const cyan = point(r, 45);
-  const green = point(r, 315);
-  const purple = point(r, 225);
-
-  const LEFT = 0;
-  const RIGHT = CHART.size;
-
-  const BLUE_START_Y = 174;
-  const CYAN_START_Y = 174;
-
-  const PURPLE_START_Y = 256;
-  const GREEN_START_Y = 256;
-
-  const CURVE_X = 42;
+  // Quadrant anchor points on the outer track
+  // blue: ~140 deg, cyan: ~40 deg, green: ~320 deg, purple: ~220 deg
+  const blue = point(r, 140);
+  const cyan = point(r, 40);
+  const green = point(r, 320);
+  const purple = point(r, 220);
 
   return (
     <svg
@@ -472,108 +490,131 @@ function ChartDecorations() {
       "
       aria-hidden="true"
     >
-      {/* BLUE CONNECTOR */}
-
+      {/* ===================================================
+          1. TOP-LEFT: ACQUISITION OUTER LINE (BLUE)
+          Starts at left text, goes horizontal, curves up/around the outer track, ends with blue dot
+      =================================================== */}
       <path
         d={`
-          M ${LEFT} ${BLUE_START_Y}
-
-          H ${blue.x - 60}
-
-          C ${blue.x - 45} ${BLUE_START_Y},
-            ${blue.x - CURVE_X} ${blue.y},
-            ${blue.x} ${blue.y}
+          M -50 215
+          H 65
+          C 85 215, 88 185, 96 160
+          C 106 130, 125 105, 146 95
         `}
         fill="none"
         stroke="#087FF5"
-        strokeWidth="1.25"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-
       <circle
-        cx={blue.x}
-        cy={blue.y}
-        r="4"
+        cx="146"
+        cy="95"
+        r="4.5"
         fill="#087FF5"
       />
 
-      {/* CYAN CONNECTOR */}
-
+      {/* ===================================================
+          2. BOTTOM-LEFT: AI INTELLIGENCE OUTER LINE (PURPLE)
+          Starts at left text lower, horizontal, curves down closely around bottom-left slice, ends with purple dot
+      =================================================== */}
       <path
         d={`
-          M ${RIGHT} ${cyan.y + 90}
-
-          H ${cyan.x + 50}
-
-          C ${cyan.x + 40} ${cyan.y + 90},
-            ${cyan.x + 66} ${cyan.y + 100},
-            ${cyan.x} ${cyan.y}
-        `}
-        fill="none"
-        stroke="#20BDBD"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      <circle
-        cx={cyan.x}
-        cy={cyan.y}
-        r="4"
-        fill="#20BDBD"
-      />
-
-      {/* PURPLE CONNECTOR */}
-
-      <path
-        d={`
-          M ${LEFT} ${PURPLE_START_Y}
-
-          H ${purple.x - 60}
-
-          C ${purple.x - 45} ${PURPLE_START_Y},
-            ${purple.x - CURVE_X} ${purple.y},
-            ${purple.x} ${purple.y}
+          M -50 255
+          H 65
+          C 85 255, 90 275, 102 295
+          C 114 316, 134 330, 150 336
         `}
         fill="none"
         stroke="#B32BB2"
-        strokeWidth="1.25"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-
       <circle
-        cx={purple.x}
-        cy={purple.y}
-        r="4"
+        cx="150"
+        cy="336"
+        r="4.5"
         fill="#B32BB2"
       />
 
-      {/* GREEN CONNECTOR */}
-
+      {/* ===================================================
+          3. TOP-RIGHT: PIPELINE OUTER LINE (TEAL)
+          Starts at right text, goes horizontal left, curves up/around top-right track, ends with cyan dot
+      =================================================== */}
       <path
         d={`
-          M ${RIGHT} ${GREEN_START_Y}
-
-          H ${green.x + 60}
-
-          C ${green.x + 45} ${GREEN_START_Y},
-            ${green.x + CURVE_X} ${green.y},
-            ${green.x} ${green.y}
+          M 480 215
+          H 365
+          C 345 215, 342 185, 334 160
+          C 324 130, 305 105, 284 95
         `}
         fill="none"
-        stroke="#20C978"
-        strokeWidth="1.25"
+        stroke="#20BDBD"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-
       <circle
-        cx={green.x}
-        cy={green.y}
-        r="4"
+        cx="284"
+        cy="95"
+        r="4.5"
+        fill="#20BDBD"
+      />
+
+      {/* ===================================================
+          4. BOTTOM-RIGHT: REVENUE OUTER LINE (GREEN)
+          Starts at right text lower, horizontal left, curves down closely around bottom-right slice, ends with green dot
+      =================================================== */}
+      <path
+        d={`
+          M 480 255
+          H 365
+          C 345 255, 340 275, 328 295
+          C 316 316, 296 330, 280 336
+        `}
+        fill="none"
+        stroke="#20C978"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="280"
+        cy="336"
+        r="4.5"
         fill="#20C978"
+      />
+
+      {/* ===================================================
+          DIRECTIONAL FLOW ARROWS (Clockwise flow directly on segments like Image 2)
+      =================================================== */}
+      {/* 1. Acquisition -> Pipeline (at top center, pointing right ►) */}
+      <polygon
+        points="210,98 210,108 220,103"
+        fill="#ffffff"
+        opacity="0.95"
+      />
+
+      {/* 2. Pipeline -> Revenue (at right middle, pointing down ▼) */}
+      <polygon
+        points="322,210 332,210 327,220"
+        fill="#ffffff"
+        opacity="0.95"
+      />
+
+      {/* 3. Revenue -> AI Intelligence (at bottom center, pointing left ◄) */}
+      <polygon
+        points="220,322 220,332 210,327"
+        fill="#ffffff"
+        opacity="0.95"
+      />
+
+      {/* 4. AI Intelligence -> Acquisition (at left middle, pointing up ▲) */}
+      <polygon
+        points="98,220 108,220 103,210"
+        fill="#ffffff"
+        opacity="0.95"
       />
     </svg>
   );
@@ -742,27 +783,9 @@ export default function RevenueGrowthSection({
           startAngle={startAngle}
           endAngle={endAngle}
           fill={fill}
-          cornerRadius={
-            hovered ? 10 : 7
-          }
+          cornerRadius={hovered ? 9 : 7}
+          className="transition-all duration-300"
         />
-
-        {hovered && (
-          <Sector
-            cx={cx}
-            cy={cy}
-            innerRadius={
-              innerRadius - 2
-            }
-            outerRadius={
-              innerRadius + 3
-            }
-            startAngle={startAngle}
-            endAngle={endAngle}
-            fill={payload?.color}
-            opacity={0.95}
-          />
-        )}
       </g>
     );
   };
@@ -838,7 +861,7 @@ export default function RevenueGrowthSection({
 
             {/* TITLE */}
 
-            <h2 className="max-w-[680px] text-[38px] font-extrabold leading-[1.03] tracking-[-2px] text-[#111827] sm:text-[46px] md:text-[52px] lg:text-[49px] xl:text-[56px] 2xl:text-[60px]">
+            <h2 id="revenue-growth-engine" className="max-w-[680px] text-[38px] font-extrabold leading-[1.03] tracking-[-2px] text-[#111827] sm:text-[46px] md:text-[52px] lg:text-[49px] xl:text-[56px] 2xl:text-[60px]">
               {title}
             </h2>
 
@@ -856,7 +879,7 @@ export default function RevenueGrowthSection({
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="/free-seo-audit/"
+                href="/free-website-audit-services/"
                 className="group inline-flex h-[52px] items-center justify-center gap-2 bg-[#34A853] px-6 text-[14px] font-bold text-white transition-all duration-300 hover:-translate-y-[2px] hover:bg-[#2f984b] hover:shadow-[0_12px_28px_rgba(52,168,83,0.22)] sm:text-[15px]"
               >
                 {primaryCta}
@@ -1096,7 +1119,7 @@ export default function RevenueGrowthSection({
               </div>
 
               {/* =================================================
-                  HOVER ICONS
+                  HOVER ICONS (Shows only on hovered slice, on slice/center radius)
               ================================================= */}
 
               {activeSlice && (
@@ -1106,7 +1129,7 @@ export default function RevenueGrowthSection({
               )}
 
               {/* =================================================
-                  CENTER CIRCLE
+                  CENTER CIRCLE (Matches Image 2)
               ================================================= */}
 
               <div
@@ -1117,43 +1140,40 @@ export default function RevenueGrowthSection({
                   top-1/2
                   z-[5]
                   flex
-                  h-[112px]
-                  w-[112px]
+                  h-[37.2%]
+                  w-[37.2%]
                   -translate-x-1/2
                   -translate-y-1/2
                   flex-col
                   items-center
                   justify-center
                   rounded-full
-                  border-[2px]
-                  border-[#c6dff7]
-                  bg-[#fffefa]
+                  border
+                  border-slate-200
+                  bg-white
                   text-center
-                  shadow-[0_0_28px_rgba(8,127,245,0.06)]
-
-                  sm:h-[140px]
-                  sm:w-[140px]
-
-                  lg:h-[150px]
-                  lg:w-[150px]
+                  shadow-[0_2px_16px_rgba(0,0,0,0.06)]
                 "
               >
-                <div className="text-[15px] font-bold leading-none text-[#202020] sm:text-[18px]">
-                  IGR
+                <div className="flex items-center justify-center gap-1">
+                  <span className="text-[15px] font-black tracking-tight text-[#111827] sm:text-[18px]">
+                    IGR
+                  </span>
+                  <span className="rounded bg-[#087FF5] px-1 py-[1px] text-[8px] font-bold text-white sm:text-[9px]">
+                    PRO
+                  </span>
                 </div>
 
-                <div className="mt-1.5 text-[12px] font-bold leading-tight text-[#10264c] sm:text-[15px]">
+                <div className="mt-0.5 text-[12px] font-extrabold leading-tight text-[#0f172a] sm:text-[14px]">
                   Revenue Engine
                 </div>
 
-                <div className="mt-1.5 text-[8px] font-medium text-[#52606d] sm:text-[10px]">
-                  <span className="font-bold text-[#087FF5]">
-                    Growth
-                  </span>{" "}
-                  Powered by Data + AI
+                <div className="mt-1 text-[8.5px] font-bold text-[#087FF5] sm:text-[10px]">
+                  15% Higher Lead Growth
                 </div>
 
-                <div className="relative z-[10] mt-3 flex h-[27px] w-[27px] items-center justify-center rounded-full bg-[#087FF5] shadow-[0_5px_14px_rgba(8,127,245,0.22)] sm:h-[30px] sm:w-[30px]">
+                {/* Blue play button icon */}
+                <div className="relative z-[10] mt-2 flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#087FF5] shadow-[0_4px_12px_rgba(8,127,245,0.35)] sm:h-[30px] sm:w-[30px]">
                   <span className="ml-[2px] h-0 w-0 border-b-[5px] border-l-[8px] border-t-[5px] border-b-transparent border-t-transparent border-l-white" />
                 </div>
               </div>

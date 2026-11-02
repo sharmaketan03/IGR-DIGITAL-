@@ -37,23 +37,61 @@ function PlatformIcon({
 }) {
   if (platform === "clutch") {
     return (
-      <span className="clutch-icon">
-        C
+      <span className="clutch-icon" title="Clutch">
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+          <circle cx="12" cy="12" r="11" fill="#17313B" />
+          {/* Stylized Clutch "C" with orange dot */}
+          <path
+            d="M15.5 8.5C14.5 7.5 13.2 7 11.8 7C8.8 7 6.5 9.2 6.5 12.2C6.5 15.2 8.8 17.5 11.8 17.5C13.5 17.5 14.8 16.8 15.7 15.6"
+            stroke="#FFFFFF"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <circle cx="16.2" cy="8.2" r="1.3" fill="#FF5238" />
+        </svg>
       </span>
     );
   }
 
   if (platform === "trustpilot") {
     return (
-      <span className="trustpilot-icon">
-        ★
+      <span className="trustpilot-icon" title="Trustpilot">
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+          <circle cx="12" cy="12" r="11" fill="#00B67A" />
+          <path
+            d="M12 5.5L13.8 10.8H19.5L14.8 14.1L16.6 19.4L12 16.1L7.4 19.4L9.2 14.1L4.5 10.8H10.2L12 5.5Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M14.8 14.1L19.5 10.8H13.8L12 5.5V16.1L14.8 14.1Z"
+            fill="#005128"
+            opacity="0.25"
+          />
+        </svg>
       </span>
     );
   }
 
   return (
-    <span className="google-icon">
-      G
+    <span className="google-icon" title="Google Reviews">
+      <svg viewBox="0 0 24 24" className="w-5 h-5">
+        <path
+          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          fill="#4285F4"
+        />
+        <path
+          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          fill="#34A853"
+        />
+        <path
+          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+          fill="#FBBC05"
+        />
+        <path
+          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+          fill="#EA4335"
+        />
+      </svg>
     </span>
   );
 }
@@ -101,7 +139,7 @@ export default function ClientReviews() {
         ================================================= */}
 
         <div className="reviews-heading">
-          <h2>
+          <h2 id="client-reviews">
             What Clients Say About Our{" "}
             <span>
               Digital Marketing Company
@@ -163,6 +201,9 @@ export default function ClientReviews() {
               key={platform}
               src={reviewImages[platform]?.src || (reviewImages[platform] as unknown as string)}
               alt={`${platform} client reviews`}
+              width={reviewImages[platform]?.width || 680}
+              height={reviewImages[platform]?.height || 420}
+              className="review-image"
               loading="lazy"
               decoding="async"
             />
@@ -345,24 +386,32 @@ export default function ClientReviews() {
 
           width: 620px;
 
-          aspect-ratio: 920 / 810;
+          max-width: 100%;
 
           background: #ffffff;
 
-          border-radius: 16px;
+          border-radius: 20px;
 
           overflow: hidden;
 
           flex-shrink: 0;
 
+          display: flex;
+
+          align-items: center;
+
+          justify-content: center;
+
           box-shadow:
-            0 18px 45px
+            0 20px 50px
             rgba(
               15,
               23,
               42,
               0.08
-            );
+            ),
+            0 1px 3px
+            rgba(0,0,0,0.05);
         }
 
 
@@ -375,7 +424,9 @@ export default function ClientReviews() {
 
           width: 100%;
 
-          height: 100%;
+          height: auto;
+
+          max-height: 85vh;
 
           object-fit: contain;
 
@@ -487,24 +538,24 @@ export default function ClientReviews() {
 
           justify-content: center;
 
-          gap: 14px;
+          gap: 16px;
 
-          margin-top: 24px;
+          margin-top: 26px;
         }
 
 
         .platform-button {
-          width: 40px;
+          width: 44px;
 
-          height: 40px;
+          height: 44px;
 
           padding: 0;
 
-          border: none;
+          border: 1.5px solid #e2e8f0;
 
           border-radius: 50%;
 
-          background: transparent;
+          background: #ffffff;
 
           display: flex;
 
@@ -514,107 +565,61 @@ export default function ClientReviews() {
 
           cursor: pointer;
 
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
           transition:
             transform 0.2s ease,
-            background 0.2s ease,
+            border-color 0.2s ease,
             box-shadow 0.2s ease;
         }
 
 
         .platform-button:hover {
-          transform:
-            translateY(-2px);
+          transform: translateY(-2px) scale(1.05);
+
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+          border-color: #cbd5e1;
         }
 
 
         .platform-button.active {
           background: #ffffff;
 
+          border-color: #4285f4;
+
           box-shadow:
-            0 0 0 2px #d7eeee;
+            0 0 0 3px rgba(66, 133, 244, 0.2),
+            0 6px 18px rgba(0, 0, 0, 0.08);
         }
 
 
         /* =====================================================
-           CLUTCH ICON
+           BRAND ICONS
         ===================================================== */
 
-        .clutch-icon {
-          width: 28px;
-
-          height: 28px;
-
-          border-radius: 50%;
-
-          background: #ee3a29;
-
-          color: #ffffff;
-
-          display: flex;
-
-          align-items: center;
-
-          justify-content: center;
-
-          font-family: Arial, sans-serif;
-
-          font-size: 12px;
-
-          font-weight: 700;
-        }
-
-
-        /* =====================================================
-           TRUSTPILOT ICON
-        ===================================================== */
-
-        .trustpilot-icon {
-          width: 28px;
-
-          height: 28px;
-
-          display: flex;
-
-          align-items: center;
-
-          justify-content: center;
-
-          color: #00b67a;
-
-          font-size: 23px;
-
-          line-height: 1;
-        }
-
-
-        /* =====================================================
-           GOOGLE ICON
-        ===================================================== */
-
+        .clutch-icon,
+        .trustpilot-icon,
         .google-icon {
           width: 28px;
 
           height: 28px;
 
-          border-radius: 50%;
-
-          background: #ffffff;
-
-          border: 1px solid #dfe3e8;
-
           display: flex;
 
           align-items: center;
 
           justify-content: center;
+        }
 
-          color: #4285f4;
+        .clutch-icon svg,
+        .trustpilot-icon svg,
+        .google-icon svg {
+          width: 24px;
 
-          font-family: Arial, sans-serif;
+          height: 24px;
 
-          font-size: 19px;
-
-          font-weight: 700;
+          display: block;
         }
 
 

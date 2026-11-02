@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import WorldMap from 'react-svg-worldmap';
+import dynamic from 'next/dynamic';
+const WorldMap = dynamic(() => import('react-svg-worldmap'), {
+  ssr: false,
+  loading: () => <div className="h-[360px] w-full flex items-center justify-center text-slate-300">Loading interactive map...</div>,
+});
 import { Globe2, Briefcase, Users2, Star, MapPin, Quote } from 'lucide-react';
 
 /**
@@ -28,16 +32,16 @@ const SERVED = [
 const MAP_DATA = SERVED.map((code) => ({ country: code, value: 1 }));
 
 const COUNTRY_PILLS = [
-  { name: 'USA', href: '/digital-marketing-agency-usa' },
-  { name: 'UK', href: '/digital-marketing-agency-uk' },
-  { name: 'Australia', href: '/digital-marketing-agency-australia' },
-  { name: 'Canada', href: '/digital-marketing-agency-canada' },
-  { name: 'UAE', href: '/digital-marketing-agency-uae' },
-  { name: 'Germany', href: '/digital-marketing-agency-germany' },
-  { name: 'Singapore', href: '/digital-marketing-agency-singapore' },
-  { name: 'Netherlands', href: '/digital-marketing-agency-netherlands' },
-  { name: 'Ireland', href: '/digital-marketing-agency-ireland' },
-  { name: 'New Zealand', href: '/digital-marketing-agency-new-zealand' },
+  { name: 'USA', href: '/usa/' },
+  { name: 'UK', href: '/uk/' },
+  { name: 'Australia', href: '/australia/' },
+  { name: 'Canada', href: '/canada/' },
+  { name: 'UAE', href: '/uae/' },
+  { name: 'Germany', href: '/germany/' },
+  { name: 'Singapore', href: '/singapore/' },
+  { name: 'Netherlands', href: '/netherlands/' },
+  { name: 'Ireland', href: '/ireland/' },
+  { name: 'New Zealand', href: '/new-zealand/' },
 ];
 
 const STATS = [
@@ -53,48 +57,51 @@ const TESTIMONIALS = [
       "IGR Digital took our organic traffic from flat to 3x in two quarters. Their strategy, communication and execution have been outstanding.",
     name: "D. Patel",
     location: "Austin, US",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80&fm=webp",
   },
   {
     quote:
       "They actually understand our market — not a copy-paste playbook. Working with IGR Digital has been a game changer for our brand.",
     name: "S. Khan",
     location: "Dubai, UAE",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80&fm=webp",
   },
   {
     quote:
       "They helped us grow organically, improve our rankings and bring in quality leads. The team is professional, responsive and results-driven.",
     name: "L. Meyer",
     location: "Berlin, DE",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80&fm=webp",
   },
   {
     quote:
       "Best SEO partner we’ve worked with across four countries. Their expertise, transparency and support are unmatched.",
     name: "M. Chen",
     location: "Toronto, CA",
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80&fm=webp",
   },
   {
     quote:
       "Transparent reporting, real results, zero fluff. They took our search footprint from flat to consistent page-1 rankings.",
     name: "R. Tan",
     location: "Singapore",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80&fm=webp",
   },
 ];
 
 function useCountUp(target: number, decimals: number = 0, active?: boolean) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
   useEffect(() => {
-    if (!active) return;
+    if (!active || hasAnimated) return;
     const prefersReduced = typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
       setValue(target);
       return;
     }
+    setHasAnimated(true);
     let start: number | null = null;
     const duration = 1400;
     function step(ts: number) {
@@ -104,9 +111,11 @@ function useCountUp(target: number, decimals: number = 0, active?: boolean) {
       setValue(Number((eased * target).toFixed(decimals)));
       if (progress < 1) requestAnimationFrame(step);
     }
+    setValue(0);
     const raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [active, target, decimals]);
+  }, [active, target, decimals, hasAnimated]);
+
   return value;
 }
 
@@ -416,7 +425,7 @@ export default function GlobalReachSection() {
         {/* Left: content */}
         <div>
           <div className="igrd-eyebrow">Global Footprint</div>
-          <h2 className="igrd-h1">
+          <h2 id="global-reach" className="igrd-h1">
             Satisfied clients,<br /><em>everywhere</em> we work.
           </h2>
           <p className="igrd-sub">

@@ -46,7 +46,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Local schema markup and breadcrumb integration",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Website optimization metrics preview",
     statsTag: "Speed & On-Page Score 98+",
   },
@@ -66,7 +66,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Monitor and suppress duplicate entries",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Citation and NAP directory management preview",
     statsTag: "100% NAP Consistency Guaranteed",
   },
@@ -86,7 +86,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Direct internal linking to service & appointment booking pages",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Blog and FAQ content optimization",
     statsTag: "Rich Snippets Capture Rate +45%",
   },
@@ -106,7 +106,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Spam review flagging and removal assistance",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Customer reviews and reputation dashboard",
     statsTag: "4.9+ Average Star Rating Engine",
   },
@@ -126,7 +126,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Direct phone call and lead attribution tracking",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Local search ads performance preview",
     statsTag: "Up to 5.4x Call Volume Uplift",
   },
@@ -146,7 +146,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Transparent monthly video review and executive reports",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Analytics and telemetry dashboard preview",
     statsTag: "100% Attribution Transparency",
   },
@@ -166,7 +166,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "Permanent editorial dofollow backlink acquisition",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "Press release and publication syndication preview",
     statsTag: "Syndicated Across 250+ Outlets",
   },
@@ -186,7 +186,7 @@ const DEFAULT_PROCESS_STEPS: AccordionProcessStep[] = [
       "365-day backlink replacement guarantee",
     ],
     previewImage:
-      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80&fm=webp",
     imageAlt: "High authority backlink verification",
     statsTag: "DR 50+ Vetted Publications Only",
   },

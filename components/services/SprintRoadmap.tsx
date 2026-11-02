@@ -149,7 +149,7 @@ export default function SprintRoadmap({
             </span>
           </div>
 
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-[46px] lg:leading-[1.18]">
+          <h2 id="how-we-drive-predictable-growth" className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-[46px] lg:leading-[1.18]">
             {title}{" "}
             {highlightText && (
               <span className="relative inline-block text-blue-600">
@@ -241,7 +241,7 @@ export default function SprintRoadmap({
                   </div>
 
                   {/* Headline & Focus */}
-                  <h3 className="mt-6 text-xl font-bold leading-snug text-[#0B132B] group-hover:text-blue-600 transition-colors">
+                  <h3 id={`sprint-${idx + 1}-${phase.headline.toLowerCase().replace(/[^a-z0-9]+/g, "-").substring(0, 30)}`} className="mt-6 text-xl font-bold leading-snug text-[#0B132B] group-hover:text-blue-600 transition-colors">
                     {phase.headline}
                   </h3>
 
@@ -313,9 +313,9 @@ export default function SprintRoadmap({
                 <ShieldCheck className="h-6 w-6 stroke-[2]" />
               </div>
               <div>
-                <h4 className="text-base font-bold text-[#0B132B]">
+                <p className="text-base font-bold text-[#0B132B]">
                   Real-Time Bi-Weekly Syncs & Dedicated Growth Dashboards
-                </h4>
+                </p>
                 <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   {closingLine || "You receive an always-accessible live Looker Studio KPI dashboard plus direct Slack syncs with your assigned lead strategist."}
                 </p>

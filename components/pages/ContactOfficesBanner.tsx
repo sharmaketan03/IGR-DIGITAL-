@@ -18,7 +18,7 @@ export default function ContactOfficesBanner() {
 
       {/* Two Panes (India HQ and US Office) with landmark backgrounds */}
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-[300px]">
-        
+
         {/* =========================================================
             LEFT PANE: INDIA (HQ) - Jaipur Pink City Heritage Photo
             ========================================================= */}
@@ -46,23 +46,16 @@ export default function ContactOfficesBanner() {
 
             <p className="mt-2.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed font-normal">
               IGR Web Technology Pvt. Ltd.<br />
-              1st & 2nd Floor, Ramveer Nagar, Mahaveer Marg, Near Kisan Sewa Kendra, Patrakar Colony, Mansarovar, Jaipur, Rajasthan 302020
+              Haldi Ghati Marg, Near Allahabad Bank, Pratap Nagar, Jaipur, Rajasthan 302033
             </p>
 
             <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-200">
               <a
-                href="tel:+919876543210"
-                className="inline-flex items-center gap-1.5 hover:text-white transition"
-              >
-                <Phone className="h-4 w-4 text-[#E61F48]" />
-                <span>+91 98765 43210</span>
-              </a>
-              <a
-                href="mailto:india@igrdigital.com"
+                href="mailto:igrdigital15@gmail.com"
                 className="inline-flex items-center gap-1.5 hover:text-white transition"
               >
                 <Mail className="h-4 w-4 text-[#E61F48]" />
-                <span>india@igrdigital.com</span>
+                <span>igrdigital15@gmail.com</span>
               </a>
             </div>
           </div>
@@ -100,18 +93,11 @@ export default function ContactOfficesBanner() {
 
             <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-200">
               <a
-                href="tel:+12145550199"
-                className="inline-flex items-center gap-1.5 hover:text-white transition"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#E61F48]" />
-                <span>+1 (214) 555-0199</span>
-              </a>
-              <a
-                href="mailto:usa@igrdigital.com"
+                href="mailto:igrdigital15@gmail.com"
                 className="inline-flex items-center gap-1.5 hover:text-white transition"
               >
                 <Mail className="h-3.5 w-3.5 text-[#E61F48]" />
-                <span>usa@igrdigital.com</span>
+                <span>igrdigital15@gmail.com</span>
               </a>
             </div>
           </div>

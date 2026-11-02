@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { slugifyHeading as slugify } from "@/lib/slugify";
 import {
   Search,
   Settings,
@@ -76,7 +77,7 @@ export default function HowWeDeliverResults({
         
         {/* Header (Centered, bold title with clear subheadline) */}
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#161c2d] leading-snug">
+          <h2 id={slugify(title)} className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[#161c2d] leading-snug">
             {title}
           </h2>
 
@@ -100,7 +101,7 @@ export default function HowWeDeliverResults({
                 </div>
 
                 {/* Card Title */}
-                <h3 className="text-base sm:text-[17px] font-bold text-[#161c2d] leading-snug">
+                <h3 id={slugify(card.title)} className="text-base sm:text-[17px] font-bold text-[#161c2d] leading-snug">
                   {card.title}
                 </h3>
 

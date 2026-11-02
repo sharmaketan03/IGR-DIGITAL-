@@ -301,7 +301,7 @@ export default function RevenueMarketingSection({
             </span>
           </div>
 
-          <h2 className="mt-6 text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#0B1120] sm:text-4xl lg:text-5xl">
+          <h2 id="revenue-marketing-funnel" className="mt-6 text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#0B1120] sm:text-4xl lg:text-5xl">
             {content.header.title}{" "}
             <span className="text-[#0B1120]">
               {content.header.highlight}
@@ -341,6 +341,7 @@ export default function RevenueMarketingSection({
               <div className="relative z-10">
                 <Image
                   src={content.centerImage.src}
+                  loading="lazy"
                   alt={content.centerImage.alt}
                   width={content.centerImage.width || 310}
                   height={content.centerImage.height || 310}

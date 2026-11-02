@@ -357,7 +357,7 @@ export const wordpressSeoData: ServicePageData = {
         description:
           "Proof from live WordPress projects, not theory. We test, measure and document real organic growth.",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
       {
@@ -366,7 +366,7 @@ export const wordpressSeoData: ServicePageData = {
         description:
           "On-page and technical improvements applied safely, with backups and staging environment validations.",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
       {
@@ -375,7 +375,7 @@ export const wordpressSeoData: ServicePageData = {
         description:
           "A clear roadmap in the first month prioritizing high-impact speed and indexing wins.",
         image:
-          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
     ],
@@ -446,7 +446,7 @@ export const wordpressSeoData: ServicePageData = {
           "A practical guide to caching, images and Core Web Vitals.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "WordPress Indexing Problems and How to Fix Them",
@@ -456,7 +456,7 @@ export const wordpressSeoData: ServicePageData = {
           "Why pages go missing from Google and what to do.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "WordPress Migration SEO Checklist",
@@ -466,7 +466,7 @@ export const wordpressSeoData: ServicePageData = {
           "Protect your rankings when you move or redesign.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
     ],
   },

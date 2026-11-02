@@ -10,7 +10,7 @@ export interface EditorialCalloutProps {
   badge?: string;
   title: string;
   titleHighlight?: string;
-  introParagraph: string;
+  introParagraph?: string;
   bulletPoints: string[];
   secondaryParagraphs?: string[];
   conclusion?: string;
@@ -121,7 +121,7 @@ export default function EditorialCalloutSection({
             )}
 
             {/* Bold Headline with Highlight Word */}
-            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight leading-[1.2]">
+            <h2 id="ai-search-visibility" className="text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight leading-[1.2]">
               <span>{title} </span>
               {titleHighlight && (
                 <span>{titleHighlight}</span>

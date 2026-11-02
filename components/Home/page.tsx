@@ -1,78 +1,27 @@
-import dynamic from "next/dynamic";
 import Awards from "@/components/pages/award_section";
 import Hero from "@/components/pages/hero_main";
 import UniversalCtaBanner from "@/components/services/UniversalCtaBanner";
 import MarketingBanner from "@/components/pages/marketingBanner";
 import { revenueGrowth, siteContent } from "@/components/Data/homeData";
 
-// Lazy-load below-the-fold heavy interactive and graphic sections for 95+ PageSpeed & Core Web Vitals
-const RevenueEngine = dynamic(() => import("../pages/revenueengine"), {
-  loading: () => <div className="h-96 w-full animate-pulse bg-slate-50" />,
-});
-
-const RevenueMarketingSection = dynamic(() => import("../pages/revenueMarketingSection"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const Pricing = dynamic(() => import("../pages/pricesection"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const ProvenResults = dynamic(() => import("@/components/pages/ourresults"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const IndustriesWeServe = dynamic(() => import("@/components/pages/industriesweserve"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const GrowthProcess = dynamic(() => import("@/components/pages/growthprocess"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const SearchMarketingIntro = dynamic(() => import("@/components/pages/SearchMarketingIntro"), {
-  loading: () => <div className="h-60 w-full animate-pulse bg-slate-50" />,
-});
-
-const EditorialCalloutSection = dynamic(() => import("@/components/pages/EditorialCalloutSection"), {
-  loading: () => <div className="h-60 w-full animate-pulse bg-slate-50" />,
-});
-
-const ProblemsSolutions = dynamic(() => import("@/components/pages/Problemssolutions"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const GoalBasedServiceSelector = dynamic(() => import("@/components/pages/servicepage"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const GlobalReachSection = dynamic(() => import("@/components/pages/GlobalPersentation"), {
-  loading: () => <div className="h-96 w-full animate-pulse bg-slate-50" />,
-});
-
-const CaseStudies = dynamic(() => import("@/components/pages/caseStudy"), {
-  loading: () => <div className="h-96 w-full animate-pulse bg-slate-50" />,
-});
-
-const ClientReviews = dynamic(() => import("../pages/rviewsection"), {
-  loading: () => <div className="h-96 w-full animate-pulse bg-slate-50" />,
-});
-
-const Testimonials = dynamic(() => import("@/components/pages/testimonial"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const MeetTheExperts = dynamic(() => import("@/components/pages/teamsection"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const FAQSection = dynamic(() => import("@/components/pages/faqSection"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
-
-const FinalLeadFormSection = dynamic(() => import("@/components/pages/FinalLeadFormSection"), {
-  loading: () => <div className="h-80 w-full animate-pulse bg-slate-50" />,
-});
+// Full SSR for all sections so search crawlers can index complete homepage text
+import RevenueEngine from "../pages/revenueengine";
+import RevenueMarketingSection from "../pages/revenueMarketingSection";
+import Pricing from "../pages/pricesection";
+import ProvenResults from "@/components/pages/ourresults";
+import IndustriesWeServe from "@/components/pages/industriesweserve";
+import GrowthProcess from "@/components/pages/growthprocess";
+import SearchMarketingIntro from "@/components/pages/SearchMarketingIntro";
+import EditorialCalloutSection from "@/components/pages/EditorialCalloutSection";
+import ProblemsSolutions from "@/components/pages/Problemssolutions";
+import GoalBasedServiceSelector from "@/components/pages/servicepage";
+import GlobalReachSection from "@/components/pages/GlobalPersentation";
+import CaseStudies from "@/components/pages/caseStudy";
+import ClientReviews from "../pages/rviewsection";
+import Testimonials from "@/components/pages/testimonial";
+import MeetTheExperts from "@/components/pages/teamsection";
+import FAQSection from "@/components/pages/faqSection";
+import FinalLeadFormSection from "@/components/pages/FinalLeadFormSection";
 
 export default function HomeSection() {
   return (
@@ -100,7 +49,7 @@ export default function HomeSection() {
       {/* =====================================================
           MAIN SCROLLING CONTENT
       ===================================================== */}
-      <main className="relative z-10 w-full">
+      <div className="relative z-10 w-full">
 
         {/* HERO SPACE */}
         {/* <div className="h-screen w-full" /> */}
@@ -131,9 +80,9 @@ export default function HomeSection() {
             title="Build a Marketing Pipeline You Can Measure"
             description="We find where visibility and conversions are leaking, then build organic and paid acquisition around those gaps. Every campaign is tracked from first click to enquiry, so you can see what produces leads and what does not."
             primaryCtaText="Get a Free SEO Audit"
-            primaryCtaHref="/free-seo-audit/"
+            primaryCtaHref="/free-website-audit-services/"
             secondaryCtaText="Chat on WhatsApp"
-            secondaryCtaHref="https://wa.me/919876543210"
+            secondaryCtaHref="https://wa.me/919772925270"
           />
         </section>
 
@@ -200,7 +149,7 @@ export default function HomeSection() {
             ]}
             conclusion="The practical approach is hybrid: built for search engines, clear enough for AI assistants and designed to turn visitors into enquiries."
             ctaText="Get a Free SEO Audit"
-            ctaHref="/free-seo-audit/"
+            ctaHref="/free-website-audit-services/"
             secondaryCtaText="Learn About AI SEO"
             secondaryCtaHref="/services/ai-search/"
           />
@@ -271,7 +220,7 @@ export default function HomeSection() {
           <GlobalReachSection />
         </section>
 
-      </main>
+      </div>
     </div>
   );
 }

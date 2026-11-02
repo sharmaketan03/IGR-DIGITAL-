@@ -6,27 +6,27 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const HERO_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1600&auto=format&fit=crop",
+    src: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1600&auto=format&fit=crop&fm=webp",
     alt: "Digital marketing strategy",
     label: "Strategy",
   },
   {
-    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop",
+    src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop&fm=webp",
     alt: "Digital analytics dashboard",
     label: "Analytics",
   },
   {
-    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1600&auto=format&fit=crop",
+    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1600&auto=format&fit=crop&fm=webp",
     alt: "Digital growth team",
     label: "Growth",
   },
   {
-    src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop",
+    src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop&fm=webp",
     alt: "Marketing collaboration",
     label: "Collaboration",
   },
   {
-    src: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?q=80&w=1600&auto=format&fit=crop",
+    src: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?q=80&w=1600&auto=format&fit=crop&fm=webp",
     alt: "Digital marketing workspace",
     label: "Innovation",
   },

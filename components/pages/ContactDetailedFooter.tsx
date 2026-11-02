@@ -5,14 +5,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Star, MessageCircle } from "lucide-react";
 
+import { submitToFormSubmit } from "@/lib/formSubmission";
+
 export default function ContactDetailedFooter() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
+    if (!email.trim() || loading) return;
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const res = await submitToFormSubmit({
+        subject: "Newsletter Subscription — Footer (Contact Page)",
+        data: {
+          Email: email.trim(),
+          Source: "Contact Detailed Footer",
+        },
+      });
+
+      if (res.success) {
+        setSubscribed(true);
+        setMessage("Subscribed!");
+        setEmail("");
+      } else {
+        setMessage(res.message);
+      }
+    } catch {
+      setMessage("Failed to subscribe. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -151,10 +179,10 @@ export default function ContactDetailedFooter() {
             <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Head Office
             </h4>
-            
+
             <p className="text-xs text-slate-300 leading-relaxed">
               IGR Web Technology Pvt. Ltd.<br />
-              1st & 2nd Floor, Ramveer Nagar, Mahaveer Marg, Near Kisan Sewa Kendra, Patrakar Colony, Mansarovar, Jaipur, Rajasthan 302020
+              Haldi Ghati Marg, Near Allahabad Bank, Pratap Nagar, Jaipur, Rajasthan 302033
             </p>
 
             {/* Mini Map preview card */}
@@ -174,17 +202,17 @@ export default function ContactDetailedFooter() {
 
             {/* Contact Phone & Email */}
             <div className="mt-4 space-y-2 text-xs">
-              <a href="tel:+919876543210" className="flex items-center gap-2 hover:text-white transition">
+              <a href="tel:+919772925270" className="flex items-center gap-2 hover:text-white transition">
                 <Phone className="h-3.5 w-3.5 text-[#0081C9]" />
-                <span>+91 98765 43210 (Advisory)</span>
+                <span>+91 97729 25270 (Advisory)</span>
               </a>
-              <a href="tel:+919876543211" className="flex items-center gap-2 hover:text-white transition">
+              <a href="tel:+917357670556" className="flex items-center gap-2 hover:text-white transition">
                 <Phone className="h-3.5 w-3.5 text-[#0081C9]" />
-                <span>+91 98765 43211 (Customer Care)</span>
+                <span>+91 73576 70556 (Customer Care)</span>
               </a>
-              <a href="mailto:info@igrdigital.com" className="flex items-center gap-2 hover:text-white transition">
+              <a href="mailto:igrdigital15@gmail.com" className="flex items-center gap-2 hover:text-white transition">
                 <Mail className="h-3.5 w-3.5 text-[#0081C9]" />
-                <span>info@igrdigital.com</span>
+                <span>igrdigital15@gmail.com</span>
               </a>
             </div>
 

@@ -343,7 +343,7 @@ export const shopifySeoData: ServicePageData = {
         description:
           "Challenge: Strong products, but collection pages stuck beyond page two.\n\nWhat we did: Restructured collections, optimized product pages and fixed duplicate URL issues.",
         image:
-          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
       {
@@ -352,7 +352,7 @@ export const shopifySeoData: ServicePageData = {
         description:
           "Challenge: Slow theme and heavy app scripts hurting speed.\n\nWhat we did: Theme and app clean-up, image optimization and Core Web Vitals fixes.",
         image:
-          "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
       {
@@ -361,7 +361,7 @@ export const shopifySeoData: ServicePageData = {
         description:
           "Challenge: Heavy dependence on paid ads.\n\nWhat we did: Product page SEO, buying guides and schema markup.",
         image:
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80&fm=webp",
         className: "lg:col-span-4 min-h-[340px]",
       },
     ],
@@ -432,7 +432,7 @@ export const shopifySeoData: ServicePageData = {
           "A practical framework for ranking collection pages on commercial keywords.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "Shopify Duplicate URLs and Canonical Tags Explained",
@@ -442,7 +442,7 @@ export const shopifySeoData: ServicePageData = {
           "How to keep product and collection URLs from competing.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
       {
         title: "Shopify Migration SEO Checklist",
@@ -452,7 +452,7 @@ export const shopifySeoData: ServicePageData = {
           "Protect your rankings when you move to Shopify or redesign.",
         href: "/blog",
         image:
-          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp",
       },
     ],
   },

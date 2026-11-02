@@ -27,7 +27,7 @@ const DEFAULT_ARTICLES: ResourceArticle[] = [
     readTime: "8 min read",
     excerpt: "Master crawl budgets, schema markups, core web vitals, and rendering pipelines to dominate modern search algorithms.",
     href: "/blog/seo/technical-seo-guide",
-    image: "https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?q=80&w=1200&auto=format&fit=crop&fm=webp",
   },
   {
     title: "Google Ads Performance Max: The Modern Scaling Playbook",
@@ -35,7 +35,7 @@ const DEFAULT_ARTICLES: ResourceArticle[] = [
     readTime: "7 min read",
     excerpt: "How to combine asset groups, high-signal audience data, and smart bidding to cut acquisition costs significantly.",
     href: "/blog/ppc/google-ads-performance-max-playbook",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop&fm=webp",
   },
   {
     title: "Answer Engine Optimization (AEO): How to Rank in AI Summaries",
@@ -43,7 +43,7 @@ const DEFAULT_ARTICLES: ResourceArticle[] = [
     readTime: "8 min read",
     excerpt: "Strategies to get your brand cited by Perplexity, ChatGPT search, and Google AI Overviews consistently.",
     href: "/blog/artificial-intelligence/answer-engine-optimization-aeo",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop&fm=webp",
   },
 ];
 
@@ -54,7 +54,7 @@ export default function BlogResourcesPreview({
   articles = DEFAULT_ARTICLES,
 }: BlogResourcesPreviewProps) {
   return (
-    <section className="relative overflow-hidden bg-[#f8fafc] py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-[#f8fafc] py-12 lg:py-16">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -63,7 +63,7 @@ export default function BlogResourcesPreview({
               <BookOpen className="h-3.5 w-3.5" />
               {eyebrow}
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl md:text-5xl">
+            <h2 id="proven-frameworks-and-insights" className="text-3xl font-extrabold tracking-tight text-[#16213a] sm:text-4xl md:text-5xl">
               {title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -91,6 +91,9 @@ export default function BlogResourcesPreview({
                 <img
                   src={item.image}
                   alt={item.title}
+                  width={600}
+                  height={375}
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-bold tracking-tight text-[#0B1120] shadow-sm backdrop-blur-sm">
@@ -100,7 +103,7 @@ export default function BlogResourcesPreview({
               </Link>
 
               <div className="flex flex-1 flex-col pt-3 sm:pt-3.5 pb-2 px-1.5">
-                <h3 className="text-[16px] sm:text-[17px] font-bold leading-snug text-[#0B1120] transition-colors group-hover:text-[#033B6C] line-clamp-2">
+                <h3 id={`article-${item.title.toLowerCase().replace(/[^a-z0-9]/g, "-").substring(0, 30)}`} className="text-[16px] sm:text-[17px] font-bold leading-snug text-[#0B1120] transition-colors group-hover:text-[#033B6C] line-clamp-2">
                   <Link href={item.href || "/blog"}>{item.title}</Link>
                 </h3>
 
@@ -111,11 +114,7 @@ export default function BlogResourcesPreview({
                 </div>
 
                 <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-600 font-normal">
-                  {item.excerpt
-                    ? item.excerpt.startsWith("Objective")
-                      ? item.excerpt
-                      : `Objective ${item.excerpt}`
-                    : ""}
+                  {item.excerpt || ""}
                 </p>
 
                 <div className="mt-4 pt-1">

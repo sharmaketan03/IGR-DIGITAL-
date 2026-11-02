@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import OverlappingSupportCard from "./OverlappingSupportCard";
+import { submitToFormSubmit } from "@/lib/formSubmission";
+import { slugifyHeading as slugify } from "@/lib/slugify";
 import {
   Search,
   CheckCircle2,
@@ -63,27 +65,20 @@ export default function FreeAuditLandingClient() {
     e.preventDefault();
     if (!url.trim()) return;
 
-    // Save lead to Backend Payload CMS / MongoDB
-    try {
-      fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName,
-          lastName,
-          name: [firstName, lastName].filter(Boolean).join(" ") || "Audit Inquirer",
-          email: email.trim(),
-          phone: `${phoneCode} ${phone}`.trim(),
-          website: url.trim(),
-          budget: monthlyBudget,
-          service: selectedServices.join(", "),
-          message: `Country: ${country} | WhatsApp: ${whatsapp} | Note: ${message}`,
-          formSource: "free-website-audit-landing",
-        }),
-      }).catch((err) => console.error("Audit save error:", err));
-    } catch (e) {
-      // background save
-    }
+    // Send audit lead details via FormSubmit to Gmail
+    submitToFormSubmit({
+      subject: `Free Website Audit Request — ${url.trim()}`,
+      data: {
+        Name: [firstName, lastName].filter(Boolean).join(" ") || "Audit Inquirer",
+        Email: email.trim() || "Not specified",
+        Phone: phone ? `${phoneCode} ${phone.trim()}` : "Not specified",
+        "Website URL": url.trim(),
+        "Monthly Budget": monthlyBudget || "Not specified",
+        "Services Selected": selectedServices.join(", ") || "All",
+        Country: country || "Not specified",
+        WhatsApp: whatsapp || "Not provided",
+      },
+    }).catch(() => {});
 
     setStatus("analyzing");
     setProgress(15);
@@ -152,7 +147,7 @@ export default function FreeAuditLandingClient() {
 
         {/* Center Title in Blue Banner with drop shadow */}
         <div className="relative z-10 mx-auto max-w-5xl h-full px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-start pt-14 sm:pt-20">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] text-center">
+          <h1 id={slugify("Get a Free Quote")} className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] text-center">
             Get a Free Quote
           </h1>
         </div>
@@ -165,115 +160,141 @@ export default function FreeAuditLandingClient() {
         {/* White Card Container matching User Screenshot */}
         <div className="rounded-3xl bg-white p-6 sm:p-10 text-slate-800 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.3)] border border-slate-100">
           <form onSubmit={startAnalysis} className="space-y-4">
-              {/* Row 1: First Name & Last Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    First Name <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="E.g., John"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Last Name <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    placeholder="E.g., Doe"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Email Address & Monthly Spent Budget */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Email Address <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="E.g., john@doe.com"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Monthly Spent Budget for Digital Marketing <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={monthlyBudget}
-                    onChange={(e) => setMonthlyBudget(e.target.value)}
-                    placeholder="E.g., $750"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-              </div>
-
-              {/* Row 3: Phone Number with Country Code */}
+            {/* Row 1: First Name & Last Name */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Phone Number <span className="text-rose-500">*</span>
+                <label htmlFor="audit-hero-first-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                  First Name <span className="text-rose-500">*</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <select
-                    value={phoneCode}
-                    onChange={(e) => setPhoneCode(e.target.value)}
-                    className="rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 focus:border-[#0041CD] focus:outline-none"
-                  >
-                    <option value="+91">+91 (India)</option>
-                    <option value="+1">+1 (US/CA)</option>
-                    <option value="+44">+44 (UK)</option>
-                    <option value="+61">+61 (AU)</option>
-                    <option value="+971">+971 (UAE)</option>
-                  </select>
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Enter phone number"
-                    className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
+                <input
+                  id="audit-hero-first-name"
+                  name="firstName"
+                  autoComplete="given-name"
+                  type="text"
+                  required
+                  aria-required="true"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="E.g., John"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+                />
               </div>
-
-              {/* Row 4: Select Services Checkbox Grid */}
-              <div className="pt-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-2">
-                  Select Services <span className="text-rose-500">*</span>
+              <div>
+                <label htmlFor="audit-hero-last-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                  Last Name <span className="text-rose-500">*</span>
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs text-slate-600">
-                  {[
-                    "Search Engine Optimization",
-                    "AI/LLM SEO Optimization",
-                    "Google Ads",
-                    "Yahoo/Ads/Bing Ads",
-                    "Facebook Ads",
-                    "Badlinks Cleanup",
-                    "GMB Listing & Optimization",
-                    "Content Writing",
-                    "Guest Posting",
-                    "Website Development",
-                    "Other",
-                  ].map((service, sIdx) => (
-                    <label key={sIdx} className="flex items-center gap-2 cursor-pointer hover:text-slate-900 select-none">
+                <input
+                  id="audit-hero-last-name"
+                  name="lastName"
+                  autoComplete="family-name"
+                  type="text"
+                  required
+                  aria-required="true"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="E.g., Doe"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+                />
+              </div>
+            </div>
+
+            {/* Row 2: Email Address & Monthly Spent Budget */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="audit-hero-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                  Email Address <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  id="audit-hero-email"
+                  name="email"
+                  autoComplete="email"
+                  type="email"
+                  required
+                  aria-required="true"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="E.g., john@doe.com"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+                />
+              </div>
+              <div>
+                <label htmlFor="audit-hero-budget" className="block text-xs font-semibold text-slate-700 mb-1">
+                  Monthly Spent Budget for Digital Marketing <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  id="audit-hero-budget"
+                  name="monthlyBudget"
+                  type="text"
+                  value={monthlyBudget}
+                  onChange={(e) => setMonthlyBudget(e.target.value)}
+                  placeholder="E.g., $750"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+                />
+              </div>
+            </div>
+
+            {/* Row 3: Phone Number with Country Code */}
+            <div>
+              <label htmlFor="audit-hero-phone" className="block text-xs font-semibold text-slate-700 mb-1">
+                Phone Number <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select
+                  id="audit-hero-phone-code"
+                  name="phoneCode"
+                  aria-label="Country calling code"
+                  value={phoneCode}
+                  onChange={(e) => setPhoneCode(e.target.value)}
+                  className="rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-700 focus:border-[#0041CD] focus:outline-none"
+                >
+                  <option value="+91">+91 (India)</option>
+                  <option value="+1">+1 (US/CA)</option>
+                  <option value="+44">+44 (UK)</option>
+                  <option value="+61">+61 (AU)</option>
+                  <option value="+971">+971 (UAE)</option>
+                </select>
+                <input
+                  id="audit-hero-phone"
+                  name="phone"
+                  autoComplete="tel"
+                  type="tel"
+                  required
+                  aria-required="true"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Enter phone number"
+                  className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+                />
+              </div>
+            </div>
+
+            {/* Row 4: Select Services Checkbox Grid */}
+            <div className="pt-2">
+              <label className="block text-xs font-semibold text-slate-700 mb-2">
+                Select Services <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs text-slate-600">
+                {[
+                  "Search Engine Optimization",
+                  "AI/LLM SEO Optimization",
+                  "Google Ads",
+                  "Yahoo/Ads/Bing Ads",
+                  "Facebook Ads",
+                  "Badlinks Cleanup",
+                  "GMB Listing & Optimization",
+                  "Content Writing",
+                  "Guest Posting",
+                  "Website Development",
+                  "Other",
+                ].map((service, sIdx) => {
+                  const checkId = `service-opt-${sIdx}`;
+                  return (
+                    <label key={sIdx} htmlFor={checkId} className="flex items-center gap-2 cursor-pointer hover:text-slate-900 select-none">
                       <input
+                        id={checkId}
+                        name="services"
                         type="checkbox"
+                        value={service}
                         checked={selectedServices.includes(service)}
                         onChange={(e) => {
                           if (e.target.checked) {
@@ -286,130 +307,143 @@ export default function FreeAuditLandingClient() {
                       />
                       <span>{service}</span>
                     </label>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
+            </div>
 
-              {/* Row 5: Country/Region & WhatsApp Number */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Country/Region <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={country}
-                    onChange={(e) => setCountry(e.target.value)}
-                    placeholder="Enter your country"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    WhatsApp Number
-                  </label>
-                  <input
-                    type="tel"
-                    value={whatsapp}
-                    onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="Enter your WhatsApp Number"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
-                  />
-                </div>
-              </div>
-
-              {/* Row 6: Website URL */}
+            {/* Row 5: Country/Region & WhatsApp Number */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Website URL <span className="text-rose-500">*</span>
+                <label htmlFor="audit-hero-country" className="block text-xs font-semibold text-slate-700 mb-1">
+                  Country/Region <span className="text-rose-500">*</span>
                 </label>
                 <input
+                  id="audit-hero-country"
+                  name="country"
+                  autoComplete="country-name"
                   type="text"
                   required
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  placeholder="Enter your website URL (e.g., https://yourwebsite.com)"
+                  aria-required="true"
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                  placeholder="Enter your country"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
                 />
               </div>
-
-              {/* Row 7: Message */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Message <span className="text-rose-500">*</span>
+                <label htmlFor="audit-hero-whatsapp" className="block text-xs font-semibold text-slate-700 mb-1">
+                  WhatsApp Number
                 </label>
-                <textarea
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Enter your message"
+                <input
+                  id="audit-hero-whatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
+                  placeholder="Enter your WhatsApp Number"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
                 />
               </div>
+            </div>
 
-              {/* Submit Button matching Pinkish-Red outline pill button from screenshot */}
-              <div className="pt-2">
+            {/* Row 6: Website URL */}
+            <div>
+              <label htmlFor="audit-hero-url" className="block text-xs font-semibold text-slate-700 mb-1">
+                Website URL <span className="text-rose-500">*</span>
+              </label>
+              <input
+                id="audit-hero-url"
+                name="websiteUrl"
+                autoComplete="url"
+                type="url"
+                required
+                aria-required="true"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="Enter your website URL (e.g., https://yourwebsite.com)"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+              />
+            </div>
+
+            {/* Row 7: Message */}
+            <div>
+              <label htmlFor="audit-hero-message" className="block text-xs font-semibold text-slate-700 mb-1">
+                Message <span className="text-rose-500">*</span>
+              </label>
+              <textarea
+                id="audit-hero-message"
+                name="message"
+                rows={3}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Enter your message"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-[#0041CD] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0041CD]"
+              />
+            </div>
+
+            {/* Submit Button matching Pinkish-Red outline pill button from screenshot */}
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50/60 hover:bg-rose-100/80 px-6 py-2.5 text-xs font-bold text-rose-600 transition hover:shadow-sm"
+              >
+                <ArrowRight className="h-4 w-4 -rotate-45 text-rose-500" />
+                <span>Request Quote</span>
+              </button>
+            </div>
+          </form>
+
+          {/* Scanning status banner inside hero if triggered */}
+          {status === "analyzing" && (
+            <div className="mt-6 rounded-2xl bg-blue-50 border border-blue-200 p-5 text-center space-y-3">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white animate-spin">
+                <RefreshCw className="h-5 w-5" />
+              </div>
+              <div className="text-sm font-bold text-[#00267A]">
+                Analyzing {url || "Your Website"}...
+              </div>
+              <div className="text-xs font-mono text-blue-700">{currentStep}</div>
+              <div className="mx-auto max-w-md h-2 rounded-full bg-blue-200 overflow-hidden">
+                <div
+                  className="h-full bg-[#0041CD] transition-all duration-300"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          {status === "completed" && result && (
+            <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-left space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase text-emerald-700">Audit Diagnosis Complete</span>
                 <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50/60 hover:bg-rose-100/80 px-6 py-2.5 text-xs font-bold text-rose-600 transition hover:shadow-sm"
+                  onClick={resetAnalysis}
+                  className="text-xs text-slate-600 hover:text-slate-900 underline"
                 >
-                  <ArrowRight className="h-4 w-4 -rotate-45 text-rose-500" />
-                  <span>Request Quote</span>
+                  Reset
                 </button>
               </div>
-            </form>
-
-            {/* Scanning status banner inside hero if triggered */}
-            {status === "analyzing" && (
-              <div className="mt-6 rounded-2xl bg-blue-50 border border-blue-200 p-5 text-center space-y-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white animate-spin">
-                  <RefreshCw className="h-5 w-5" />
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div className="rounded-xl bg-white p-3 border border-emerald-100">
+                  <div className="text-xl font-bold text-emerald-600">{result.overallScore}/100</div>
+                  <div className="text-[11px] text-slate-500">SEO Health</div>
                 </div>
-                <div className="text-sm font-bold text-[#00267A]">
-                  Analyzing {url || "Your Website"}...
+                <div className="rounded-xl bg-white p-3 border border-emerald-100">
+                  <div className="text-xl font-bold text-blue-600">{result.loadSpeed}</div>
+                  <div className="text-[11px] text-slate-500">Mobile Speed</div>
                 </div>
-                <div className="text-xs font-mono text-blue-700">{currentStep}</div>
-                <div className="mx-auto max-w-md h-2 rounded-full bg-blue-200 overflow-hidden">
-                  <div
-                    className="h-full bg-[#0041CD] transition-all duration-300"
-                    style={{ width: `${progress}%` }}
-                  />
+                <div className="rounded-xl bg-white p-3 border border-emerald-100">
+                  <div className="text-xl font-bold text-rose-500">{result.issuesFound}</div>
+                  <div className="text-[11px] text-slate-500">Issues Found</div>
                 </div>
-              </div>
-            )}
-
-            {status === "completed" && result && (
-              <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-left space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase text-emerald-700">Audit Diagnosis Complete</span>
-                  <button
-                    onClick={resetAnalysis}
-                    className="text-xs text-slate-600 hover:text-slate-900 underline"
-                  >
-                    Reset
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                  <div className="rounded-xl bg-white p-3 border border-emerald-100">
-                    <div className="text-xl font-bold text-emerald-600">{result.overallScore}/100</div>
-                    <div className="text-[11px] text-slate-500">SEO Health</div>
-                  </div>
-                  <div className="rounded-xl bg-white p-3 border border-emerald-100">
-                    <div className="text-xl font-bold text-blue-600">{result.loadSpeed}</div>
-                    <div className="text-[11px] text-slate-500">Mobile Speed</div>
-                  </div>
-                  <div className="rounded-xl bg-white p-3 border border-emerald-100">
-                    <div className="text-xl font-bold text-rose-500">{result.issuesFound}</div>
-                    <div className="text-[11px] text-slate-500">Issues Found</div>
-                  </div>
-                  <div className="rounded-xl bg-white p-3 border border-emerald-100">
-                    <div className="text-xl font-bold text-emerald-600">{result.passedChecks}</div>
-                    <div className="text-[11px] text-slate-500">Passed Checks</div>
-                  </div>
+                <div className="rounded-xl bg-white p-3 border border-emerald-100">
+                  <div className="text-xl font-bold text-emerald-600">{result.passedChecks}</div>
+                  <div className="text-[11px] text-slate-500">Passed Checks</div>
                 </div>
               </div>
-            )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -422,7 +456,7 @@ export default function FreeAuditLandingClient() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#0041CD]">
               Comprehensive Diagnostic Protocol
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <h2 id={slugify("What We Inspect In Your 100% Free Audit")} className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
               What We Inspect In Your 100% Free Audit
             </h2>
             <p className="mt-3 text-slate-600 text-sm sm:text-base">
@@ -476,7 +510,7 @@ export default function FreeAuditLandingClient() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#0041CD] group-hover:bg-[#0041CD] group-hover:text-white transition">
                   <card.icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-slate-900">{card.title}</h3>
+                <h3 id={slugify(card.title)} className="mt-5 text-xl font-bold text-slate-900">{card.title}</h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{card.desc}</p>
                 <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-700">
                   {card.points.map((pt, pIdx) => (
@@ -501,7 +535,7 @@ export default function FreeAuditLandingClient() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#02926E]">
               Why Choose IGR Digital
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <h2 id={slugify("Generic Free Tools vs. Our Search Audit")} className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
               Generic Free Tools vs. Our Search Audit
             </h2>
           </div>
@@ -578,7 +612,7 @@ export default function FreeAuditLandingClient() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#0041CD]">
               Got Questions?
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <h2 id={slugify("Frequently Asked Questions About The Audit")} className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
               Frequently Asked Questions About The Audit
             </h2>
           </div>
@@ -603,7 +637,7 @@ export default function FreeAuditLandingClient() {
               },
             ].map((faq, fIdx) => (
               <div key={fIdx} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">{faq.q}</h3>
+                <h3 id={slugify(faq.q)} className="text-base sm:text-lg font-bold text-slate-900">{faq.q}</h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
               </div>
             ))}

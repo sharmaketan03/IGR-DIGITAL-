@@ -19,7 +19,12 @@ interface AuditQuoteWidgetProps {
   formTitle?: string;
   buttonText?: string;
   isLinkAudit?: boolean;
+  isPpcAudit?: boolean;
+  isAiAudit?: boolean;
+  bullets?: string[];
 }
+
+import { submitToFormSubmit } from "@/lib/formSubmission";
 
 export default function AuditQuoteWidget({
   eyebrow = "GET YOUR FREE GROWTH BLUEPRINT",
@@ -28,6 +33,9 @@ export default function AuditQuoteWidget({
   formTitle = "Request Your Free Custom Audit",
   buttonText = "Generate My Custom Blueprint",
   isLinkAudit = false,
+  isPpcAudit = false,
+  isAiAudit = false,
+  bullets,
 }: AuditQuoteWidgetProps) {
   const [name, setName] = useState("");
   const [website, setWebsite] = useState("");
@@ -36,28 +44,35 @@ export default function AuditQuoteWidget({
   const [monthlySpend, setMonthlySpend] = useState("$2k - $5k");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!website || !email || loading) return;
 
     setLoading(true);
+    setErrorMessage("");
+
     try {
-      await fetch("/api/contact/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name || "Website Inquirer",
-          email,
-          website,
-          budget: monthlySpend,
-          message: targetKeywords ? `Target Keywords: ${targetKeywords}` : undefined,
-          formSource: isLinkAudit ? "link-building-audit-widget" : "service-audit-widget",
-        }),
+      const res = await submitToFormSubmit({
+        subject: `Free Audit Request — ${website}`,
+        data: {
+          Name: name || "Website Inquirer",
+          "Website URL": website.trim(),
+          Email: email.trim(),
+          "Monthly Spend": monthlySpend,
+          "Target Keywords / Focus": targetKeywords.trim() || "N/A",
+          "Audit Type": isLinkAudit ? "Link & Backlink Audit" : "Full SEO & Technical Audit",
+        },
       });
-      setSubmitted(true);
-    } catch (err) {
-      setSubmitted(true);
+
+      if (res.success) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage(res.message);
+      }
+    } catch {
+      setErrorMessage("Failed to send audit request. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -74,7 +89,7 @@ export default function AuditQuoteWidget({
                 <FileSearch className="h-3.5 w-3.5 text-blue-400" />
                 {eyebrow}
               </span>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl text-white">
+              <h2 id="free-custom-audit" className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl text-white">
                 {title}
               </h2>
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300">
@@ -83,12 +98,12 @@ export default function AuditQuoteWidget({
 
               {/* Bullet Features */}
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {[
+                {(bullets || [
                   "Detailed Competitor Keyword Gap Analysis",
                   "Core Web Vitals & Technical Speed Breakdown",
                   "Missing Schema & Canonical Error Audit",
                   "High-Converting Organic Revenue Forecast",
-                ].map((item, i) => (
+                ]).map((item, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34A853]" />
                     <span>{item}</span>
@@ -115,22 +130,29 @@ export default function AuditQuoteWidget({
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
-                    <h3 className="mt-4 text-xl font-bold text-white">
+                    <p className="mt-4 text-xl font-bold text-white">
                       Audit Request Received!
-                    </h3>
+                    </p>
                     <p className="mt-2 text-xs text-slate-300 leading-relaxed">
                       Our senior strategist is inspecting {website}. We will email your custom growth blueprint to {email} within 24 hours.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <h3 className="text-lg font-bold text-white">
+                    <p className="text-lg font-bold text-white">
                       {formTitle}
-                    </h3>
+                    </p>
 
-                    {isLinkAudit && (
+                    {errorMessage && (
+                      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+                        {errorMessage}
+                      </div>
+                    )}
+
+                    {/* Name Field (for PPC / Link / AI Audit) */}
+                    {(isLinkAudit || isPpcAudit || isAiAudit) && (
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        <label htmlFor="audit-growth-budget" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                           Name
                         </label>
                         <input
@@ -145,29 +167,37 @@ export default function AuditQuoteWidget({
                     )}
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                        {isLinkAudit ? "Email" : "Work Email"}
+                      <label htmlFor="audit-work-email" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        {isLinkAudit || isPpcAudit || isAiAudit ? "Email" : "Work Email"}
                       </label>
                       <input
+                        id="audit-work-email"
+                        autoComplete="email"
+                        name="email"
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
+                        aria-label={isLinkAudit || isPpcAudit || isAiAudit ? "Email" : "Work Email"}
                         className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      <label htmlFor="audit-website-url" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
                         Website URL
                       </label>
                       <input
+                        id="audit-website-url"
+                        autoComplete="url"
+                        name="website"
                         type="text"
                         required
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         placeholder="e.g. yourcompany.com"
+                        aria-label="Website URL"
                         className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]"
                       />
                     </div>
@@ -185,20 +215,39 @@ export default function AuditQuoteWidget({
                           className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]"
                         />
                       </div>
+                    ) : isAiAudit ? (
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                          Main Competitors <span className="text-slate-400 font-normal lowercase">(optional)</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={targetKeywords}
+                          onChange={(e) => setTargetKeywords(e.target.value)}
+                          placeholder="e.g. competitor1.com, competitor2.com"
+                          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]"
+                        />
+                      </div>
                     ) : (
                       <div>
                         <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                          Monthly Growth Budget
+                          {isPpcAudit ? "Monthly Ad Spend" : "Monthly Growth Budget"}{" "}
+                          {isPpcAudit && <span className="text-slate-400 font-normal lowercase">(optional)</span>}
                         </label>
                         <select
+                          id="audit-growth-budget"
+                          name="growthBudget"
+                          aria-label={isPpcAudit ? "Monthly Ad Spend" : "Monthly Growth Budget"}
+                          autoComplete="off"
                           value={monthlySpend}
                           onChange={(e) => setMonthlySpend(e.target.value)}
                           className="w-full rounded-xl border border-white/15 bg-[#16213a] px-4 py-3 text-sm text-white outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]"
                         >
-                          <option value="$1k - $2k">$1,000 - $2,500 / mo</option>
-                          <option value="$2k - $5k">$2,500 - $5,000 / mo</option>
-                          <option value="$5k - $10k">$5,000 - $10,000 / mo</option>
-                          <option value="$10k+">$10,000+ / mo (Enterprise)</option>
+                          <option value="under-$2k">Under $2,000 / mo</option>
+                          <option value="$2k-$5k">$2,000 - $5,000 / mo</option>
+                          <option value="$5k-$10k">$5,000 - $10,000 / mo</option>
+                          <option value="$10k-$25k">$10,000 - $25,000 / mo</option>
+                          <option value="$25k+">$25,000+ / mo (Scale)</option>
                         </select>
                       </div>
                     )}

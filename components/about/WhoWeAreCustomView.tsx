@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { slugifyHeading as slugify } from "@/lib/slugify";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,59 +31,44 @@ export default function WhoWeAreCustomView() {
   // 1. Team Members (from image)
   const teamMembers = [
     {
-      name: "Sajan Singh",
-      role: "SEO Lead",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      name: "Garvet Sharma",
+      role: "CEO & Founder",
+      image: "/team/Ceo-Founder.webp",
     },
     {
-      name: "Jaspreet Singh",
-      role: "Senior SEO Specialist",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+      name: "Pooja Verma",
+      role: "Sr. Marketing Expert",
+      image: "/team/Sr. Marketing  Expert.webp",
+    },
+    {
+      name: "Muskan Sharma",
+      role: "Social Media Manager",
+      image: "/team/Social-Media-Manager.webp",
+    },
+    {
+      name: "Lakshay Dua",
+      role: "Video Editor",
+      image: "/team/video-editor.webp",
+    },
+    {
+      name: "Ketan Sharma",
+      role: "React Native Developer",
+      image: "/team/ReactNative.webp",
     },
     {
       name: "Harjot Kaur",
       role: "Operations Manager",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80&fm=webp",
     },
     {
       name: "Tripta Sharma",
       role: "Link Outreach Lead",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80&fm=webp",
     },
     {
       name: "Gurpreet Singh",
       role: "Content Marketing Strategist",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Simranjeet Kaur",
-      role: "Digital PR Manager",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Harman Singh",
-      role: "Technical SEO Expert",
-      image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Aman",
-      role: "PPC & Performance Lead",
-      image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Karan Bedi",
-      role: "Data & Analytics Architect",
-      image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Upasana",
-      role: "AEO & AI Specialist",
-      image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-    },
-    {
-      name: "Poonam Gupta",
-      role: "Client Success Director",
-      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80&fm=webp",
     },
   ];
 
@@ -91,29 +78,29 @@ export default function WhoWeAreCustomView() {
       title: "Mahi Bagga",
       company: "Real Estate & Commercial Growth",
       testimonial: "IGR Digital scaled our organic inbound calls by over 340% within 6 months. Their technical approach is unmatched.",
-      authorImage: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
-      videoThumb: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+      authorImage: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80&fm=webp",
+      videoThumb: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80&fm=webp",
     },
     {
       title: "Dylan Dalya",
       company: "E-Commerce & DTC Store",
       testimonial: "They resolved duplicate collection URLs on our Shopify store and doubled our monthly organic checkout revenue.",
-      authorImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80",
-      videoThumb: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=600&q=80",
+      authorImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80&fm=webp",
+      videoThumb: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=600&q=80&fm=webp",
     },
     {
       title: "Shiaan Kapoor",
       company: "B2B SaaS & Tech",
       testimonial: "Their white-hat editorial backlinks propelled our core product keywords straight into page 1 rankings across North America.",
-      authorImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
-      videoThumb: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+      authorImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80&fm=webp",
+      videoThumb: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80&fm=webp",
     },
     {
       title: "Rose Laing",
       company: "Healthcare & Local Network",
       testimonial: "Dominating the local 3-pack across 12 clinic branches was a gamechanger. Patient inquiries are up consistently.",
-      authorImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80",
-      videoThumb: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+      authorImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80&fm=webp",
+      videoThumb: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80&fm=webp",
     },
   ];
 
@@ -126,8 +113,11 @@ export default function WhoWeAreCustomView() {
         {/* Full-width Wide Team Banner Photo */}
         <div className="relative h-[360px] sm:h-[460px] lg:h-[520px] w-full overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=85"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80&fm=webp"
             alt="IGR Digital Team Group"
+            width={1600}
+            height={600}
+            loading="eager"
             className="h-full w-full object-cover object-center filter brightness-[0.65] contrast-[1.1]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1222] via-[#0A1222]/40 to-transparent" />
@@ -146,7 +136,7 @@ export default function WhoWeAreCustomView() {
               </div>
             </div>
 
-            <h1 className="max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white drop-shadow-md">
+            <h1 id="about-hero" className="max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white drop-shadow-md">
               Helping Small & Mid Size Businesses With{" "}
               <span className="text-[#F97316] font-black">
                 Modern Digital Marketing Solutions
@@ -165,7 +155,7 @@ export default function WhoWeAreCustomView() {
             {/* Left 8 Cols: About Us Copy + Metric Pairs */}
             <div className="lg:col-span-8 space-y-8">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">
+                <h2 id="about-us" className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">
                   About Us
                 </h2>
                 <div className="h-1 w-12 bg-blue-600 rounded-full mt-2" />
@@ -184,7 +174,8 @@ export default function WhoWeAreCustomView() {
                     href="/contact"
                     className="inline-flex items-center gap-2 rounded-md bg-[#0066FF] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition"
                   >
-                    <span>Read More</span>
+                    <span>Contact Our Team</span>
+                    <span className="sr-only"> to discuss custom digital marketing solutions</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -228,7 +219,9 @@ export default function WhoWeAreCustomView() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="text-2xl sm:text-3xl font-black text-[#111827]">18,500</div>
+                  <div className="text-2xl sm:text-3xl font-black text-[#111827]">
+                    <AnimatedCounter value="500+" />
+                  </div>
                   <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
                     Projects Delivered
                   </div>
@@ -239,7 +232,9 @@ export default function WhoWeAreCustomView() {
             {/* Right 4 Cols: Stacked High-Impact Cards (With Orange Bottom Box) */}
             <div className="lg:col-span-4 space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-[#F9FAFB] p-6 text-center">
-                <div className="text-3xl font-black text-[#111827]">1,42,832</div>
+                <div className="text-3xl font-black text-[#111827]">
+                  <AnimatedCounter value="142,832" />
+                </div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">
                   KEYWORDS RANKED
                 </div>
@@ -247,7 +242,9 @@ export default function WhoWeAreCustomView() {
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-[#F9FAFB] p-6 text-center">
-                <div className="text-3xl font-black text-[#111827]">1M+</div>
+                <div className="text-3xl font-black text-[#111827]">
+                  <AnimatedCounter value="1M+" />
+                </div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">
                   ACTIVE LEADS GENERATED
                 </div>
@@ -255,7 +252,9 @@ export default function WhoWeAreCustomView() {
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-[#F9FAFB] p-6 text-center">
-                <div className="text-3xl font-black text-[#111827]">1000+</div>
+                <div className="text-3xl font-black text-[#111827]">
+                  <AnimatedCounter value="1,000+" />
+                </div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-1">
                   HAPPY ACTIVE CLIENTS
                 </div>
@@ -286,7 +285,7 @@ export default function WhoWeAreCustomView() {
             {/* Vision */}
             <div className="rounded-2xl bg-white p-8 border border-slate-200 text-center shadow-xs flex flex-col items-center">
               <div className="mb-4 text-3xl">💡</div>
-              <h3 className="text-xl font-extrabold text-[#111827]">Vision</h3>
+              <h3 id="vision" className="text-xl font-extrabold text-[#111827]">Vision</h3>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 To redefine organic search excellence by building sustainable search equity that protects our partners from algorithm volatility and drives undisputed category leadership.
               </p>
@@ -295,7 +294,7 @@ export default function WhoWeAreCustomView() {
             {/* Mission */}
             <div className="rounded-2xl bg-white p-8 border border-slate-200 text-center shadow-xs flex flex-col items-center">
               <div className="mb-4 text-3xl">🎯</div>
-              <h3 className="text-xl font-extrabold text-[#111827]">Mission</h3>
+              <h3 id="mission" className="text-xl font-extrabold text-[#111827]">Mission</h3>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 To empower forward-thinking brands with transparent, data-engineered digital marketing solutions that maximize organic visibility, customer acquisition, and commercial ROI.
               </p>
@@ -304,7 +303,7 @@ export default function WhoWeAreCustomView() {
             {/* Values */}
             <div className="rounded-2xl bg-white p-8 border border-slate-200 text-center shadow-xs flex flex-col items-center">
               <div className="mb-4 text-3xl">🏆</div>
-              <h3 className="text-xl font-extrabold text-[#111827]">Values</h3>
+              <h3 id="values" className="text-xl font-extrabold text-[#111827]">Values</h3>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 100% white-hat integrity, measurable execution, radical accountability, and genuine client partnership over short-term vanity metrics.
               </p>
@@ -319,7 +318,7 @@ export default function WhoWeAreCustomView() {
       <section className="py-16 sm:py-20 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">
+            <h2 id="happy-clients" className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">
               Glimpse of Our Happy Clients!
             </h2>
             <div className="h-1 w-14 bg-blue-600 rounded-full mx-auto mt-2" />
@@ -337,6 +336,10 @@ export default function WhoWeAreCustomView() {
                     <img
                       src={video.videoThumb}
                       alt={video.title}
+                      width={600}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
@@ -358,6 +361,10 @@ export default function WhoWeAreCustomView() {
                     <img
                       src={video.authorImage}
                       alt={video.title}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
                       className="h-16 w-16 rounded-full object-cover border-2 border-white shadow-sm mb-2"
                     />
                     <div className="font-extrabold text-slate-900 text-base leading-tight">
@@ -388,7 +395,7 @@ export default function WhoWeAreCustomView() {
           ========================================================================= */}
       <section className="py-12 bg-[#FAF9F6] border-y border-slate-200">
         <div className="mx-auto max-w-5xl px-4 text-center">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mb-8">
+          <h3 id="thousands-of-reviews-build-trust-and-confidence" className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mb-8">
             Thousands of Reviews Build Trust and Confidence
           </h3>
 
@@ -470,11 +477,7 @@ export default function WhoWeAreCustomView() {
           </p>
 
           <div className="mt-8 relative overflow-hidden rounded-2xl border-4 border-white shadow-2xl aspect-video bg-slate-900 group">
-            <img
-              src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=85"
-              alt="IGR Digital Workplace"
-              className="h-full w-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-            />
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80&fm=webp" alt="IGR Digital Workplace" width={1200} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
               <button
                 onClick={() => setActiveVideoModal("Workplace Tour")}
@@ -499,8 +502,12 @@ export default function WhoWeAreCustomView() {
               <div className="md:col-span-4 flex justify-center">
                 <div className="relative h-56 w-56 sm:h-64 sm:w-64 rounded-2xl overflow-hidden border-4 border-slate-100 shadow-md">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85"
-                    alt="Govind Swami - Founder & CEO"
+                    src="/team/Ceo-Founder.webp"
+                    alt="Garvet Sharma - Founder & CEO"
+                    width={400}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -513,13 +520,13 @@ export default function WhoWeAreCustomView() {
                     Executive Leadership
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] mt-1">
-                    Govind Swami [ Founder & CEO ]
+                    Garvet Sharma [ Founder & CEO ]
                   </h3>
                 </div>
 
                 <div className="text-sm sm:text-[14.5px] leading-relaxed text-slate-600 space-y-3">
                   <p>
-                    Govind Swami has served as a pivotal force in search intelligence and digital business transformation for over a decade. His leadership has scaled IGR Digital from a specialized engineering team into an acclaimed global agency trusted by high-growth startups and established industry leaders.
+                    Garvet Sharma has served as a pivotal force in search intelligence and digital business transformation for over a decade. His leadership has scaled IGR Digital from a specialized engineering team into an acclaimed global agency trusted by high-growth startups and established industry leaders.
                   </p>
                   <p>
                     Under his direction, IGR Digital maintains a strict zero-shortcuts standard, combining algorithmic search intelligence, software architecture, and commercial conversion focus to deliver undeniable market leadership for every partner.
@@ -553,6 +560,10 @@ export default function WhoWeAreCustomView() {
                   <img
                     src={member.image}
                     alt={member.name}
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -573,7 +584,7 @@ export default function WhoWeAreCustomView() {
           ========================================================================= */}
       <section className="py-16 sm:py-20 bg-[#FAF9F6] border-t border-slate-200">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight mb-12">
+          <h2 id="industry-recognition" className="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight mb-12">
             Industry Recognition
           </h2>
 
@@ -581,13 +592,9 @@ export default function WhoWeAreCustomView() {
             {/* Recognition 1 */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col items-center">
               <div className="h-44 w-full rounded-xl overflow-hidden bg-slate-900 mb-4">
-                <img
-                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
-                  alt="Vogue Awards"
-                  className="h-full w-full object-cover"
-                />
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80&fm=webp" alt="Global Search Excellence Awards Trophy" width={400} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </div>
-              <h4 className="font-bold text-base text-[#111827]">Global Search Excellence Awards</h4>
+              <h4 id="global-search-excellence-awards" className="font-bold text-base text-[#111827]">Global Search Excellence Awards</h4>
               <p className="text-xs text-slate-500 mt-1">Recognized for top campaign performance and ROI</p>
             </div>
 
@@ -599,7 +606,7 @@ export default function WhoWeAreCustomView() {
                   <div className="text-xs tracking-wider text-slate-400 mt-1 uppercase">Agency Council Member</div>
                 </div>
               </div>
-              <h4 className="font-bold text-base text-white">Forbes Agency Council</h4>
+              <h4 id="forbes-agency-council" className="font-bold text-base text-white">Forbes Agency Council</h4>
               <p className="text-xs text-slate-400 mt-1">Executive industry authority & editorial contributor</p>
             </div>
           </div>
@@ -625,7 +632,7 @@ export default function WhoWeAreCustomView() {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              <span>Over 18,500+ Projects</span>
+              <span>Over 500+ Projects</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />

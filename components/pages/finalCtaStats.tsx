@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, PhoneCall, Sparkles } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 export interface FinalCtaProps {
   eyebrow?: string;
@@ -27,13 +29,13 @@ export default function FinalCtaFooterStats({
   headline = "Stop Guessing. Start Scaling with Predictable Digital Revenue.",
   subheadline = "Partner with data-driven growth engineers who care about your bottom-line profits as much as you do.",
   primaryCtaText = "Request Free Strategy Audit",
-  primaryCtaHref = "https://wa.me/919876543210",
+  primaryCtaHref = "https://wa.me/919772925270",
   secondaryCtaText = "Book a 1-on-1 Consultation",
-  secondaryCtaHref = "https://wa.me/919876543210",
+  secondaryCtaHref = "https://wa.me/919772925270",
   stats = DEFAULT_STATS,
 }: FinalCtaProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-[#f1f5f9] py-14 sm:py-18 lg:py-24 text-slate-900">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-[#f1f5f9] py-12 sm:py-14 lg:py-16 text-slate-900">
       {/* Background Decorative Glows */}
       <div className="pointer-events-none absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-[#4285F4]/10 blur-[140px]" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#34A853]/10 blur-[140px]" />
@@ -46,7 +48,7 @@ export default function FinalCtaFooterStats({
             {eyebrow}
           </div>
 
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0B1120] sm:text-5xl md:text-6xl">
+          <h2 id="start-scaling-predictable-revenue" className="text-3xl font-extrabold leading-tight tracking-tight text-[#0B1120] sm:text-5xl md:text-6xl">
             {headline}
           </h2>
 
@@ -91,6 +93,9 @@ export default function FinalCtaFooterStats({
               <CheckCircle2 className="h-4 w-4 text-[#34A853]" />
               Transparent ROI Dashboards
             </span>
+            <span className="flex items-center gap-1.5 font-medium text-slate-500">
+              Updated: <time dateTime={siteConfig.lastUpdatedDateOnly}>{siteConfig.lastUpdatedText}</time>
+            </span>
           </div>
         </div>
 
@@ -100,7 +105,7 @@ export default function FinalCtaFooterStats({
             {stats.map((stat, i) => (
               <div key={i} className="text-center">
                 <div className="text-4xl font-extrabold tracking-tight text-[#0B1120] sm:text-5xl lg:text-6xl">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} />
                 </div>
                 <div className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-500 sm:text-sm">
                   {stat.label}

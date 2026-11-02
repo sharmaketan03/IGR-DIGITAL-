@@ -130,7 +130,7 @@ export default function TabbedFeatureShowcase({
               {eyebrow}
             </span>
           )}
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[42px] leading-tight">
+          <h2 id="revenue-blueprint" className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[42px] leading-tight">
             {title} <span className="text-blue-600">{highlightText}</span>
           </h2>
           {description && (
@@ -239,7 +239,7 @@ export default function TabbedFeatureShowcase({
                 </span>
               )}
 
-              <h3 className="mt-3.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl leading-snug">
+              <h3 id="tailored-growth-blueprints" className="mt-3.5 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl leading-snug">
                 {activeTab.title}
               </h3>
 

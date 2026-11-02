@@ -120,9 +120,9 @@ export default function LocationsHubPage() {
         title="Ready to Capture High-Intent Traffic in 10+ International Markets?"
         description="Our international strategists combine localized SERP intelligence, multilingual keyword research, and localized conversion tracking."
         primaryCtaText="Get a Global Strategy Plan"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="Chat on WhatsApp"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* Regional Directory Section */}
@@ -214,9 +214,9 @@ export default function LocationsHubPage() {
         title="Expanding Into the US, UK, Europe, Australia, or UAE?"
         description="We align time zones, currency telemetry, and commercial search algorithms to make your market expansion profitable from month 1."
         primaryCtaText="Schedule Market Entry Call"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="WhatsApp Us Direct"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* Global Services Grid */}

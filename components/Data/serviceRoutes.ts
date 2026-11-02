@@ -53,27 +53,32 @@ export const SERVICE_ROUTES: Record<string, ServiceRouteConfig> = {
   },
   "local-seo": {
     slug: "local-seo",
-    cleanUrl: "/local-seo-services/",
+    cleanUrl: "/services/seo/local-seo/",
     label: "Local SEO",
   },
   "enterprise-seo": {
     slug: "enterprise-seo",
-    cleanUrl: "/enterprise-seo-services/",
+    cleanUrl: "/services/seo/enterprise-seo/",
     label: "Enterprise SEO",
   },
   "on-page-seo": {
     slug: "on-page-seo",
-    cleanUrl: "/on-page-seo-services/",
+    cleanUrl: "/services/seo/on-page-seo/",
     label: "On-Page SEO",
   },
   "technical-audit": {
     slug: "technical-audit",
-    cleanUrl: "/technical-audit-services/",
-    label: "Technical Audit",
+    cleanUrl: "/services/seo/technical-seo/",
+    label: "Technical SEO Services",
   },
   "consultancy": {
     slug: "consultancy",
-    cleanUrl: "/seo-consultancy-services/",
+    cleanUrl: "/services/seo-consulting/",
+    label: "SEO Consultancy",
+  },
+  "seo-consulting": {
+    slug: "seo-consulting",
+    cleanUrl: "/services/seo-consulting/",
     label: "SEO Consultancy",
   },
   "free-audit": {
@@ -83,7 +88,12 @@ export const SERVICE_ROUTES: Record<string, ServiceRouteConfig> = {
   },
   "ai-seo": {
     slug: "ai-seo",
-    cleanUrl: "/ai-seo-services/",
+    cleanUrl: "/services/ai-search/",
+    label: "AI SEO Optimization",
+  },
+  "ai-search": {
+    slug: "ai-search",
+    cleanUrl: "/services/ai-search/",
     label: "AI SEO Optimization",
   },
   "aeo": {
@@ -93,22 +103,22 @@ export const SERVICE_ROUTES: Record<string, ServiceRouteConfig> = {
   },
   "ppc": {
     slug: "ppc",
-    cleanUrl: "/ppc-advertising-services/",
+    cleanUrl: "/services/ppc-advertising/",
     label: "PPC Advertising",
   },
   "google-ads": {
     slug: "google-ads",
-    cleanUrl: "/google-ads-services/",
+    cleanUrl: "/services/ppc/google-ads/",
     label: "Google Ads (PPC)",
   },
   "meta-ads": {
     slug: "meta-ads",
-    cleanUrl: "/meta-ads-services/",
+    cleanUrl: "/services/ppc/meta-ads/",
     label: "Meta Ads",
   },
   "linkedin-ads": {
     slug: "linkedin-ads",
-    cleanUrl: "/linkedin-ads-services/",
+    cleanUrl: "/services/ppc/linkedin-ads/",
     label: "LinkedIn Ads",
   },
   "content-marketing": {

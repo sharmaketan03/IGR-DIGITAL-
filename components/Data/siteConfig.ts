@@ -17,9 +17,9 @@ export const siteConfig = {
   tagline: "Award-Winning Digital Growth Partner",
   topBar: {
     badgeText: "Integrated Growth Results",
-    email: "hello@igrdigital.com",
-    phone: "+91 98765 43210",
-    whatsappHref: "https://wa.me/919876543210",
+    email: "igrdigital15@gmail.com",
+    phone: "+91 97729 25270",
+    whatsappHref: "https://wa.me/919772925270",
   },
   ctas: {
     secondary: { label: "Hire Us", href: "/hire-us" },
@@ -92,18 +92,17 @@ export const navItems: NavItem[] = [
           icon: Search,
           links: [
             { label: "Custom SEO", href: "/custom-seo-services/", featured: true },
-            { label: "Local SEO", href: "/local-seo-services/" },
-            { label: "Enterprise SEO", href: "/enterprise-seo-services/" },
-            { label: "On-Page SEO", href: "/on-page-seo-services/" },
+            { label: "Local SEO", href: "/services/seo/local-seo/" },
+            { label: "Enterprise SEO", href: "/services/seo/enterprise-seo/" },
+            { label: "On-Page SEO", href: "/services/seo/on-page-seo/" },
           ],
         },
         {
           title: "Consulting",
           icon: MessageSquare,
           links: [
-            { label: "SEO Consultancy", href: "/seo-consultancy-services/" },
-            { label: "Free Website Audit", href: "/free-website-audit-services/" },
-            { label: "Technical Audit", href: "/technical-audit-services/" },
+            { label: "SEO Consultancy", href: "/services/seo-consulting/" },
+            { label: "Technical Audit", href: "/services/seo/technical-seo/" },
           ],
         },
         {
@@ -142,19 +141,19 @@ export const navItems: NavItem[] = [
           title: "Paid Media & PPC",
           icon: Sparkles,
           links: [
-            { label: "PPC Advertising", href: "/ppc-advertising-services/", featured: true },
-            { label: "Google Ads (PPC)", href: "/google-ads-services/" },
-            { label: "Meta Ads", href: "/meta-ads-services/" },
-            { label: "LinkedIn Ads", href: "/linkedin-ads-services/" },
+            { label: "PPC Advertising", href: "/services/ppc-advertising/", featured: true },
+            { label: "Google Ads (PPC)", href: "/services/ppc/google-ads/" },
+            { label: "Meta Ads", href: "/services/ppc/meta-ads/" },
+            { label: "LinkedIn Ads", href: "/services/ppc/linkedin-ads/" },
           ],
         },
         {
           title: "AI & Search Innovation",
           icon: Cpu,
           links: [
-            { label: "AI SEO Optimization", href: "/ai-seo-services/", featured: true },
+            { label: "AI SEO Optimization", href: "/services/ai-search/", featured: true },
             { label: "Answer Engine (AEO)", href: "/aeo-services/" },
-            { label: "Technical SEO Audit", href: "/technical-audit-services/" },
+            { label: "Technical SEO Audit", href: "/services/seo/technical-seo/" },
           ],
         },
         {

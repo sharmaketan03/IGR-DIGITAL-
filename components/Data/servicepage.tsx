@@ -122,7 +122,7 @@ export type ServiceGridItem = {
     links: [
       {
         title: "SEO Consultancy",
-        href: "/services/consultancy",
+        href: "/services/seo-consulting/",
       },
       {
         title: "Free Website Audit",

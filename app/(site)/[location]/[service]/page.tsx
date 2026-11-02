@@ -18,7 +18,19 @@ interface LocationServicePageProps {
 }
 
 export async function generateStaticParams() {
-  return [];
+  const params: { location: string; service: string }[] = [];
+  const services = Object.values(CORE_SERVICES);
+  for (const country of TARGET_COUNTRIES) {
+    for (const service of services) {
+      params.push({ location: country.slug, service: service.slug });
+    }
+    for (const city of country.cities) {
+      for (const service of services) {
+        params.push({ location: city.slug, service: service.slug });
+      }
+    }
+  }
+  return params;
 }
 
 // Generate metadata for location + service combinations

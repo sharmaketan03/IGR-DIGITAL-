@@ -16,6 +16,8 @@ headline?: string;
 headlineHighlight?: string;
 description?: string;
 logoHeading?: string;
+buttonLabel?: string;
+buttonHref?: string;
 };
 };
 
@@ -57,21 +59,21 @@ name: "UK Hair Transplant Clinics",
 logo: "/trustedLogos/uk-hair-transplant-clinics.webp",
 },
 {
-name: "Excellent Publicity",
+name: "Siemens Energy",
 logo: "/trustedLogos/siemens-energy.webp",
 },
 {
-name: "UK Hair Transplant Clinics",
+name: "Headmasters",
 logo: "/trustedLogos/Headmasters.webp",
 },
 
 {
-name: "UK Hair Transplant Clinics",
+name: "Unify Healthcare Services",
 logo: "/trustedLogos/unify-healthcare-services.webp",
 },
 
 {
-name: "UK Hair Transplant Clinics",
+name: "Royez",
 logo: "/trustedLogos/royez.webp",
 },
 ];
@@ -96,7 +98,7 @@ return ( <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:p
 
       {/* Heading */}
 
-      <h2
+      <h2 id="trusted-by-brands"
         className="
           font-sans
           text-4xl
@@ -245,7 +247,7 @@ return ( <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:p
     <div className="mt-10 flex justify-center sm:mt-12">
 
       <a
-        href="#case-studies"
+        href={trustedbrands?.buttonHref || "#case-studies"}
         className="
           group
           inline-flex
@@ -266,7 +268,7 @@ return ( <section className="relative w-full overflow-hidden py-16 sm:py-20 lg:p
           active:scale-[0.98]
         "
       >
-        Explore our work
+        {trustedbrands?.buttonLabel || "Explore our work"}
 
         <ArrowUpRight
           size={17}

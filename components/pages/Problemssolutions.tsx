@@ -1,3 +1,4 @@
+import { slugifyHeading } from '@/lib/slugify';
 import Link from "next/link";
 import type { ElementType } from "react";
 import {
@@ -59,7 +60,7 @@ export default function ProblemsSolutions({
   } = content;
 
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28">
+    <section className="bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
         {/* =================================================
@@ -73,7 +74,7 @@ export default function ProblemsSolutions({
               {eyebrow}
             </p>
 
-            <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h2 id="problems-solutions" className="mt-4 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {headline}
             </h2>
 
@@ -128,7 +129,7 @@ export default function ProblemsSolutions({
                           <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
                             The Problem
                           </p>
-                          <h3 className="mt-1 text-base font-bold text-slate-900 sm:text-lg leading-snug">
+                          <h3 id={`problem-${slugifyHeading(item.problem)}`} className="mt-1 text-base font-bold text-slate-900 sm:text-lg leading-snug">
                             {item.problem}
                           </h3>
                         </div>
@@ -175,7 +176,7 @@ export default function ProblemsSolutions({
                         href={item.href}
                         className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 transition hover:text-blue-700"
                       >
-                        <span>Explore solution</span>
+                        <span>Explore solution<span className="sr-only"> for {item.solutionTitle}</span></span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     ) : null}

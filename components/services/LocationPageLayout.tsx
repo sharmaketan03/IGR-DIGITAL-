@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { submitToFormSubmit } from "@/lib/formSubmission";
 import {
   TrendingUp,
   Target,
@@ -57,6 +58,41 @@ export default function LocationPageLayout({
   const locationName = city ? `${city.name}, ${country.shortName}` : country.name;
   const isServicePage = !!service;
   const currentService = service || CORE_SERVICES["seo"];
+
+  const [auditUrl, setAuditUrl] = useState("");
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [auditSubmitted, setAuditSubmitted] = useState(false);
+  const [auditMessage, setAuditMessage] = useState("");
+
+  const handleHeroAuditSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!auditUrl.trim() || auditLoading) return;
+
+    setAuditLoading(true);
+    setAuditMessage("");
+
+    try {
+      const res = await submitToFormSubmit({
+        subject: `Location Hero Audit Request — ${locationName} (${auditUrl.trim()})`,
+        data: {
+          "Website URL": auditUrl.trim(),
+          Location: locationName,
+          Service: isServicePage ? service?.name : "General Digital Marketing",
+        },
+      });
+
+      if (res.success) {
+        setAuditSubmitted(true);
+        setAuditUrl("");
+      } else {
+        setAuditMessage(res.message);
+      }
+    } catch {
+      setAuditMessage("Failed to submit audit request. Please try again.");
+    } finally {
+      setAuditLoading(false);
+    }
+  };
 
   // Page specific titles and headlines
   const pageTitle = isServicePage
@@ -211,23 +247,37 @@ export default function LocationPageLayout({
               </p>
 
               {/* Consultation / Audit Form */}
-              <form
-                onSubmit={(e) => e.preventDefault()}
-                className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-              >
-                <input
-                  type="text"
-                  placeholder="Enter your website URL (e.g. company.com)"
-                  className="h-12 w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-2 focus:ring-blue-100 shadow-sm"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0B1120] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[#1e293b]"
+              {auditSubmitted ? (
+                <div className="mt-8 rounded-xl border border-emerald-500/30 bg-emerald-50 p-4 text-emerald-800 text-sm font-medium">
+                  ✓ Free Audit request received for {locationName}! Our team will inspect your website and get in touch shortly.
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleHeroAuditSubmit}
+                  className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
                 >
-                  <span>Request Free Audit</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </form>
+                  <input
+                    type="text"
+                    required
+                    name="websiteUrl"
+                    value={auditUrl}
+                    onChange={(e) => setAuditUrl(e.target.value)}
+                    placeholder="Enter your website URL (e.g. company.com)"
+                    className="h-12 w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-[#4285F4] focus:ring-2 focus:ring-blue-100 shadow-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={auditLoading}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0B1120] px-6 text-sm font-bold text-white shadow-md transition hover:bg-[#1e293b] disabled:opacity-70"
+                  >
+                    <span>{auditLoading ? "Sending..." : "Request Free Audit"}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </form>
+              )}
+              {auditMessage && (
+                <p className="mt-2 text-xs text-rose-600 font-medium">{auditMessage}</p>
+              )}
 
 
               {/* Trust Badges */}
@@ -416,9 +466,9 @@ export default function LocationPageLayout({
         title={`Accelerate Inbound Pipeline & Keyword Dominance in ${locationName}`}
         description={`Our global marketing architects craft high-ROI search campaigns, authoritative PR, and high-converting acquisition funnels tailored for businesses in ${locationName}.`}
         primaryCtaText="Claim Free Market Audit"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="WhatsApp Direct"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* 6. Deliverables Matrix / Granular Scope Tabs (2nd Image Reference) */}
@@ -474,9 +524,9 @@ export default function LocationPageLayout({
         title={`Ready to Build Sustainable Market Authority in ${locationName}?`}
         description={`Our global marketing architects craft high-ROI search campaigns, authoritative PR, and high-converting acquisition funnels tailored for businesses in ${locationName}.`}
         primaryCtaText="Get a Free Consultation"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="Chat on WhatsApp"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
       />
 
       {/* 12. Comparison Table (Us vs Other Agencies vs In-House) */}
@@ -508,7 +558,7 @@ export default function LocationPageLayout({
               tabName: "Market Leader",
               title: `Expanded Commercial Inbound Inquiries by 340% for ${locationName} Brand`,
               description: `A data-backed organic search campaign designed specifically around high-value local commercial intent and geo-targeted competitor displacement in ${locationName}.`,
-              image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+              image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80&fm=webp",
               imageAlt: `Growth campaign analytics for ${locationName}`,
               icon: "trending-up",
               color: "blue",
@@ -530,7 +580,7 @@ export default function LocationPageLayout({
               tabName: "Multi-Location",
               title: `Captured Top 3 Rankings Across 18 Regional Suburbs & Business Corridors`,
               description: `Consolidated directory citations, schema markups, and hyper-targeted geo-landing pages that systematically outranked national directory aggregators.`,
-              image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+              image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80&fm=webp",
               imageAlt: "Multi location analytics dashboard",
               icon: "map-pin",
               color: "green",
@@ -561,35 +611,35 @@ export default function LocationPageLayout({
             eyebrow: "Regional Growth Director",
             title: `Navigating the ${locationName} competitive landscape.`,
             description: `Analyzing market density and buyer psychology across ${country.name} to capture untapped commercial search share.`,
-            image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80",
+            image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80&fm=webp",
             className: "lg:col-span-5 lg:row-span-2 min-h-[560px]",
           },
           {
             eyebrow: "Technical Architecture",
             title: "Code-level performance & schema.",
             description: "Implementing JSON-LD schemas and sub-second Core Web Vitals that win trust with Google.",
-            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80&fm=webp",
             className: "lg:col-span-3 min-h-[270px]",
           },
           {
             eyebrow: "Editorial Authority",
             title: "Securing tier-1 regional press.",
             description: `Placing your brand in reputable national and local publications across ${country.shortName}.`,
-            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+            image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80&fm=webp",
             className: "lg:col-span-4 min-h-[270px]",
           },
           {
             eyebrow: "Conversion Engineering",
             title: "Turning visitors into booked clients.",
             description: "Landing page CRO, lead routing, and CAPI telemetry tracking actual business revenue.",
-            image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80",
+            image: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80&fm=webp",
             className: "lg:col-span-4 min-h-[270px]",
           },
           {
             eyebrow: "Strategic Partnership",
             title: "Always in sync with your team.",
             description: `Direct Slack access and video sprint reviews timed perfectly for your timezone in ${country.name}.`,
-            image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+            image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80&fm=webp",
             className: "lg:col-span-3 min-h-[270px]",
           },
         ]}
@@ -616,9 +666,9 @@ export default function LocationPageLayout({
         headline={`Ready to Dominate Search & Scaled Acquisition in ${locationName}?`}
         subheadline={`Schedule a 1-on-1 strategy call with our senior growth directors. We will analyze your competitive gap in ${locationName} and provide a custom growth roadmap.`}
         primaryCtaText="Request Free Growth Blueprint"
-        primaryCtaHref="https://wa.me/919876543210"
+        primaryCtaHref="https://wa.me/919772925270"
         secondaryCtaText="Book a 1-on-1 Consultation"
-        secondaryCtaHref="https://wa.me/919876543210"
+        secondaryCtaHref="https://wa.me/919772925270"
         stats={digitalMarketingServiceData.finalCta?.stats}
       />
     </div>
