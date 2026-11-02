@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header/page";
 import GlobalFooter from "@/components/Footer/page";
 import { Poppins } from "next/font/google";
-import { GA_ID } from "@/lib/site-config";
+import { GA_ID, GOOGLE_SITE_VERIFICATION } from "@/lib/site-config";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   },
   description:
     "IGR Digital is an SEO and digital marketing agency offering SEO, AI search, PPC and content. Get a free SEO audit and a clear growth plan.",
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
+  },
   archives: ["/sitemap.xml"],
 };
 

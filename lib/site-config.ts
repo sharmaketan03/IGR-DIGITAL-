@@ -6,6 +6,9 @@
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-5MW217YYEX";
 
+// NOTE: the same value in the format "google-site-verification=<token>" is the DNS TXT record format. If Search Console rejects the meta tag, the owner should either add the TXT record in DNS, or copy the exact HTML tag from Search Console.
+export const GOOGLE_SITE_VERIFICATION = "XBoaToCeuBMCnFQvm4tNv-73JUqua0hoI8fTSNMdTTo";
+
 export const siteConfig = {
   name: "IGR Digital",
   legalName: "IGR Digital Marketing Agency",
