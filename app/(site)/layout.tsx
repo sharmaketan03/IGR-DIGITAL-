@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header/page";
 import GlobalFooter from "@/components/Footer/page";
 import { Poppins } from "next/font/google";
-import { GA_ID, GTM_ID, GOOGLE_SITE_VERIFICATION } from "@/lib/site-config";
+import { GA_ID, GTM_ID, CLARITY_ID, GOOGLE_SITE_VERIFICATION } from "@/lib/site-config";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -90,6 +90,17 @@ export default function RootLayout({
               `}
             </Script>
           </>
+        )}
+
+        {/* Microsoft Clarity */}
+        {process.env.NODE_ENV === "production" && CLARITY_ID && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${CLARITY_ID}");`}
+          </Script>
         )}
       </body>
     </html>
