@@ -576,7 +576,7 @@ export const siteContent = {
 
       {
         label: "Resources",
-        href: "/resources",
+        href: "/blog",
       },
     ] as NavItem[],
   },

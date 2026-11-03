@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: buildUrl("/resources/"),
+      url: buildUrl("/blog/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.75,

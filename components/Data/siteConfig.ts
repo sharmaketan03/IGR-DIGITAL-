@@ -242,7 +242,7 @@ export const navItems: NavItem[] = [
   { label: "Case Studies", href: "/case-studies" },
   {
     label: "Resources",
-    href: "/resources",
+    href: "/blog",
     dropdown: [
       { label: "Knowledge Hub & Blog", href: "/blog" },
       { label: "Free Website Audit", href: "/free-website-audit-services/" },
