@@ -146,72 +146,103 @@ export default function Header() {
         </nav>
       </div>
 
+      {/* Mobile Right-Slide Drawer Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-slate-200 bg-white px-4 py-4 shadow-lg">
-          <ul className="space-y-1">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                {item.dropdown ? (
-                  <div className="block rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    {item.label}
-                  </div>
-                ) : (
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-                  >
-                    {item.label}
-                  </Link>
-                )}
-                {item.megaMenu && (
-                  <ul className="ml-3 space-y-1 border-l border-slate-100 pl-3">
-                    {item.megaMenu.columns.flatMap((col) =>
-                      col.links.map((link) => (
-                        <li key={link.href}>
-                          <Link
-                            href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-50"
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      ))
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop overlay */}
+          <div
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-300"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Right Drawer Panel */}
+          <div className="fixed inset-y-0 right-0 z-50 w-full max-w-xs sm:max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <Logo />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
+                aria-label="Close menu"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <div className="px-5 py-6 flex-1 overflow-y-auto">
+              <ul className="space-y-1.5">
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    {item.dropdown ? (
+                      <div className="block rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        {item.label}
+                      </div>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-xl px-3 py-2.5 text-[15px] font-semibold text-slate-800 hover:bg-blue-50 hover:text-[#0041CD] transition"
+                      >
+                        {item.label}
+                      </Link>
                     )}
-                  </ul>
-                )}
-                {item.dropdown && (
-                  <ul className="ml-3 space-y-1 border-l border-slate-100 pl-3">
-                    {item.dropdown.map((sub) => (
-                      <li key={sub.href}>
-                        <Link
-                          href={sub.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="block rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-50"
-                        >
-                          {sub.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 flex gap-3">
-            <Link
-              href={siteConfig.ctas.secondary.href}
-              className="flex-1 rounded-full bg-google-green px-4 py-2.5 text-center text-sm font-semibold text-white"
-            >
-              {siteConfig.ctas.secondary.label}
-            </Link>
-            <Link
-              href={siteConfig.ctas.primary.href}
-              className="flex-1 rounded-full bg-google-red px-4 py-2.5 text-center text-sm font-semibold text-white"
-            >
-              {siteConfig.ctas.primary.label}
-            </Link>
+                    {item.megaMenu && (
+                      <ul className="ml-3 space-y-1 border-l-2 border-slate-100 pl-3 my-1">
+                        {item.megaMenu.columns.flatMap((col) =>
+                          col.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                href={link.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0041CD] transition"
+                              >
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))
+                        )}
+                      </ul>
+                    )}
+                    {item.dropdown && (
+                      <ul className="ml-3 space-y-1 border-l-2 border-slate-100 pl-3 my-1">
+                        {item.dropdown.map((sub) => (
+                          <li key={sub.href}>
+                            <Link
+                              href={sub.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0041CD] transition"
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Bottom CTAs */}
+            <div className="border-t border-slate-100 bg-slate-50/70 p-5 space-y-2.5">
+              <Link
+                href={siteConfig.ctas.secondary.href}
+                onClick={() => setMobileOpen(false)}
+                className="block w-full rounded-full bg-[#02926E] py-3 text-center text-xs sm:text-sm font-bold text-white shadow-sm hover:brightness-105 transition"
+              >
+                {siteConfig.ctas.secondary.label}
+              </Link>
+              <Link
+                href={siteConfig.ctas.primary.href}
+                onClick={() => setMobileOpen(false)}
+                className="block w-full rounded-full bg-[#0041CD] py-3 text-center text-xs sm:text-sm font-bold text-white shadow-sm hover:brightness-105 transition"
+              >
+                {siteConfig.ctas.primary.label}
+              </Link>
+            </div>
           </div>
         </div>
       )}
