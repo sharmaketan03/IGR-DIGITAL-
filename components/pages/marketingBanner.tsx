@@ -15,23 +15,8 @@ export default function MarketingBanner() {
           bg-[#033B6C]
         "
       >
-        {/* Background Image & Deep Navy Overlay */}
-        <div
-          className="
-            absolute inset-0
-            bg-cover
-            bg-center
-            bg-no-repeat
-            opacity-30
-          "
-          style={{
-            backgroundImage:
-              "url('/hero/leadBanner.png')",
-          }}
-        />
-
-        {/* Deep Navy Overlay & Glow */}
-        <div className="absolute inset-0 bg-[#033B6C]/85" />
+        {/* Deep Navy Subtle Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#022A4F] via-[#033B6C] to-[#044782]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12)_0%,transparent_60%)]" />
 
         {/* Content (Full width background with max-w-7xl content container) */}

@@ -15,10 +15,9 @@ export default function Hero({ herocontent }: { herocontent: any }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink">
       {/* ===== Background video ===== */}
-      <div className="absolute inset-0 -z-10">
+      <div className="absolute inset-0 -z-10 bg-ink">
         <video
           className="h-full w-full object-cover"
-          poster="/hero/leadBanner.webp"
           autoPlay
           muted
           loop
