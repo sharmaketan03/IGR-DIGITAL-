@@ -91,11 +91,11 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="mt-8 flex flex-wrap justify-center gap-4 xl:mt-10 xl:gap-5">
+        <div className="mt-8 flex flex-wrap justify-center gap-5 xl:mt-12 xl:gap-6">
           {services.map((service) => (
             <div
               key={service.name}
-              className={`group relative flex w-full max-w-[220px] flex-col rounded-2xl bg-white p-4 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(11,17,32,0.09)] ${service.popular
+              className={`group relative flex w-full max-w-[245px] sm:max-w-[255px] lg:max-w-[250px] xl:max-w-[260px] flex-col justify-between rounded-2xl bg-white p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(11,17,32,0.09)] ${service.popular
                 ? "border-2 border-google-blue shadow-[0_12px_35px_rgba(66,133,244,0.12)]"
                 : "border border-border"
                 }`}
@@ -110,7 +110,7 @@ export default function Pricing() {
 
               {/* Accent Icon */}
               <div
-                className={`mb-4 flex h-9 w-9 items-center justify-center rounded-lg ${service.soft}`}
+                className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${service.soft}`}
               >
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${service.accent}`}
@@ -129,7 +129,7 @@ export default function Pricing() {
                 </p>
 
                 <div className="mt-0.5 flex items-baseline gap-1">
-                  <span className="text-[25px] font-bold leading-none text-ink">
+                  <span className="text-[28px] font-bold leading-none text-ink">
                     {service.usd}
                   </span>
 
@@ -148,18 +148,18 @@ export default function Pricing() {
               </div>
 
               {/* Description */}
-              <p className="mt-3 min-h-[60px] flex-1 text-[11px] leading-[1.45] text-muted">
+              <p className="mt-3 min-h-[64px] flex-1 text-xs leading-relaxed text-muted">
                 {service.description}
               </p>
 
               {/* Divider */}
-              <div className="my-3 h-px bg-border" />
+              <div className="my-4 h-px bg-border" />
 
               {/* Buttons */}
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <a
                   href="/pricing"
-                  className={`flex w-full items-center justify-center gap-1 rounded-lg px-2.5 py-2 text-[10px] font-semibold transition-all duration-300 ${service.popular
+                  className={`flex w-full items-center justify-center gap-1 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all duration-300 ${service.popular
                     ? "bg-google-blue text-white hover:bg-google-blue/90"
                     : "bg-ink text-white hover:bg-google-blue"
                     }`}
@@ -174,7 +174,7 @@ export default function Pricing() {
 
                 <a
                   href="/contact/"
-                  className="flex w-full items-center justify-center rounded-lg border border-border px-2.5 py-2 text-[10px] font-semibold text-ink transition-all duration-300 hover:border-google-blue hover:text-google-blue"
+                  className="flex w-full items-center justify-center rounded-lg border border-border px-3 py-2.5 text-xs font-semibold text-ink transition-all duration-300 hover:border-google-blue hover:text-google-blue"
                 >
                   Contact Us
                 </a>
