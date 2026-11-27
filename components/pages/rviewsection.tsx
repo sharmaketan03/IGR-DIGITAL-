@@ -426,8 +426,6 @@ export default function ClientReviews() {
 
           height: auto;
 
-          max-height: 85vh;
-
           object-fit: contain;
 
           object-position: center;
@@ -991,12 +989,12 @@ export default function ClientReviews() {
         @media (max-width: 639px) {
 
           .client-reviews {
-            min-height: 70vh;
+            min-height: auto;
 
             padding:
-              40px
-              10px
-              38px;
+              36px
+              12px
+              32px;
           }
 
 
@@ -1006,16 +1004,16 @@ export default function ClientReviews() {
 
 
           .reviews-heading {
-            margin-bottom: 21px;
+            margin-bottom: 20px;
           }
 
 
           .reviews-heading h2 {
             max-width: 390px;
 
-            font-size: 28px;
+            font-size: 26px;
 
-            line-height: 1.1;
+            line-height: 1.15;
 
             letter-spacing: -0.7px;
           }
@@ -1026,7 +1024,7 @@ export default function ClientReviews() {
 
             margin-top: 10px;
 
-            font-size: 10.5px;
+            font-size: 11px;
 
             line-height: 1.5;
           }
@@ -1036,29 +1034,29 @@ export default function ClientReviews() {
             width: 100%;
 
             padding:
-              0 5px;
+              0 36px;
+
+            position: relative;
           }
 
 
           .review-card {
-            width:
-              calc(100vw - 58px);
+            width: 100%;
 
-            max-width: 500px;
+            max-width: 440px;
 
-            min-width: 280px;
+            aspect-ratio: auto;
 
-            aspect-ratio:
-              920 / 810;
+            height: auto;
 
-            border-radius: 12px;
+            border-radius: 16px;
           }
 
 
           .review-arrow {
-            width: 29px;
+            width: 32px;
 
-            height: 29px;
+            height: 32px;
           }
 
 
@@ -1075,14 +1073,14 @@ export default function ClientReviews() {
           .platform-buttons {
             margin-top: 18px;
 
-            gap: 10px;
+            gap: 12px;
           }
 
 
           .platform-button {
-            width: 35px;
+            width: 38px;
 
-            height: 35px;
+            height: 38px;
           }
         }
 
@@ -1095,26 +1093,26 @@ export default function ClientReviews() {
         @media (max-width: 380px) {
 
           .client-reviews {
-            min-height: 70vh;
+            min-height: auto;
 
             padding:
-              32px
-              7px
-              32px;
+              28px
+              8px
+              28px;
           }
 
 
           .reviews-heading {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
           }
 
 
           .reviews-heading h2 {
             max-width: 335px;
 
-            font-size: 24px;
+            font-size: 23px;
 
-            line-height: 1.12;
+            line-height: 1.15;
 
             letter-spacing: -0.5px;
           }
@@ -1123,46 +1121,50 @@ export default function ClientReviews() {
           .reviews-heading p {
             max-width: 315px;
 
-            font-size: 9.5px;
+            font-size: 10px;
+          }
+
+
+          .review-area {
+            padding: 0 32px;
           }
 
 
           .review-card {
-            width:
-              calc(100vw - 48px);
+            width: 100%;
 
-            min-width: 270px;
+            border-radius: 12px;
           }
 
 
           .review-arrow {
-            width: 27px;
+            width: 28px;
 
-            height: 27px;
+            height: 28px;
           }
 
 
           .review-arrow-left {
-            left: -1px;
+            left: 0;
           }
 
 
           .review-arrow-right {
-            right: -1px;
+            right: 0;
           }
 
 
           .platform-buttons {
             margin-top: 16px;
 
-            gap: 8px;
+            gap: 10px;
           }
 
 
           .platform-button {
-            width: 32px;
+            width: 34px;
 
-            height: 32px;
+            height: 34px;
           }
 
 
