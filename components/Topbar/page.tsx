@@ -15,42 +15,42 @@ import {
 export default function TopBar() {
   return (
     <div className="relative z-50 w-full bg-[#00267A] text-white border-b border-white/15 text-xs select-none shadow-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 min-h-10 py-1.5 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-4 gap-y-1">
 
         {/* =========================================================
             LEFT GROUP: Direct Contact Info (Email + Phone with Hours)
             ========================================================= */}
-        <div className="flex items-center gap-4 sm:gap-6 text-slate-300">
+        <div className="flex items-center gap-3 sm:gap-6 text-slate-300">
           {/* Phone with animated active status */}
           <a
             href="tel:+919772925270"
-            className="group flex items-center gap-2 hover:text-white transition-colors py-1"
+            className="group flex items-center gap-2 hover:text-white transition-colors py-0.5 whitespace-nowrap"
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
               <Phone className="h-3 w-3" />
             </span>
-            <span className="font-semibold tracking-wide text-white group-hover:text-emerald-400 transition-colors">
+            <span className="font-semibold tracking-wide text-white group-hover:text-emerald-400 transition-colors whitespace-nowrap text-[11px] sm:text-xs">
               +91 97729 25270
             </span>
           </a>
 
           {/* Divider */}
-          <span className="hidden sm:inline-block h-3.5 w-px bg-white/15" />
+          <span className="hidden md:inline-block h-3.5 w-px bg-white/15" />
 
           {/* Official Email */}
           <a
             href="mailto:igrdigital15@gmail.com"
-            className="hidden sm:flex items-center gap-2 hover:text-white transition-colors py-1"
+            className="hidden md:flex items-center gap-2 hover:text-white transition-colors py-0.5 whitespace-nowrap"
           >
-            <Mail className="h-3.5 w-3.5 text-blue-400" />
-            <span className="text-slate-300 hover:text-white transition-colors">
+            <Mail className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+            <span className="text-slate-300 hover:text-white transition-colors text-[11px] sm:text-xs">
               igrdigital15@gmail.com
             </span>
           </a>
 
           {/* Availability Badge */}
-          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300 border border-white/10">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300 border border-white/10 whitespace-nowrap">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
             <span>Mon - Sat 9:00 AM - 7:00 PM IST</span>
           </span>
         </div>
@@ -58,10 +58,10 @@ export default function TopBar() {
         {/* =========================================================
             RIGHT GROUP: Social Icons + Fast CTA Links
             ========================================================= */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2.5 sm:gap-5">
           
           {/* Social Icons (Refined Minimalist Pills) */}
-          <div className="flex items-center gap-1 sm:gap-1.5 border-r border-white/15 pr-3 sm:pr-4">
+          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 border-r border-white/15 pr-3 sm:pr-4">
             {/* Facebook */}
             <a
               href={siteConfig.socialLinks.facebook}
@@ -130,18 +130,18 @@ export default function TopBar() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/free-website-audit-services/"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 px-3 py-1 text-[11px] font-semibold text-amber-300 border border-amber-500/30 hover:border-amber-400 hover:text-white transition-all shadow-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 px-2.5 sm:px-3 py-1 text-[11px] font-semibold text-amber-300 border border-amber-500/30 hover:border-amber-400 hover:text-white transition-all shadow-sm whitespace-nowrap"
             >
-              <Sparkles className="h-3 w-3 text-amber-400" />
+              <Sparkles className="h-3 w-3 text-amber-400 shrink-0" />
               <span>Free SEO Audit</span>
             </Link>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1 rounded-full text-[11px] transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 sm:px-3 py-1 rounded-full text-[11px] transition-all hover:scale-105 whitespace-nowrap shrink-0"
             >
               <span>Contact Us</span>
-              <ArrowRight className="h-3 w-3 text-emerald-400" />
+              <ArrowRight className="h-3 w-3 text-emerald-400 shrink-0" />
             </Link>
           </div>
 
