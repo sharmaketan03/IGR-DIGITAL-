@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header/page";
 import GlobalFooter from "@/components/Footer/page";
+import FloatingActions from "@/components/ui/FloatingActions";
 import { Poppins } from "next/font/google";
 import { GA_ID, GTM_ID, CLARITY_ID, GOOGLE_SITE_VERIFICATION } from "@/lib/site-config";
 
@@ -23,6 +24,18 @@ export const metadata: Metadata = {
     "IGR Digital is an SEO and digital marketing agency offering SEO, AI search, PPC and content. Get a free SEO audit and a clear growth plan.",
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
   },
   archives: ["/sitemap.xml"],
 };
@@ -66,6 +79,8 @@ export default function RootLayout({
         </main>
 
         <GlobalFooter />
+
+        <FloatingActions />
 
         {/* TODO: consent banner / Consent Mode may be required for EU/UK visitors. */}
         {process.env.NODE_ENV === "production" && GTM_ID && (
