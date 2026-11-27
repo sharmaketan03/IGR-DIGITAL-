@@ -72,7 +72,7 @@ export default function Pricing() {
       {/* Background Glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[350px] w-[650px] -translate-x-1/2 rounded-full bg-google-blue/5 blur-[120px]" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-google-blue/5 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-google-blue">
@@ -91,11 +91,11 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="mt-8 flex flex-wrap justify-center gap-5 xl:mt-12 xl:gap-6">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:mt-12 xl:gap-4 2xl:gap-5">
           {services.map((service) => (
             <div
               key={service.name}
-              className={`group relative flex w-full max-w-[245px] sm:max-w-[255px] lg:max-w-[250px] xl:max-w-[260px] flex-col justify-between rounded-2xl bg-white p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(11,17,32,0.09)] ${service.popular
+              className={`group relative flex w-full flex-col justify-between rounded-2xl bg-white p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(11,17,32,0.09)] ${service.popular
                 ? "border-2 border-google-blue shadow-[0_12px_35px_rgba(66,133,244,0.12)]"
                 : "border border-border"
                 }`}
