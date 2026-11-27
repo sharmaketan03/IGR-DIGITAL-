@@ -496,18 +496,6 @@ export default function GlobalFooter() {
           </div>
         </div>
       </div>
-
-      {/* Floating WhatsApp Quick Contact Badge */}
-      <a
-        href="https://wa.me/919772925270"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp with IGR Digital"
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white shadow-2xl transition hover:scale-105 hover:bg-[#20ba59]"
-      >
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">Quick Chat</span>
-      </a>
     </footer>
   );
 }
