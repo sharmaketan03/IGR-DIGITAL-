@@ -134,10 +134,10 @@ export default function SprintRoadmap({
   };
 
   return (
-    <section id={id} className="relative overflow-hidden bg-[#FAFBFC] py-20 lg:py-28">
+    <section id={id} className="relative overflow-hidden bg-[#FAFBFC] py-14 sm:py-20 lg:py-28">
       {/* Background Subtle Gradient Accents */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-blue-100/40 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-emerald-50/60 blur-[100px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-full max-w-[900px] -translate-x-1/2 rounded-full bg-blue-100/40 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 max-w-full rounded-full bg-emerald-50/60 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -207,7 +207,7 @@ export default function SprintRoadmap({
               <div
                 key={idx}
                 onMouseEnter={() => setActiveTab(idx)}
-                className={`group relative flex flex-col justify-between rounded-3xl border bg-white p-7 sm:p-9 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 ${
+                className={`group relative flex flex-col justify-between rounded-3xl border bg-white p-5 sm:p-9 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 ${
                   isHovered
                     ? "border-slate-300 shadow-[0_16px_40px_rgba(0,0,0,0.08)] -translate-y-1.5"
                     : "border-slate-200/80 hover:border-slate-300"
