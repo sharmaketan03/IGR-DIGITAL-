@@ -421,24 +421,6 @@ export default function ContactHero() {
           </div>
         </div>
       </div>
-
-      {/* Floating Side Quick Action (Talk To Us tab from screenshot) */}
-      <aside
-        aria-label="Quick Actions"
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center"
-      >
-        <a
-          href="https://wa.me/919772925270"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-l-xl border-y border-l border-slate-200 bg-white py-3.5 px-2.5 shadow-xl transition hover:bg-slate-50"
-          style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
-        >
-          <span className="text-[11px] font-bold tracking-wider text-[#0A4184] uppercase">
-            Talk To Us
-          </span>
-        </a>
-      </aside>
     </div>
   );
 }

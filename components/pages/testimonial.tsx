@@ -1,47 +1,62 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, User, Star, Quote } from "lucide-react";
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight, Play, Star, Quote } from "lucide-react";
 import { testimonialsContent } from "@/components/Data/testimonials";
 import InfiniteScroller, { type InfiniteScrollerHandle } from "@/components/ui/infiniteScroller";
 import Reveal from "@/components/ui/reveal";
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof testimonialsContent.testimonials)[number] }) {
-  const [playing, setPlaying] = useState(false);
-
   return (
-    <div className="group relative aspect-[9/5] w-full overflow-hidden bg-ink sm:aspect-[8/4]">
-      {playing ? (
-        <video
-          src={testimonial.videoSrc}
-          poster={testimonial.posterSrc}
-          className="h-full w-full object-cover"
-          controls
-          autoPlay
-        />
-      ) : (
-        <>
-          {/* Placeholder thumbnail — swap for testimonial.posterSrc via next/image once available */}
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-700 to-ink">
-            <User className="h-16 w-16 text-white/20" strokeWidth={1} aria-hidden="true" />
-          </div>
+    <div className="group relative aspect-[9/5] w-full overflow-hidden rounded-2xl bg-slate-900 sm:aspect-[8/4] shadow-md border border-slate-200/20">
+      {/* Authentic Real Human Client Photo */}
+      <img
+        src={testimonial.posterSrc}
+        alt={testimonial.name}
+        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+      />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+      {/* Modern Gradient Shade for Text Readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
-          <button
-            onClick={() => setPlaying(true)}
-            aria-label={`Play testimonial from ${testimonial.name}`}
-            className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-google-blue shadow-lg transition-transform duration-300 hover:scale-110"
-          >
-            <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
-          </button>
-
-          <div className="absolute bottom-5 left-5 right-20">
-            <p className="text-base font-bold text-white sm:text-lg">{testimonial.name}</p>
-            <p className="text-sm text-white/75">{testimonial.role}</p>
-          </div>
-        </>
+      {/* Result Metric Badge on Top Left */}
+      {testimonial.metric && (
+        <div className="absolute top-4 left-4 rounded-full bg-blue-600/90 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white shadow-sm border border-blue-400/30">
+          {testimonial.metric}
+        </div>
       )}
+
+      {/* Verified Client Badge on Top Right */}
+      <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md px-2.5 py-0.5 text-[10.5px] font-medium text-white border border-white/20">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        Verified Review
+      </div>
+
+      {/* Bottom Content: Name & Role on Left + Video Play Icon Button on Bottom Right */}
+      <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex items-end justify-between gap-3">
+        <div className="flex-1 pr-2">
+          <p className="text-base font-bold text-white sm:text-lg leading-tight">
+            {testimonial.name}
+          </p>
+          <p className="text-xs sm:text-sm text-white/80 mt-0.5 font-medium">
+            {testimonial.role}
+          </p>
+          {testimonial.quote && (
+            <p className="mt-2 text-[11.5px] sm:text-xs text-white/90 line-clamp-2 leading-relaxed italic border-l-2 border-blue-400 pl-2">
+              "{testimonial.quote}"
+            </p>
+          )}
+        </div>
+
+        {/* Video Icon Badge (Matches screenshot: Circular white badge with blue play icon) */}
+        <div
+          aria-hidden="true"
+          className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-white text-[#0041CD] shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#0041CD] group-hover:text-white"
+        >
+          <Play className="ml-0.5 h-4 w-4 sm:h-5 sm:w-5 fill-current" />
+        </div>
+      </div>
     </div>
   );
 }
