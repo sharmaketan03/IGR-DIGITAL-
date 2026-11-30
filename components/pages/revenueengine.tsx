@@ -927,17 +927,19 @@ export default function RevenueGrowthSection({
               RIGHT CHART
           ================================================= */}
 
-          <div className="relative flex min-h-[450px] items-center justify-center overflow-visible sm:min-h-[500px] lg:min-h-[540px]">
+          <div className="relative flex min-h-[360px] sm:min-h-[460px] lg:min-h-[540px] items-center justify-center overflow-hidden lg:overflow-visible py-4 sm:py-6 lg:py-0">
             <div
               className="
                 relative
                 aspect-square
-                w-[92vw]
-                max-w-[430px]
+                w-[82vw]
+                max-w-[340px]
+                sm:max-w-[400px]
+                lg:max-w-[430px]
                 overflow-visible
 
-                sm:w-[76vw]
-                md:w-[58vw]
+                sm:w-[70vw]
+                md:w-[54vw]
                 lg:w-[38vw]
                 xl:w-[35vw]
                 2xl:w-[32vw]

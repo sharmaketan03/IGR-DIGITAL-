@@ -38,10 +38,10 @@ export default function FloatingActions() {
         <Link
           href="/contact"
           aria-label="Talk to us"
-          className="fixed bottom-[24%] right-0 z-40 rounded-l-xl border border-r-0 border-slate-200/90 bg-white px-2 sm:px-2.5 py-4 shadow-[-3px_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 hover:bg-slate-50 hover:shadow-[-5px_6px_22px_rgba(0,0,0,0.14)] hover:-translate-x-1"
+          className="fixed bottom-[32%] sm:bottom-[24%] right-0 z-40 rounded-l-xl border border-r-0 border-slate-200/90 bg-white px-1.5 sm:px-2.5 py-3 sm:py-4 shadow-[-3px_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 hover:bg-slate-50 hover:shadow-[-5px_6px_22px_rgba(0,0,0,0.14)] hover:-translate-x-1"
         >
           <span
-            className="block text-sm sm:text-[15px] font-bold tracking-tight text-[#0070e0] select-none"
+            className="block text-xs sm:text-[15px] font-bold tracking-tight text-[#0070e0] select-none"
             style={{
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
@@ -53,24 +53,24 @@ export default function FloatingActions() {
       )}
 
       {/* 2. BOTTOM RIGHT CONTROLS: "To Top" Capsule + Animated WhatsApp Icon */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-end gap-3 select-none">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-end gap-2 sm:gap-3 select-none">
         {/* "To Top" Capsule Button — Exact match of screenshot:
             White pill capsule, subtle lavender/slate border (#b8c4d6), black text, crisp arrow */}
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll to top of page"
-          className={`group flex flex-col items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#9baac3] bg-white text-slate-900 px-2.5 py-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-slate-700 hover:shadow-[0_6px_22px_rgba(0,0,0,0.15)] active:scale-95 ${
+          className={`group flex flex-col items-center justify-center gap-1 sm:gap-1.5 rounded-full border-[1.5px] border-[#9baac3] bg-white text-slate-900 px-2 sm:px-2.5 py-2.5 sm:py-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-slate-700 hover:shadow-[0_6px_22px_rgba(0,0,0,0.15)] active:scale-95 ${
             showTopBtn
               ? "translate-y-0 opacity-100 pointer-events-auto"
               : "translate-y-4 opacity-0 pointer-events-none"
           }`}
         >
           {/* Arrow with subtle upward hover pulse */}
-          <ArrowUp className="h-4 w-4 text-slate-900 stroke-[2.8] transition-transform duration-300 group-hover:-translate-y-0.5" />
+          <ArrowUp className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-900 stroke-[2.8] transition-transform duration-300 group-hover:-translate-y-0.5" />
           
           <span
-            className="text-[12.5px] font-bold tracking-normal text-slate-900 select-none"
+            className="text-[11px] sm:text-[12.5px] font-bold tracking-normal text-slate-900 select-none"
             style={{
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
@@ -84,14 +84,14 @@ export default function FloatingActions() {
         <div className="relative flex items-center justify-center">
           {/* Wave / Ripple Ring 1 (Trang animation) */}
           <span
-            className="pointer-events-none absolute h-14 w-14 rounded-full bg-[#25D366] opacity-75 animate-ping"
+            className="pointer-events-none absolute h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[#25D366] opacity-75 animate-ping"
             style={{ animationDuration: "2s" }}
             aria-hidden="true"
           />
 
           {/* Wave / Ripple Ring 2 (Staggered larger wave) */}
           <span
-            className="pointer-events-none absolute h-16 w-16 rounded-full bg-[#25D366]/40 animate-pulse"
+            className="pointer-events-none absolute h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#25D366]/40 animate-pulse"
             style={{ animationDuration: "2.5s" }}
             aria-hidden="true"
           />
@@ -102,21 +102,21 @@ export default function FloatingActions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
-            className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 hover:shadow-[0_12px_32px_rgba(37,211,102,0.6)] active:scale-95"
+            className="group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 hover:shadow-[0_12px_32px_rgba(37,211,102,0.6)] active:scale-95"
           >
             {/* Subtle Online Status Dot */}
             <span
-              className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5"
+              className="absolute -top-0.5 -right-0.5 flex h-3 w-3 sm:h-3.5 sm:w-3.5"
               aria-hidden="true"
             >
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />
+              <span className="relative inline-flex h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full border-2 border-white bg-emerald-500" />
             </span>
 
             {/* Official WhatsApp SVG Icon */}
             <svg
               viewBox="0 0 24 24"
-              className="h-7 w-7 fill-current transition-transform duration-300 group-hover:rotate-6"
+              className="h-6 w-6 sm:h-7 sm:w-7 fill-current transition-transform duration-300 group-hover:rotate-6"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
