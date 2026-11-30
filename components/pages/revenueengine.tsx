@@ -486,16 +486,17 @@ function ChartDecorations() {
         z-[1]
         h-full
         w-full
+        overflow-visible
       "
       aria-hidden="true"
     >
       {/* ===================================================
           1. TOP-LEFT: ACQUISITION OUTER LINE (BLUE)
-          Starts at left edge (X=0), goes horizontal, curves up/around the outer track, ends with blue dot
+          Starts at left text, goes horizontal, curves up/around the outer track, ends with blue dot
       =================================================== */}
       <path
         d={`
-          M 0 215
+          M -50 215
           H 65
           C 85 215, 88 185, 96 160
           C 106 130, 125 105, 146 95
@@ -515,11 +516,11 @@ function ChartDecorations() {
 
       {/* ===================================================
           2. BOTTOM-LEFT: AI INTELLIGENCE OUTER LINE (PURPLE)
-          Starts at left edge (X=0), horizontal, curves down closely around bottom-left slice, ends with purple dot
+          Starts at left text lower, horizontal, curves down closely around bottom-left slice, ends with purple dot
       =================================================== */}
       <path
         d={`
-          M 0 255
+          M -50 255
           H 65
           C 85 255, 90 275, 102 295
           C 114 316, 134 330, 150 336
@@ -539,11 +540,11 @@ function ChartDecorations() {
 
       {/* ===================================================
           3. TOP-RIGHT: PIPELINE OUTER LINE (TEAL)
-          Starts at right edge (X=430), goes horizontal left, curves up/around top-right track, ends with cyan dot
+          Starts at right text, goes horizontal left, curves up/around top-right track, ends with cyan dot
       =================================================== */}
       <path
         d={`
-          M 430 215
+          M 480 215
           H 365
           C 345 215, 342 185, 334 160
           C 324 130, 305 105, 284 95
@@ -563,11 +564,11 @@ function ChartDecorations() {
 
       {/* ===================================================
           4. BOTTOM-RIGHT: REVENUE OUTER LINE (GREEN)
-          Starts at right edge (X=430), horizontal left, curves down closely around bottom-right slice, ends with green dot
+          Starts at right text lower, horizontal left, curves down closely around bottom-right slice, ends with green dot
       =================================================== */}
       <path
         d={`
-          M 430 255
+          M 480 255
           H 365
           C 345 255, 340 275, 328 295
           C 316 316, 296 330, 280 336
@@ -926,19 +927,17 @@ export default function RevenueGrowthSection({
               RIGHT CHART
           ================================================= */}
 
-          <div className="relative flex min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] items-center justify-center overflow-visible py-4 sm:py-6 lg:py-0">
+          <div className="relative flex min-h-[450px] items-center justify-center overflow-visible sm:min-h-[500px] lg:min-h-[540px]">
             <div
               className="
                 relative
                 aspect-square
-                w-[86vw]
-                max-w-[360px]
-                sm:max-w-[400px]
-                lg:max-w-[430px]
+                w-[92vw]
+                max-w-[430px]
                 overflow-visible
 
-                sm:w-[70vw]
-                md:w-[54vw]
+                sm:w-[76vw]
+                md:w-[58vw]
                 lg:w-[38vw]
                 xl:w-[35vw]
                 2xl:w-[32vw]
