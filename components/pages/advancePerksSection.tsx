@@ -130,3 +130,9 @@ export default function AdvancePerksSection({
     </section>
   );
 }
+
+// {
+//     title: "Landing Page Optimization",
+//     icon: "🎯",
+//     description:
+//       "Ev

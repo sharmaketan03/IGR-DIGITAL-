@@ -18,11 +18,11 @@ export default function ContactOfficesBanner() {
 
       {/* Two Panes (India HQ and US Office) with landmark backgrounds */}
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-[300px]">
-        
+
         {/* =========================================================
             LEFT PANE: INDIA (HQ) - Jaipur Pink City Heritage Photo
             ========================================================= */}
-        <div className="relative overflow-hidden p-8 sm:p-12 flex flex-col justify-center items-center text-center border-b md:border-b-0 md:border-r border-white/10">
+        <div className="relative overflow-hidden  p-8 sm:p-12 flex flex-col justify-center items-center text-center border-b md:border-b-0 md:border-r border-white/10">
           {/* Background image */}
           <div
             className="absolute inset-0 bg-cover bg-center"
